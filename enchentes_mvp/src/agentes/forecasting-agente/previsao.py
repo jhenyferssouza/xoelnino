@@ -9,7 +9,7 @@ from typing import Any, Dict
 
 class ForecastingAgent:
     def __init__(self) -> None:
-        # TODO: Carregar pesos do modelo treinado aqui (ex: models/modelo_hidrologico.keras)
+        TODO: (/enchentes_mvp/src/agentes/forecasting-agente/best_lstm_optimized.keras)
         pass
 
     def predict(

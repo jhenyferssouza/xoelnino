@@ -17,7 +17,7 @@ from agentes.comunicacao import (
     UserPreference,
 )
 from agentes.monitoramento import ConfigMonitoramento, MonitoringAgent
-from agentes.previsao import ForecastingAgent
+from .previsao import ForecastingAgent
 from agentes.risco import RiskAssessmentAgent
 
 
