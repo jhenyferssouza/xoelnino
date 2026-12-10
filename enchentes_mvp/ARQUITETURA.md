@@ -8,9 +8,9 @@ Referência de inspeção: [`main` em 10/12/2026, commit `2ec6289259c85a46baaa51
 
 O Xô El Niño organiza a análise hidrológica em quatro agentes especializados, sob coordenação de um Supervisor/Orquestrador: Monitoramento, Previsão, Territorial e Comunicação. O objetivo é apoiar a interpretação de níveis da água, exposição potencial e alternativas experimentais de acolhimento, com revisão humana. A solução separa aquisição, inferência, análise geoespacial, comunicação e interfaces. Não utiliza agentes autônomos para autorizar evacuação.
 
-![Arquitetura consolidada: fluxo implementado e integrações propostas](XoElNino_Arquitetura.png)
+![Arquitetura acordada: quatro agentes, base de conhecimento geoespacial e Telegram](XoElNino_Arquitetura.png)
 
-**Legenda:** linhas contínuas: fluxo existente no simulador; linhas tracejadas âmbar: integrações propostas ou em andamento. O ESP32/Wokwi é a referência de telemetria; a ligação de hardware ou nuvem com o fluxo consultado não foi comprovada. Os painéis são protótipos Streamlit. O WhatsApp é uma evolução acordada, a implementar e homologar pela responsável de Comunicação, não um envio já confirmado.
+**Leitura do diagrama:** arquitetura acordada pela equipe para a entrega de 11/12/2026, incluindo a base de conhecimento geoespacial (RAG na nomenclatura do desenho) e a API externa Telegram. O diagrama representa o fluxo pretendido, não uma comprovação de homologação ponta a ponta. A referência de cinco minutos e os limiares ilustrados correspondem à configuração de referência da simulação anterior; na main consultada os limiares são parametrizados por rio. O indicador de transbordamento é heurístico; as áreas representam exposição potencial e os caminhos são experimentais. O ESP32/Wokwi é a referência de telemetria e os painéis são protótipos Streamlit. O consumo efetivo da API Telegram deve ser comprovado pela responsável de Comunicação.
 
 ## 2. Fluxo atualmente conectado na main (AS-IS)
 
@@ -27,7 +27,7 @@ flowchart LR
   C --> J
 ```
 
-`simulacao.py` chama `OrquestradorHidrologico.executar_ciclo()`. O Supervisor obtém o estado simulado, configura os limiares conforme o rio, chama os agentes e devolve `monitoramento`, `previsao`, `risco` e `comunicacao`. O `risco.py` legado devolve dados pré-configurados e população zero; não utiliza o Atlas para calcular exposição. O orquestrador gera prévia `BLOCKED_AWAITING_HUMAN_APPROVAL`, sem chamar o disparo automático. O método `_dispatch` de Comunicação registra `SENT` localmente; não comprova transporte nem entrega por WhatsApp. A UI de Defesa Civil permite autorização simulada, portanto a integração futura deve respeitar os bloqueios territoriais inclusive após aprovação humana.
+`simulacao.py` chama `OrquestradorHidrologico.executar_ciclo()`. O Supervisor obtém o estado simulado, configura os limiares conforme o rio, chama os agentes e devolve `monitoramento`, `previsao`, `risco` e `comunicacao`. O `risco.py` legado devolve dados pré-configurados e população zero; não utiliza o Atlas para calcular exposição. O orquestrador gera prévia `BLOCKED_AWAITING_HUMAN_APPROVAL`, sem chamar o disparo automático. O método `_dispatch` de Comunicação registra `SENT` localmente; não comprova transporte nem entrega por Telegram. A UI de Defesa Civil permite autorização simulada, portanto a integração futura deve respeitar os bloqueios territoriais inclusive após aprovação humana.
 
 ## 3. Arquitetura alvo (TO-BE)
 
@@ -45,18 +45,19 @@ flowchart TB
     F --> I[Impacto Territorial: API 8006]
     I --> L[Alternativas e auxílio: API 8008]
     L --> F
-    B[(Atlas, catálogo, grafo e acessos locais)] --> I
+    B[(Base de conhecimento geoespacial / RAG: Atlas, catálogo, grafo e acessos)] --> I
     B --> L
     Q[(SQLite: auxílio simulado)] --- L
   end
   F -.-> O
   C --> D[Console Defesa Civil: revisão humana]
   D --> U[Interface cidadão em simulação]
-  C -.-> W[API externa WhatsApp: boletim institucional de teste]
+  C -.-> TG[Telegram Bot API: sendMessage]
+  TG -.-> DC[Canal da Defesa Civil: destino autorizado de teste]
   O --> J[(Estado JSON e registros)]
 ```
 
-As setas tracejadas indicam as conexões ainda não homologadas no fluxo completo. Os dois motores territoriais são um único agente lógico, não dois agentes adicionais. A API externa de WhatsApp não exige alterar o Territorial nem adicionar a Overpass em runtime; dados OSM foram coletados previamente e processados localmente.
+As setas tracejadas indicam as conexões ainda não homologadas no fluxo completo. Os dois motores territoriais são um único agente lógico, não dois agentes adicionais. A API externa de Telegram não exige alterar o Territorial nem adicionar a Overpass em runtime; dados OSM foram coletados previamente e processados localmente.
 
 ## 4. Componentes, ferramentas e contratos
 
@@ -67,22 +68,31 @@ As setas tracejadas indicam as conexões ainda não homologadas no fluxo complet
 | Previsão | `src/agentes/forecastagente/previsao.py`, Keras/TensorFlow, joblib, pandas; janela de 5 dias × 13 atributos | `mid`, `lower`, `upper` em m, seis horizontes; `prob`, `ttc`, `status`, `factors` | Código do modelo e fallback presentes; execução integral não revalidada nesta revisão |
 | Adaptador territorial | `src/agentes/territorial_forecast_adapter.py`; valida cenário, leitura, estação, unidades e fuso | ForecastRequest, nível atual + seis horizontes em cm/min | Homologado isoladamente; conexão ao Supervisor pendente |
 | Fachada Territorial | `src/agentes/territorial.py`; duas chamadas HTTP locais | `status`, `impacto`, `locais_seguros`, `error_code`, indicadores de segurança | Homologada isoladamente e incorporada à main |
+| Base de conhecimento geoespacial (RAG no desenho) | Atlas e camadas GeoJSON, catálogo, grafo GraphML, acessos; recuperação por IDs, atributos e operações espaciais | Contexto estruturado para os dois motores, sem busca vetorial ou LLM demonstrados | Bases e recuperação locais homologadas nos motores |
 | Motor de Impacto | FastAPI/Pydantic; Atlas e enriquecimento GeoJSON; Shapely/PyProj | POST `/territorial/v2/analyze` :8006 — relatório de exposição potencial | 11 operações; motor homologado |
 | Motor de alternativas | FastAPI, NetworkX/Dijkstra, catálogo e grafo; SQLite para auxílio | POST `/safe-places/recommend` :8008 — candidatos/caminhos experimentais e justificativas | 14 operações; motor homologado |
 | Supervisor | `src/orquestrador.py`, chamadas Python diretas | Orquestra o ciclo e agrega saídas; ainda usa legado | Troca para o Territorial proposta |
-| Comunicação | `src/agentes/comunicacao.py`, perfis, antifadiga, minutas e auditoria SHA-256 | Registros de comunicação e revisão humana | Presente; integração externa em desenvolvimento |
-| WhatsApp | API/provedor, destino, credenciais e periodicidade a definir pela responsável | Boletins periódicos identificados como SIMULAÇÃO para destino institucional de teste autorizado | Proposta acordada; chamada/entrega não verificadas |
+| Comunicação | `src/agentes/comunicacao.py`, perfis, antifadiga, minutas e auditoria SHA-256 | Registros de comunicação e revisão humana | Presente; evidência da integração externa a confirmar |
+| Telegram | Telegram Bot API via HTTPS; operação prevista `sendMessage`, token protegido, `chat_id` do canal autorizado | Boletins periódicos identificados como SIMULAÇÃO para o canal da Defesa Civil | Canal definido pela equipe; chamada e publicação não verificadas nesta revisão |
 | Interfaces | Streamlit: `simulacao.py` (8501), `defesa_civil.py` (8502), `usuario.py` (8503) | Simulação, revisão, apresentação ao cidadão | Código presente; migração ao contrato territorial pendente |
 
 A Previsão estima o delta diário com LSTM e distribui uniformemente o resultado em 24 horas para exibir +1h a +6h. Não são seis previsões independentes. `prob` é indicador heurístico de risco, não probabilidade calibrada. Os limites inferior e superior são faixas de incerteza aproximadas, não IC 95% comprovado. O histórico padrão é do Guaíba; não há validação de transferência para Campinas. O fallback linear é identificado em `factors`. O adaptador não propaga `prob` global como probabilidade por horizonte.
 
 ## 5. Dados, serviços e implantação
 
+### Base de conhecimento geoespacial (RAG na arquitetura)
+
+A denominação RAG adotada no desenho descreve a função de recuperar conhecimento geográfico previamente preparado para fundamentar as respostas do agente. Os motores consultam o Atlas de suscetibilidade, camadas populacionais e temáticas (IBGE, SGB, OSM, INEP, CNES), catálogo de candidatos, grafo e hipóteses de aproximação. A API 8006 seleciona áreas e recupera atributos por identificadores e operações espaciais; a API 8008 consome o relatório territorial e consulta catálogo, grafo e restrições para produzir alternativas experimentais. Os dados são locais e versionados, com manifesto e hashes.
+
+Tecnicamente, é recuperação estruturada e determinística de conhecimento geoespacial; não há evidência de embeddings, banco vetorial, recuperação semântica ou modelo de linguagem gerando respostas a partir do contexto. Portanto, não se afirma que exista RAG generativo clássico (Retrieval-Augmented Generation). A nomenclatura do desenho não altera os motores nem acrescenta endpoints.
+
+### Dados e execução
+
 - **Preparação offline do Territorial:** QGIS/Python, SGB, IBGE, PCJ, Prefeitura, INEP, CNES e OSM. Overpass/Geofabrik na coleta; Atlas, catálogo e grafo são produtos locais. O runtime externo ao Git contém catálogo, grafo, hipóteses de aproximação e manifesto; não é substituído por consulta online.
 - **Artefatos de ML:** `best_lstm_optimized.keras`, `scaler_X_lstm.pkl`, `scaler_y_lstm.pkl`, `guaiba-dataset-feat.csv` no diretório da Previsão. Treinamento é separado da inferência; a arquitetura não afirma monitoramento MLOps automatizado, retreino ou deploy em nuvem.
 - **Persistência:** `.estado_hidroalerta.json` para estado compartilhado e auditoria da interface; SQLite local para auxílio e operação fictícia do motor territorial; não é banco central de produção.
 - **Implantação local:** três processos Streamlit e dois serviços Uvicorn/FastAPI locais (8006/8008) quando o Territorial estiver em execução. Requer ambiente Python compatível e runtime homologado, além de dependências e artefatos do modelo. Não há comprovação de implantação em produção.
-- **API externa em execução:** WhatsApp na camada de Comunicação, após implementação e teste. A modalidade exata (conversa com número autorizado ou outro recurso suportado pelo provedor) deve ser confirmada; não presumir que uma API de mensagens publica em um recurso WhatsApp Channels ou grupo. Overpass permanece uma API de coleta, não dependência obrigatória a cada evento.
+- **API externa definida:** Telegram Bot API na camada de Comunicação, para boletins periódicos ao canal da Defesa Civil. Contrato previsto: requisição HTTPS `sendMessage`, com `chat_id` e `text`; bot com permissão de publicar no canal autorizado. Manter token em variável de ambiente, nunca em código, logs ou Git. Verificar `ok`, `result.message_id` e horário da resposta; aceitação pela API não comprova leitura. Periodicidade e evidências de execução devem ser confirmadas pela responsável. Overpass permanece uma API de coleta, não dependência obrigatória a cada evento.
 
 ## 6. Governança, falhas e fronteiras de segurança
 
@@ -92,7 +102,7 @@ O Supervisor deve validar identidade do evento, estação, cenário, unidades, i
 - Falha de modelo: fallback linear identificado, conforme implementação da Previsão; sem inferir confiança calibrada.
 - Falha territorial: `invalid_input`, `out_of_coverage`, `unavailable` ou `partial`; não substituir por valores fictícios do legado apresentados como dados reais.
 - Ausência de origem/perfil compatível: sem caminho; destinos e caminhos experimentais nunca certificados.
-- WhatsApp (proposta): separar boletim técnico de alerta público; enviar apenas a destino de teste autorizado, com marcação SIMULAÇÃO, sem dados pessoais ou instruções reais de evacuação. Timeout, limites, prevenção de duplicidade, registro de resposta e falhas. Segredos em variáveis de ambiente fora do Git. Não usar alertas públicos reais, mesmo com revisão humana, enquanto flags do Territorial forem falsas. Revisão humana (HITL, Human-in-the-Loop) é necessária, mas não suficiente para liberar informação operacional.
+- Telegram (fluxo institucional): separar boletim técnico de alerta público; enviar apenas a destino de teste autorizado, com marcação SIMULAÇÃO, sem dados pessoais ou instruções reais de evacuação. Timeout, limites, prevenção de duplicidade, registro de resposta e falhas. Segredos em variáveis de ambiente fora do Git. Não usar alertas públicos reais, mesmo com revisão humana, enquanto flags do Territorial forem falsas. Revisão humana (HITL, Human-in-the-Loop) é necessária, mas não suficiente para liberar informação operacional.
 
 O componente de Comunicação possui auditoria por hash SHA-256, que auxilia na verificação de integridade do registro; não comprova entrega, assinatura digital nem imutabilidade do armazenamento. Princípios LGPD: minimização, finalidade, controle de acesso, dados fictícios para teste e proteção de segredos. A avaliação ética formal e testes com usuários são entregáveis próprios, não declarados concluídos neste documento.
 
@@ -100,7 +110,7 @@ O componente de Comunicação possui auditoria por hash SHA-256, que auxilia na 
 
 Nos checkpoints territoriais de 10/12: **159 testes aprovados** (109 motores, 23 fachada, 27 adaptador); 25 operações HTTP documentadas; 11 arquivos de runtime verificados; 112 áreas selecionadas e 6.115,90 pessoas estimadas no cenário EVT-DEMO-006; 6 candidatos elegíveis. Smoke dos motores e fachada aprovados; o adaptador foi validado isoladamente contra o contrato do motor. Não se trata de 159 testes ponta a ponta de toda a solução nem validação operacional.
 
-Antes de declarar integração completa: (1) confirmar cenário e referência da estação; (2) executar a previsão efetiva e validar saída; (3) adaptar Supervisor e interfaces para o Territorial, preservar estados de falha; (4) executar o ciclo inteiro com APIs locais; (5) homologar envio de boletim WhatsApp ao destino de teste autorizado, registrando resposta HTTP e identificador/estado de entrega quando disponível, sem credenciais ou dados pessoais; (6) simular falhas e confirmar bloqueio de alertas reais; (7) repetir regressão e atualizar documentação. Frequência de envio e provedor ficam a cargo de Comunicação. A imagem não presume intervalo de 5 minutos, limiares universais de monitoramento ou uso de ThingSpeak na main sem evidência.
+Antes de declarar integração completa: (1) confirmar cenário e referência da estação; (2) executar a previsão efetiva e validar saída; (3) adaptar Supervisor e interfaces para o Territorial, preservar estados de falha; (4) executar o ciclo inteiro com APIs locais; (5) homologar envio de boletim Telegram ao destino de teste autorizado, registrando resposta HTTP e identificador/estado de entrega quando disponível, sem credenciais ou dados pessoais; (6) simular falhas e confirmar bloqueio de alertas reais; (7) repetir regressão e atualizar documentação. Frequência de envio e evidências de integração ficam a cargo de Comunicação. Os cinco minutos e limiares do desenho são referências da simulação anterior, não parâmetros universais nem comprovação de ligação de ThingSpeak na main.
 
 ## 8. Decisões arquiteturais
 
@@ -114,6 +124,9 @@ Antes de declarar integração completa: (1) confirmar cenário e referência da
 | Revisão humana e limites explícitos | Evitar transformar simulação em orientação operacional | Não autoriza disparos reais até validação e governança adequadas |
 
 ## 9. Referências rastreáveis
+
+- [Google Docs — Arquitetura da Solução, entrega de 11/12/2026](https://docs.google.com/document/d/1j6EybbyQpKB8WBqJoRHjK70E9Xmg0IBlKGCX0XcfmmI/edit).
+- [Telegram Bot API — sendMessage](https://core.telegram.org/bots/api#sendmessage) (referência do contrato previsto, não evidência de execução).
 
 - [Supervisor](https://github.com/jhenyferssouza/xoelnino/blob/2ec6289259c85a46baaa510079352ea713d7fc9b/enchentes_mvp/src/orquestrador.py) e [risco legado](https://github.com/jhenyferssouza/xoelnino/blob/2ec6289259c85a46baaa510079352ea713d7fc9b/enchentes_mvp/src/agentes/risco.py).
 - [Monitoramento](https://github.com/jhenyferssouza/xoelnino/blob/2ec6289259c85a46baaa510079352ea713d7fc9b/enchentes_mvp/src/agentes/monitoramento.py) e [README da Previsão](https://github.com/jhenyferssouza/xoelnino/blob/2ec6289259c85a46baaa510079352ea713d7fc9b/enchentes_mvp/src/agentes/forecastagente/README_agenteprevisao.md).
