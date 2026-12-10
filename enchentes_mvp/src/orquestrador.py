@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """
 Orquestrador Central — Xô El Niño
-Conecta o Simulador -> MonitoringAgent (seu) -> ForecastingAgent (stub) ->
-RiskAssessmentAgent (integrado ao territorial) -> Prévia de Comunicação (sem disparo automático).
+Conecta o Simulador -> MonitoringAgent -> ForecastingAgent ->
+RiskAssessmentAgent -> Prévia de Comunicação (sem disparo automático).
 """
 from dataclasses import asdict
 from datetime import datetime
@@ -17,7 +17,7 @@ from agentes.comunicacao import (
     UserPreference,
 )
 from agentes.monitoramento import ConfigMonitoramento, MonitoringAgent
-from .previsao import ForecastingAgent
+from agentes.forecastagente.previsao import ForecastingAgent
 from agentes.risco import RiskAssessmentAgent
 
 
@@ -115,6 +115,10 @@ class OrquestradorHidrologico:
         river_state["wokwi_output"] = saida_monitoramento
 
         # 2. AGENTE DE PREVISÃO
+        historico_diario_modelo = river_state.get("historico_diario_modelo")
+        if historico_diario_modelo is not None:
+            saida_monitoramento["historico_diario_modelo"] = historico_diario_modelo
+
         saida_previsao = self.forecast_agent.predict(
             river=river,
             dados_monitoramento=saida_monitoramento,
