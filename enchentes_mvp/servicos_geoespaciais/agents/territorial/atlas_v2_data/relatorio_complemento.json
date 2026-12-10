@@ -1,0 +1,49 @@
+{
+  "status": "complemento_processado_com_ressalvas",
+  "atlas_poligonos": 171,
+  "setores_malha_unicos": 2592,
+  "setores_demografia_campinas": 2523,
+  "setores_intersectados": 137,
+  "demografia": {
+    "criancas_0_4": {
+      "estimativa_parcial": 603.2437147035585,
+      "setores_intersectados_sem_dado": 7,
+      "cobertura_area_pct": 76.30422689277309,
+      "por_classe": {
+        "Alta": 195.04816998318245,
+        "Baixa": 331.47155548244257,
+        "Media": 76.72398923793337
+      }
+    },
+    "idosos_60_mais": {
+      "estimativa_parcial": 2890.765656149077,
+      "setores_intersectados_sem_dado": 8,
+      "cobertura_area_pct": 74.06499780715325,
+      "por_classe": {
+        "Alta": 907.2408207968973,
+        "Baixa": 1596.98205175654,
+        "Media": 386.54278359563955
+      }
+    }
+  },
+  "utb": {
+    "feicoes_origem": 93,
+    "siglas_origem": 82,
+    "siglas_intersectadas": 19,
+    "denominacoes_intersectadas": 20,
+    "associacoes": 245,
+    "poligonos_com_intersecao": 171,
+    "cobertura_area_pct": 99.76060086784273
+  },
+  "inep": {
+    "registros_campinas": 735,
+    "ativos_2025": 682,
+    "paralisadas": 44,
+    "extintas_ano_censo": 9,
+    "coordenadas_na_tabela": false,
+    "cnefe_registros": 18,
+    "candidatos_nominais": 4,
+    "escolas_geolocalizacao_confirmada": null
+  },
+  "external_public_alert_permitted": false
+}

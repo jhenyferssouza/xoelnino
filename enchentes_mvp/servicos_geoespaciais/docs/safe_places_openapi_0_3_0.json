@@ -1,0 +1,976 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Agente de Locais Seguros — protótipo acadêmico",
+    "version": "0.3.0"
+  },
+  "paths": {
+    "/safe-places/routing-status": {
+      "get": {
+        "summary": "Routing Status",
+        "operationId": "routing_status_safe_places_routing_status_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/safe-places/recommend": {
+      "post": {
+        "summary": "Recommend",
+        "operationId": "recommend_safe_places_recommend_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecommendRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/safe-places/help-requests": {
+      "post": {
+        "tags": [
+          "Academic assistance"
+        ],
+        "summary": "Create Help",
+        "operationId": "create_help_safe_places_help_requests_post",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HelpRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Academic assistance"
+        ],
+        "summary": "List Help",
+        "operationId": "list_help_safe_places_help_requests_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "event_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Event Id"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "pending",
+                    "in_progress",
+                    "completed",
+                    "cancelled"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Status"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 200,
+              "minimum": 1,
+              "default": 100,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/safe-places/help-requests/{request_id}": {
+      "get": {
+        "tags": [
+          "Academic assistance"
+        ],
+        "summary": "Get Help",
+        "operationId": "get_help_safe_places_help_requests__request_id__get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "request_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Request Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "Academic assistance"
+        ],
+        "summary": "Change Help",
+        "operationId": "change_help_safe_places_help_requests__request_id__patch",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "request_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Request Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Transition"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/safe-places/operational-status": {
+      "get": {
+        "tags": [
+          "Academic assistance"
+        ],
+        "summary": "Operational Status",
+        "operationId": "operational_status_safe_places_operational_status_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/safe-places/shelters/{candidate_id}/status": {
+      "patch": {
+        "tags": [
+          "Academic assistance"
+        ],
+        "summary": "Change Operational",
+        "operationId": "change_operational_safe_places_shelters__candidate_id__status_patch",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "candidate_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Candidate Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OperationalUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/safe-places/guidance": {
+      "post": {
+        "tags": [
+          "Academic assistance"
+        ],
+        "summary": "Guidance",
+        "operationId": "guidance_safe_places_guidance_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GuidanceRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/health": {
+      "get": {
+        "summary": "Health",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/safe-places/summary": {
+      "get": {
+        "summary": "Summary",
+        "operationId": "summary_safe_places_summary_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/safe-places/shelters": {
+      "get": {
+        "summary": "Shelters",
+        "operationId": "shelters_safe_places_shelters_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/safe-places/shelters/{candidate_id}": {
+      "get": {
+        "summary": "Shelter",
+        "operationId": "shelter_safe_places_shelters__candidate_id__get",
+        "parameters": [
+          {
+            "name": "candidate_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Candidate Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/safe-places/context": {
+      "post": {
+        "summary": "Context",
+        "operationId": "context_safe_places_context_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ContextRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ContextRequest": {
+        "properties": {
+          "territorial_report": {
+            "$ref": "#/components/schemas/TerritorialContext"
+          },
+          "origin": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Origin"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "profile": {
+            "$ref": "#/components/schemas/UserProfile"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "territorial_report"
+        ],
+        "title": "ContextRequest"
+      },
+      "GuidanceRequest": {
+        "properties": {
+          "environment": {
+            "type": "string",
+            "const": "simulation",
+            "title": "Environment"
+          },
+          "profile": {
+            "$ref": "#/components/schemas/UserProfile"
+          },
+          "recommendation_status": {
+            "type": "string",
+            "enum": [
+              "demonstrative_paths_only",
+              "route_profile_not_supported",
+              "origin_required",
+              "profile_incomplete",
+              "origin_inside_restriction",
+              "no_origin_approach",
+              "no_demonstrative_alternative"
+            ],
+            "title": "Recommendation Status"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "environment",
+          "profile",
+          "recommendation_status"
+        ],
+        "title": "GuidanceRequest"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "HelpRequest": {
+        "properties": {
+          "environment": {
+            "type": "string",
+            "const": "simulation",
+            "title": "Environment"
+          },
+          "client_request_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Client Request Id"
+          },
+          "territorial_report": {
+            "$ref": "#/components/schemas/TerritorialContext"
+          },
+          "profile": {
+            "$ref": "#/components/schemas/UserProfile"
+          },
+          "urgency": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ],
+            "title": "Urgency"
+          },
+          "reason": {
+            "type": "string",
+            "enum": [
+              "mobility_support",
+              "no_demonstrative_path",
+              "transport_support",
+              "other_simulated_need"
+            ],
+            "title": "Reason"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "environment",
+          "client_request_id",
+          "territorial_report",
+          "profile",
+          "urgency",
+          "reason"
+        ],
+        "title": "HelpRequest"
+      },
+      "OperationalUpdate": {
+        "properties": {
+          "environment": {
+            "type": "string",
+            "const": "simulation",
+            "title": "Environment"
+          },
+          "expected_version": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Expected Version"
+          },
+          "available": {
+            "type": "boolean",
+            "title": "Available"
+          },
+          "capacity": {
+            "type": "integer",
+            "maximum": 100000.0,
+            "minimum": 0.0,
+            "title": "Capacity"
+          },
+          "occupancy": {
+            "type": "integer",
+            "maximum": 100000.0,
+            "minimum": 0.0,
+            "title": "Occupancy"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "environment",
+          "expected_version",
+          "available",
+          "capacity",
+          "occupancy"
+        ],
+        "title": "OperationalUpdate"
+      },
+      "Origin": {
+        "properties": {
+          "longitude": {
+            "type": "number",
+            "maximum": 180.0,
+            "minimum": -180.0,
+            "title": "Longitude"
+          },
+          "latitude": {
+            "type": "number",
+            "maximum": 90.0,
+            "minimum": -90.0,
+            "title": "Latitude"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "longitude",
+          "latitude"
+        ],
+        "title": "Origin"
+      },
+      "RecommendRequest": {
+        "properties": {
+          "territorial_report": {
+            "$ref": "#/components/schemas/TerritorialContext"
+          },
+          "origin": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Origin"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "profile": {
+            "$ref": "#/components/schemas/UserProfile"
+          },
+          "restriction_mode": {
+            "type": "string",
+            "enum": [
+              "event_selected",
+              "all_atlas"
+            ],
+            "title": "Restriction Mode",
+            "default": "event_selected"
+          },
+          "min_destination_distance_m": {
+            "type": "number",
+            "maximum": 500.0,
+            "minimum": 0.0,
+            "title": "Min Destination Distance M",
+            "default": 50
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "territorial_report"
+        ],
+        "title": "RecommendRequest"
+      },
+      "TerritorialContext": {
+        "properties": {
+          "event_id": {
+            "type": "string",
+            "minLength": 3,
+            "title": "Event Id"
+          },
+          "station_id": {
+            "type": "string",
+            "title": "Station Id"
+          },
+          "issued_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Issued At"
+          },
+          "environment": {
+            "type": "string",
+            "const": "simulation",
+            "title": "Environment"
+          },
+          "scenario": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Scenario"
+          },
+          "selection_type": {
+            "type": "string",
+            "const": "demo_threshold_not_flood_extent",
+            "title": "Selection Type"
+          },
+          "selected_area_ids": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Selected Area Ids"
+          },
+          "absolute_water_elevation_m": {
+            "type": "null",
+            "title": "Absolute Water Elevation M"
+          },
+          "physical_water_arrival_time_minutes": {
+            "type": "null",
+            "title": "Physical Water Arrival Time Minutes"
+          },
+          "is_hydraulic_flood_extent": {
+            "type": "boolean",
+            "const": false,
+            "title": "Is Hydraulic Flood Extent"
+          },
+          "external_public_alert_permitted": {
+            "type": "boolean",
+            "const": false,
+            "title": "External Public Alert Permitted"
+          }
+        },
+        "type": "object",
+        "required": [
+          "event_id",
+          "station_id",
+          "issued_at",
+          "environment",
+          "scenario",
+          "selection_type",
+          "selected_area_ids",
+          "absolute_water_elevation_m",
+          "physical_water_arrival_time_minutes",
+          "is_hydraulic_flood_extent",
+          "external_public_alert_permitted"
+        ],
+        "title": "TerritorialContext"
+      },
+      "Transition": {
+        "properties": {
+          "environment": {
+            "type": "string",
+            "const": "simulation",
+            "title": "Environment"
+          },
+          "expected_version": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Expected Version"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "in_progress",
+              "completed",
+              "cancelled"
+            ],
+            "title": "Status"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "environment",
+          "expected_version",
+          "status"
+        ],
+        "title": "Transition"
+      },
+      "UserProfile": {
+        "properties": {
+          "party_size": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 1.0,
+            "title": "Party Size",
+            "default": 1
+          },
+          "mobility": {
+            "type": "string",
+            "enum": [
+              "unknown",
+              "walking",
+              "reduced",
+              "wheelchair",
+              "assisted"
+            ],
+            "title": "Mobility",
+            "default": "unknown"
+          },
+          "needs_accessible_destination": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Needs Accessible Destination"
+          },
+          "pets_count": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 20.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pets Count"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "UserProfile"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    },
+    "securitySchemes": {
+      "APIKeyHeader": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-Simulation-Token"
+      }
+    }
+  }
+}

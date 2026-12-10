@@ -1,0 +1,20 @@
+{
+  "contract_version": "1.0-draft",
+  "status": "pending_team_approval",
+  "environment": "simulation",
+  "station_id": "WOKWI-RIO-01",
+  "scenario_id": "serafim_proenca",
+  "atlas_version": "v1",
+  "pcj_ids": [
+    1736,
+    1774,
+    1783,
+    2731
+  ],
+  "mapping_method": "demonstration_scenario_only",
+  "physical_station": false,
+  "measurement_reference": "relative_sensor_cm",
+  "absolute_water_elevation_m": null,
+  "physical_water_arrival_time_available": false,
+  "external_public_alert_permitted": false
+}

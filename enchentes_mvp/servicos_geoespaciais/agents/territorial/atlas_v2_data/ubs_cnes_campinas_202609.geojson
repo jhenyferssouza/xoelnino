@@ -1,0 +1,1868 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.037781,
+          -22.914951
+        ]
+      },
+      "properties": {
+        "cnes": "2022869",
+        "nome": "CENTRO DE SAUDE PARANAPANEMA",
+        "tipo": "CNES_02",
+        "tipo_unidade_original": "02 - CENTRO DE SAUDE/UNIDADE BASICA",
+        "nova_classificacao_original": "001 - UNIDADE BASICA DE SAUDE",
+        "status_cnes_original": "ATIVO",
+        "status_cnes_normalizado": "ativo",
+        "referencia_fonte": "2026-09",
+        "fonte": "CNES",
+        "area_ids": [],
+        "intersecta_suscetibilidade": false,
+        "distancia_2d_m": 45.93,
+        "funcionamento_atual_confirmado": false,
+        "seguranca_confirmada": false,
+        "faixa_distancia": "Ate 100 m"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.032851,
+          -22.876521
+        ]
+      },
+      "properties": {
+        "cnes": "2023164",
+        "nome": "CENTRO DE SAUDE JARDIM CONCEICAO",
+        "tipo": "CNES_02",
+        "tipo_unidade_original": "02 - CENTRO DE SAUDE/UNIDADE BASICA",
+        "nova_classificacao_original": "001 - UNIDADE BASICA DE SAUDE",
+        "status_cnes_original": "ATIVO",
+        "status_cnes_normalizado": "ativo",
+        "referencia_fonte": "2026-09",
+        "fonte": "CNES",
+        "area_ids": [],
+        "intersecta_suscetibilidade": false,
+        "distancia_2d_m": 75.6,
+        "funcionamento_atual_confirmado": false,
+        "seguranca_confirmada": false,
+        "faixa_distancia": "Ate 100 m"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.037151,
+          -22.862321
+        ]
+      },
+      "properties": {
+        "cnes": "2040670",
+        "nome": "CENTRO DE SAUDE SAO QUIRINO",
+        "tipo": "CNES_02",
+        "tipo_unidade_original": "02 - CENTRO DE SAUDE/UNIDADE BASICA",
+        "nova_classificacao_original": "001 - UNIDADE BASICA DE SAUDE",
+        "status_cnes_original": "ATIVO",
+        "status_cnes_normalizado": "ativo",
+        "referencia_fonte": "2026-09",
+        "fonte": "CNES",
+        "area_ids": [],
+        "intersecta_suscetibilidade": false,
+        "distancia_2d_m": 83.01,
+        "funcionamento_atual_confirmado": false,
+        "seguranca_confirmada": false,
+        "faixa_distancia": "Ate 100 m"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.046861,
+          -22.881381
+        ]
+      },
+      "properties": {
+        "cnes": "2022699",
+        "nome": "CENTRO DE SAUDE TAQUARAL",
+        "tipo": "CNES_02",
+        "tipo_unidade_original": "02 - CENTRO DE SAUDE/UNIDADE BASICA",
+        "nova_classificacao_original": "001 - UNIDADE BASICA DE SAUDE",
+        "status_cnes_original": "ATIVO",
+        "status_cnes_normalizado": "ativo",
+        "referencia_fonte": "2026-09",
+        "fonte": "CNES",
+        "area_ids": [],
+        "intersecta_suscetibilidade": false,
+        "distancia_2d_m": 235.02,
+        "funcionamento_atual_confirmado": false,
+        "seguranca_confirmada": false,
+        "faixa_distancia": "100 a 250 m"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.030601,
+          -22.921591
+        ]
+      },
+      "properties": {
+        "cnes": "2023180",
+        "nome": "CENTRO DE SAUDE OROSIMBO MAIA",
+        "tipo": "CNES_02",
+        "tipo_unidade_original": "02 - CENTRO DE SAUDE/UNIDADE BASICA",
+        "nova_classificacao_original": "001 - UNIDADE BASICA DE SAUDE",
+        "status_cnes_original": "ATIVO",
+        "status_cnes_normalizado": "ativo",
+        "referencia_fonte": "2026-09",
+        "fonte": "CNES",
+        "area_ids": [],
+        "intersecta_suscetibilidade": false,
+        "distancia_2d_m": 238.87,
+        "funcionamento_atual_confirmado": false,
+        "seguranca_confirmada": false,
+        "faixa_distancia": "100 a 250 m"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.028281,
+          -22.871791
+        ]
+      },
+      "properties": {
+        "cnes": "2022907",
+        "nome": "CENTRO DE SAUDE VILA 31 DE MARCO",
+        "tipo": "CNES_02",
+        "tipo_unidade_original": "02 - CENTRO DE SAUDE/UNIDADE BASICA",
+        "nova_classificacao_original": "001 - UNIDADE BASICA DE SAUDE",
+        "status_cnes_original": "ATIVO",
+        "status_cnes_normalizado": "ativo",
+        "referencia_fonte": "2026-09",
+        "fonte": "CNES",
+        "area_ids": [],
+        "intersecta_suscetibilidade": false,
+        "distancia_2d_m": 409.68,
+        "funcionamento_atual_confirmado": false,
+        "seguranca_confirmada": false,
+        "faixa_distancia": "250 a 500 m"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.060911,
+          -22.886611
+        ]
+      },
+      "properties": {
+        "cnes": "4245687",
+        "nome": "CENTRO DE SAUDE GUANABARA",
+        "tipo": "CNES_02",
+        "tipo_unidade_original": "02 - CENTRO DE SAUDE/UNIDADE BASICA",
+        "nova_classificacao_original": "001 - UNIDADE BASICA DE SAUDE",
+        "status_cnes_original": "ATIVO",
+        "status_cnes_normalizado": "ativo",
+        "referencia_fonte": "2026-09",
+        "fonte": "CNES",
+        "area_ids": [],
+        "intersecta_suscetibilidade": false,
+        "distancia_2d_m": 411.09,
+        "funcionamento_atual_confirmado": false,
+        "seguranca_confirmada": false,
+        "faixa_distancia": "250 a 500 m"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.055601,
+          -22.902801
+        ]
+      },
+      "properties": {
+        "cnes": "2022729",
+        "nome": "CENTRO DE SAUDE CENTRO",
+        "tipo": "CNES_02",
+        "tipo_unidade_original": "02 - CENTRO DE SAUDE/UNIDADE BASICA",
+        "nova_classificacao_original": "001 - UNIDADE BASICA DE SAUDE",
+        "status_cnes_original": "ATIVO",
+        "status_cnes_normalizado": "ativo",
+        "referencia_fonte": "2026-09",
+        "fonte": "CNES",
+        "area_ids": [],
+        "intersecta_suscetibilidade": false,
+        "distancia_2d_m": 717.48,
+        "funcionamento_atual_confirmado": false,
+        "seguranca_confirmada": false,
+        "faixa_distancia": "500 a 1000 m"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.023711,
+          -22.897261
+        ]
+      },
+      "properties": {
+        "cnes": "6028179",
+        "nome": "CENTRO DE SAUDE BOA ESPERANCA",
+        "tipo": "CNES_02",
+        "tipo_unidade_original": "02 - CENTRO DE SAUDE/UNIDADE BASICA",
+        "nova_classificacao_original": "001 - UNIDADE BASICA DE SAUDE",
+        "status_cnes_original": "ATIVO",
+        "status_cnes_normalizado": "ativo",
+        "referencia_fonte": "2026-09",
+        "fonte": "CNES",
+        "area_ids": [],
+        "intersecta_suscetibilidade": false,
+        "distancia_2d_m": 1071.72,
+        "funcionamento_atual_confirmado": false,
+        "seguranca_confirmada": false,
+        "faixa_distancia": "Acima de 1000 m"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.036431,
+          -22.934381
+        ]
+      },
+      "properties": {
+        "cnes": "2022680",
+        "nome": "CENTRO DE SAUDE SANTA ODILA",
+        "tipo": "CNES_02",
+        "tipo_unidade_original": "02 - CENTRO DE SAUDE/UNIDADE BASICA",
+        "nova_classificacao_original": "001 - UNIDADE BASICA DE SAUDE",
+        "status_cnes_original": "ATIVO",
+        "status_cnes_normalizado": "ativo",
+        "referencia_fonte": "2026-09",
+        "fonte": "CNES",
+        "area_ids": [],
+        "intersecta_suscetibilidade": false,
+        "distancia_2d_m": 1732.25,
+        "funcionamento_atual_confirmado": false,
+        "seguranca_confirmada": false,
+        "faixa_distancia": "Acima de 1000 m"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.066321,
+          -22.855951
+        ]
+      },
+      "properties": {
+        "cnes": "2023199",
+        "nome": "CENTRO DE SAUDE COSTA E SILVA",
+        "tipo": "CNES_02",
+        "tipo_unidade_original": "02 - CENTRO DE SAUDE/UNIDADE BASICA",
+        "nova_classificacao_original": "001 - UNIDADE BASICA DE SAUDE",
+        "status_cnes_original": "ATIVO",
+        "status_cnes_normalizado": "ativo",
+        "referencia_fonte": "2026-09",
+        "fonte": "CNES",
+        "area_ids": [],
+        "intersecta_suscetibilidade": false,
+        "distancia_2d_m": 1880.38,
+        "funcionamento_atual_confirmado": false,
+        "seguranca_confirmada": false,
+        "faixa_distancia": "Acima de 1000 m"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.017731,
+          -22.934141
+        ]
+      },
+      "properties": {
+        "cnes": "2022796",
+        "nome": "CENTRO DE SAUDE JARDIM ESMERALDINA",
+        "tipo": "CNES_02",
+        "tipo_unidade_original": "02 - CENTRO DE SAUDE/UNIDADE BASICA",
+        "nova_classificacao_original": "001 - UNIDADE BASICA DE SAUDE",
+        "status_cnes_original": "ATIVO",
+        "status_cnes_normalizado": "ativo",
+        "referencia_fonte": "2026-09",
+        "fonte": "CNES",
+        "area_ids": [],
+        "intersecta_suscetibilidade": false,
+        "distancia_2d_m": 2088.19,
+        "funcionamento_atual_confirmado": false,
+        "seguranca_confirmada": false,
+        "faixa_distancia": "Acima de 1000 m"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.040241,
+          -22.939631
+        ]
+      },
+      "properties": {
+        "cnes": "2023202",
+        "nome": "CENTRO DE SAUDE VILA IPE",
+        "tipo": "CNES_02",
+        "tipo_unidade_original": "02 - CENTRO DE SAUDE/UNIDADE BASICA",
+        "nova_classificacao_original": "001 - UNIDADE BASICA DE SAUDE",
+        "status_cnes_original": "ATIVO",
+        "status_cnes_normalizado": "ativo",
+        "referencia_fonte": "2026-09",
+        "fonte": "CNES",
+        "area_ids": [],
+        "intersecta_suscetibilidade": false,
+        "distancia_2d_m": 2403.11,
+        "funcionamento_atual_confirmado": false,
+        "seguranca_confirmada": false,
+        "faixa_distancia": "Acima de 1000 m"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.022971,
+          -22.940991
+        ]
+      },
+      "properties": {
+        "cnes": "2022915",
+        "nome": "CENTRO DE SAUDE SAO VICENTE",
+        "tipo": "CNES_02",
+        "tipo_unidade_original": "02 - CENTRO DE SAUDE/UNIDADE BASICA",
+        "nova_classificacao_original": "001 - UNIDADE BASICA DE SAUDE",
+        "status_cnes_original": "ATIVO",
+        "status_cnes_normalizado": "ativo",
+        "referencia_fonte": "2026-09",
+        "fonte": "CNES",
+        "area_ids": [],
+        "intersecta_suscetibilidade": false,
+        "distancia_2d_m": 2508.27,
+        "funcionamento_atual_confirmado": false,
+        "seguranca_confirmada": false,
+        "faixa_distancia": "Acima de 1000 m"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.077381,
+          -22.915471
+        ]
+      },
+      "properties": {
+        "cnes": "2022656",
+        "nome": "CENTRO DE SAUDE SAO BERNARDO",
+        "tipo": "CNES_02",
+        "tipo_unidade_original": "02 - CENTRO DE SAUDE/UNIDADE BASICA",
+        "nova_classificacao_original": "001 - UNIDADE BASICA DE SAUDE",
+        "status_cnes_original": "ATIVO",
+        "status_cnes_normalizado": "ativo",
+        "referencia_fonte": "2026-09",
+        "fonte": "CNES",
+        "area_ids": [],
+        "intersecta_suscetibilidade": false,
+        "distancia_2d_m": 2569.45,
+        "funcionamento_atual_confirmado": false,
+        "seguranca_confirmada": false,
+        "faixa_distancia": "Acima de 1000 m"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.055731,
+          -22.755841
+        ]
+      },
+      "properties": {
+        "cnes": "6032443",
+        "nome": "CENTRO DE SAUDE VILLAGE",
+        "tipo": "CNES_02",
+        "tipo_unidade_original": "02 - CENTRO DE SAUDE/UNIDADE BASICA",
+        "nova_classificacao_original": "001 - UNIDADE BASICA DE SAUDE",
+        "status_cnes_original": "ATIVO",
+        "status_cnes_normalizado": "ativo",
+        "referencia_fonte": "2026-09",
+        "fonte": "CNES",
+        "area_ids": [],
+        "intersecta_suscetibilidade": false,
+        "distancia_2d_m": 3026.32,
+        "funcionamento_atual_confirmado": false,
+        "seguranca_confirmada": false,
+        "faixa_distancia": "Acima de 1000 m"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.092261,
+          -22.901481
+        ]
+      },
+      "properties": {
+        "cnes": "2022672",
+        "nome": "CENTRO DE SAUDE JARDIM AURELIA",
+        "tipo": "CNES_02",
+        "tipo_unidade_original": "02 - CENTRO DE SAUDE/UNIDADE BASICA",
+        "nova_classificacao_original": "001 - UNIDADE BASICA DE SAUDE",
+        "status_cnes_original": "ATIVO",
+        "status_cnes_normalizado": "ativo",
+        "referencia_fonte": "2026-09",
+        "fonte": "CNES",
+        "area_ids": [],
+        "intersecta_suscetibilidade": false,
+        "distancia_2d_m": 3127.31,
+        "funcionamento_atual_confirmado": false,
+        "seguranca_confirmada": false,
+        "faixa_distancia": "Acima de 1000 m"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.078951,
+          -22.831331
+        ]
+      },
+      "properties": {
+        "cnes": "2022664",
+        "nome": "CENTRO DE SAUDE BARAO GERALDO",
+        "tipo": "CNES_02",
+        "tipo_unidade_original": "02 - CENTRO DE SAUDE/UNIDADE BASICA",
+        "nova_classificacao_original": "001 - UNIDADE BASICA DE SAUDE",
+        "status_cnes_original": "ATIVO",
+        "status_cnes_normalizado": "ativo",
+        "referencia_fonte": "2026-09",
+        "fonte": "CNES",
+        "area_ids": [],
+        "intersecta_suscetibilidade": false,
+        "distancia_2d_m": 3450.37,
+        "funcionamento_atual_confirmado": false,
+        "seguranca_confirmada": false,
+        "faixa_distancia": "Acima de 1000 m"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.059801,
+          -22.945981
+        ]
+      },
+      "properties": {
+        "cnes": "2022818",
+        "nome": "CENTRO DE SAUDE PARQUE DA FIGUEIRA",
+        "tipo": "CNES_02",
+        "tipo_unidade_original": "02 - CENTRO DE SAUDE/UNIDADE BASICA",
+        "nova_classificacao_original": "001 - UNIDADE BASICA DE SAUDE",
+        "status_cnes_original": "ATIVO",
+        "status_cnes_normalizado": "ativo",
+        "referencia_fonte": "2026-09",
+        "fonte": "CNES",
+        "area_ids": [],
+        "intersecta_suscetibilidade": false,
+        "distancia_2d_m": 3872.62,
+        "funcionamento_atual_confirmado": false,
+        "seguranca_confirmada": false,
+        "faixa_distancia": "Acima de 1000 m"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.969551,
+          -22.876861
+        ]
+      },
+      "properties": {
+        "cnes": "2022702",
+        "nome": "CENTRO DE SAUDE SOUSAS",
+        "tipo": "CNES_02",
+        "tipo_unidade_original": "02 - CENTRO DE SAUDE/UNIDADE BASICA",
+        "nova_classificacao_original": "001 - UNIDADE BASICA DE SAUDE",
+        "status_cnes_original": "ATIVO",
+        "status_cnes_normalizado": "ativo",
+        "referencia_fonte": "2026-09",
+        "fonte": "CNES",
+        "area_ids": [],
+        "intersecta_suscetibilidade": false,
+        "distancia_2d_m": 3925.17,
+        "funcionamento_atual_confirmado": false,
+        "seguranca_confirmada": false,
+        "faixa_distancia": "Acima de 1000 m"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.105491,
+          -22.892791
+        ]
+      },
+      "properties": {
+        "cnes": "2023156",
+        "nome": "CENTRO DE SAUDE JARDIM EULINA",
+        "tipo": "CNES_02",
+        "tipo_unidade_original": "02 - CENTRO DE SAUDE/UNIDADE BASICA",
+        "nova_classificacao_original": "001 - UNIDADE BASICA DE SAUDE",
+        "status_cnes_original": "ATIVO",
+        "status_cnes_normalizado": "ativo",
+        "referencia_fonte": "2026-09",
+        "fonte": "CNES",
+        "area_ids": [],
+        "intersecta_suscetibilidade": false,
+        "distancia_2d_m": 4468.87,
+        "funcionamento_atual_confirmado": false,
+        "seguranca_confirmada": false,
+        "faixa_distancia": "Acima de 1000 m"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.085971,
+          -22.940141
+        ]
+      },
+      "properties": {
+        "cnes": "6032419",
+        "nome": "CENTRO DE SAUDE OZIEL",
+        "tipo": "CNES_02",
+        "tipo_unidade_original": "02 - CENTRO DE SAUDE/UNIDADE BASICA",
+        "nova_classificacao_original": "001 - UNIDADE BASICA DE SAUDE",
+        "status_cnes_original": "ATIVO",
+        "status_cnes_normalizado": "ativo",
+        "referencia_fonte": "2026-09",
+        "fonte": "CNES",
+        "area_ids": [],
+        "intersecta_suscetibilidade": false,
+        "distancia_2d_m": 5128.28,
+        "funcionamento_atual_confirmado": false,
+        "seguranca_confirmada": false,
+        "faixa_distancia": "Acima de 1000 m"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.095721,
+          -22.932711
+        ]
+      },
+      "properties": {
+        "cnes": "2022834",
+        "nome": "CENTRO DE SAUDE VILA RICA",
+        "tipo": "CNES_02",
+        "tipo_unidade_original": "02 - CENTRO DE SAUDE/UNIDADE BASICA",
+        "nova_classificacao_original": "001 - UNIDADE BASICA DE SAUDE",
+        "status_cnes_original": "ATIVO",
+        "status_cnes_normalizado": "ativo",
+        "referencia_fonte": "2026-09",
+        "fonte": "CNES",
+        "area_ids": [],
+        "intersecta_suscetibilidade": false,
+        "distancia_2d_m": 5240.07,
+        "funcionamento_atual_confirmado": false,
+        "seguranca_confirmada": false,
+        "faixa_distancia": "Acima de 1000 m"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.101021,
+          -22.929751
+        ]
+      },
+      "properties": {
+        "cnes": "2022931",
+        "nome": "CENTRO DE SAUDE PEDRO DE AQUINO NETO",
+        "tipo": "CNES_02",
+        "tipo_unidade_original": "02 - CENTRO DE SAUDE/UNIDADE BASICA",
+        "nova_classificacao_original": "001 - UNIDADE BASICA DE SAUDE",
+        "status_cnes_original": "ATIVO",
+        "status_cnes_normalizado": "ativo",
+        "referencia_fonte": "2026-09",
+        "fonte": "CNES",
+        "area_ids": [],
+        "intersecta_suscetibilidade": false,
+        "distancia_2d_m": 5386.72,
+        "funcionamento_atual_confirmado": false,
+        "seguranca_confirmada": false,
+        "faixa_distancia": "Acima de 1000 m"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.112871,
+          -22.914811
+        ]
+      },
+      "properties": {
+        "cnes": "2022842",
+        "nome": "CENTRO DE SAUDE INTEGRACAO",
+        "tipo": "CNES_02",
+        "tipo_unidade_original": "02 - CENTRO DE SAUDE/UNIDADE BASICA",
+        "nova_classificacao_original": "001 - UNIDADE BASICA DE SAUDE",
+        "status_cnes_original": "ATIVO",
+        "status_cnes_normalizado": "ativo",
+        "referencia_fonte": "2026-09",
+        "fonte": "CNES",
+        "area_ids": [],
+        "intersecta_suscetibilidade": false,
+        "distancia_2d_m": 5562.73,
+        "funcionamento_atual_confirmado": false,
+        "seguranca_confirmada": false,
+        "faixa_distancia": "Acima de 1000 m"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.077731,
+          -22.957861
+        ]
+      },
+      "properties": {
+        "cnes": "2023083",
+        "nome": "CENTRO DE SAUDE CARVALHO DE MOURA",
+        "tipo": "CNES_02",
+        "tipo_unidade_original": "02 - CENTRO DE SAUDE/UNIDADE BASICA",
+        "nova_classificacao_original": "001 - UNIDADE BASICA DE SAUDE",
+        "status_cnes_original": "ATIVO",
+        "status_cnes_normalizado": "ativo",
+        "referencia_fonte": "2026-09",
+        "fonte": "CNES",
+        "area_ids": [],
+        "intersecta_suscetibilidade": false,
+        "distancia_2d_m": 5965.83,
+        "funcionamento_atual_confirmado": false,
+        "seguranca_confirmada": false,
+        "faixa_distancia": "Acima de 1000 m"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.107641,
+          -22.852341
+        ]
+      },
+      "properties": {
+        "cnes": "2023172",
+        "nome": "CENTRO DE SAUDE JARDIM SANTA MONICA",
+        "tipo": "CNES_02",
+        "tipo_unidade_original": "02 - CENTRO DE SAUDE/UNIDADE BASICA",
+        "nova_classificacao_original": "001 - UNIDADE BASICA DE SAUDE",
+        "status_cnes_original": "ATIVO",
+        "status_cnes_normalizado": "ativo",
+        "referencia_fonte": "2026-09",
+        "fonte": "CNES",
+        "area_ids": [],
+        "intersecta_suscetibilidade": false,
+        "distancia_2d_m": 6090.01,
+        "funcionamento_atual_confirmado": false,
+        "seguranca_confirmada": false,
+        "faixa_distancia": "Acima de 1000 m"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.113051,
+          -22.927211
+        ]
+      },
+      "properties": {
+        "cnes": "2022788",
+        "nome": "CENTRO DE SAUDE PERSEU LEITE DE BARROS",
+        "tipo": "CNES_02",
+        "tipo_unidade_original": "02 - CENTRO DE SAUDE/UNIDADE BASICA",
+        "nova_classificacao_original": "001 - UNIDADE BASICA DE SAUDE",
+        "status_cnes_original": "ATIVO",
+        "status_cnes_normalizado": "ativo",
+        "referencia_fonte": "2026-09",
+        "fonte": "CNES",
+        "area_ids": [],
+        "intersecta_suscetibilidade": false,
+        "distancia_2d_m": 6198.77,
+        "funcionamento_atual_confirmado": false,
+        "seguranca_confirmada": false,
+        "faixa_distancia": "Acima de 1000 m"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.097861,
+          -22.943811
+        ]
+      },
+      "properties": {
+        "cnes": "2022613",
+        "nome": "CENTRO DE SAUDE CAMPOS ELISEOS",
+        "tipo": "CNES_02",
+        "tipo_unidade_original": "02 - CENTRO DE SAUDE/UNIDADE BASICA",
+        "nova_classificacao_original": "001 - UNIDADE BASICA DE SAUDE",
+        "status_cnes_original": "ATIVO",
+        "status_cnes_normalizado": "ativo",
+        "referencia_fonte": "2026-09",
+        "fonte": "CNES",
+        "area_ids": [],
+        "intersecta_suscetibilidade": false,
+        "distancia_2d_m": 6343.65,
+        "funcionamento_atual_confirmado": false,
+        "seguranca_confirmada": false,
+        "faixa_distancia": "Acima de 1000 m"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.127311,
+          -22.885151
+        ]
+      },
+      "properties": {
+        "cnes": "2022826",
+        "nome": "CENTRO DE SAUDE BOA VISTA",
+        "tipo": "CNES_02",
+        "tipo_unidade_original": "02 - CENTRO DE SAUDE/UNIDADE BASICA",
+        "nova_classificacao_original": "001 - UNIDADE BASICA DE SAUDE",
+        "status_cnes_original": "ATIVO",
+        "status_cnes_normalizado": "ativo",
+        "referencia_fonte": "2026-09",
+        "fonte": "CNES",
+        "area_ids": [],
+        "intersecta_suscetibilidade": false,
+        "distancia_2d_m": 6803.91,
+        "funcionamento_atual_confirmado": false,
+        "seguranca_confirmada": false,
+        "faixa_distancia": "Acima de 1000 m"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.943041,
+          -22.887271
+        ]
+      },
+      "properties": {
+        "cnes": "2023210",
+        "nome": "CENTRO DE SAUDE JOAQUIM EGIDIO",
+        "tipo": "CNES_02",
+        "tipo_unidade_original": "02 - CENTRO DE SAUDE/UNIDADE BASICA",
+        "nova_classificacao_original": "001 - UNIDADE BASICA DE SAUDE",
+        "status_cnes_original": "ATIVO",
+        "status_cnes_normalizado": "ativo",
+        "referencia_fonte": "2026-09",
+        "fonte": "CNES",
+        "area_ids": [],
+        "intersecta_suscetibilidade": false,
+        "distancia_2d_m": 6841.49,
+        "funcionamento_atual_confirmado": false,
+        "seguranca_confirmada": false,
+        "faixa_distancia": "Acima de 1000 m"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.119711,
+          -22.847701
+        ]
+      },
+      "properties": {
+        "cnes": "2023318",
+        "nome": "CENTRO DE SAUDE JARDIM SAO MARCOS",
+        "tipo": "CNES_02",
+        "tipo_unidade_original": "02 - CENTRO DE SAUDE/UNIDADE BASICA",
+        "nova_classificacao_original": "001 - UNIDADE BASICA DE SAUDE",
+        "status_cnes_original": "ATIVO",
+        "status_cnes_normalizado": "ativo",
+        "referencia_fonte": "2026-09",
+        "fonte": "CNES",
+        "area_ids": [],
+        "intersecta_suscetibilidade": false,
+        "distancia_2d_m": 7033.11,
+        "funcionamento_atual_confirmado": false,
+        "seguranca_confirmada": false,
+        "faixa_distancia": "Acima de 1000 m"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.121771,
+          -22.929621
+        ]
+      },
+      "properties": {
+        "cnes": "2022923",
+        "nome": "CENTRO DE SAUDE JARDIM IPAUSSURAMA",
+        "tipo": "CNES_02",
+        "tipo_unidade_original": "02 - CENTRO DE SAUDE/UNIDADE BASICA",
+        "nova_classificacao_original": "001 - UNIDADE BASICA DE SAUDE",
+        "status_cnes_original": "ATIVO",
+        "status_cnes_normalizado": "ativo",
+        "referencia_fonte": "2026-09",
+        "fonte": "CNES",
+        "area_ids": [],
+        "intersecta_suscetibilidade": false,
+        "distancia_2d_m": 7100.93,
+        "funcionamento_atual_confirmado": false,
+        "seguranca_confirmada": false,
+        "faixa_distancia": "Acima de 1000 m"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.115051,
+          -22.939731
+        ]
+      },
+      "properties": {
+        "cnes": "2033941",
+        "nome": "CENTRO DE SAUDE SANTA LUCIA",
+        "tipo": "CNES_02",
+        "tipo_unidade_original": "02 - CENTRO DE SAUDE/UNIDADE BASICA",
+        "nova_classificacao_original": "001 - UNIDADE BASICA DE SAUDE",
+        "status_cnes_original": "ATIVO",
+        "status_cnes_normalizado": "ativo",
+        "referencia_fonte": "2026-09",
+        "fonte": "CNES",
+        "area_ids": [],
+        "intersecta_suscetibilidade": false,
+        "distancia_2d_m": 7196.95,
+        "funcionamento_atual_confirmado": false,
+        "seguranca_confirmada": false,
+        "faixa_distancia": "Acima de 1000 m"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.976241,
+          -22.761211
+        ]
+      },
+      "properties": {
+        "cnes": "6028195",
+        "nome": "CENTRO DE SAUDE CARLOS GOMES",
+        "tipo": "CNES_02",
+        "tipo_unidade_original": "02 - CENTRO DE SAUDE/UNIDADE BASICA",
+        "nova_classificacao_original": "001 - UNIDADE BASICA DE SAUDE",
+        "status_cnes_original": "ATIVO",
+        "status_cnes_normalizado": "ativo",
+        "referencia_fonte": "2026-09",
+        "fonte": "CNES",
+        "area_ids": [],
+        "intersecta_suscetibilidade": false,
+        "distancia_2d_m": 7243.13,
+        "funcionamento_atual_confirmado": false,
+        "seguranca_confirmada": false,
+        "faixa_distancia": "Acima de 1000 m"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.0959701,
+          -22.9598681
+        ]
+      },
+      "properties": {
+        "cnes": "2023628",
+        "nome": "CENTRO DE SAUDE SAO JOSE",
+        "tipo": "CNES_02",
+        "tipo_unidade_original": "02 - CENTRO DE SAUDE/UNIDADE BASICA",
+        "nova_classificacao_original": "001 - UNIDADE BASICA DE SAUDE",
+        "status_cnes_original": "ATIVO",
+        "status_cnes_normalizado": "ativo",
+        "referencia_fonte": "2026-09",
+        "fonte": "CNES",
+        "area_ids": [],
+        "intersecta_suscetibilidade": false,
+        "distancia_2d_m": 7333.86,
+        "funcionamento_atual_confirmado": false,
+        "seguranca_confirmada": false,
+        "faixa_distancia": "Acima de 1000 m"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.122021,
+          -22.940851
+        ]
+      },
+      "properties": {
+        "cnes": "3385116",
+        "nome": "CENTRO DE SAUDE VILA UNIAO",
+        "tipo": "CNES_02",
+        "tipo_unidade_original": "02 - CENTRO DE SAUDE/UNIDADE BASICA",
+        "nova_classificacao_original": "001 - UNIDADE BASICA DE SAUDE",
+        "status_cnes_original": "ATIVO",
+        "status_cnes_normalizado": "ativo",
+        "referencia_fonte": "2026-09",
+        "fonte": "CNES",
+        "area_ids": [],
+        "intersecta_suscetibilidade": false,
+        "distancia_2d_m": 7826.68,
+        "funcionamento_atual_confirmado": false,
+        "seguranca_confirmada": false,
+        "faixa_distancia": "Acima de 1000 m"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.112231,
+          -22.953011
+        ]
+      },
+      "properties": {
+        "cnes": "2039664",
+        "nome": "CENTRO DE SAUDE JARDIM CAPIVARI",
+        "tipo": "CNES_02",
+        "tipo_unidade_original": "02 - CENTRO DE SAUDE/UNIDADE BASICA",
+        "nova_classificacao_original": "001 - UNIDADE BASICA DE SAUDE",
+        "status_cnes_original": "ATIVO",
+        "status_cnes_normalizado": "ativo",
+        "referencia_fonte": "2026-09",
+        "fonte": "CNES",
+        "area_ids": [],
+        "intersecta_suscetibilidade": false,
+        "distancia_2d_m": 8050.37,
+        "funcionamento_atual_confirmado": false,
+        "seguranca_confirmada": false,
+        "faixa_distancia": "Acima de 1000 m"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.143161,
+          -22.846841
+        ]
+      },
+      "properties": {
+        "cnes": "3950220",
+        "nome": "CENTRO DE SAUDE CASSIO RAPOSO DO AMARAL",
+        "tipo": "CNES_02",
+        "tipo_unidade_original": "02 - CENTRO DE SAUDE/UNIDADE BASICA",
+        "nova_classificacao_original": "001 - UNIDADE BASICA DE SAUDE",
+        "status_cnes_original": "ATIVO",
+        "status_cnes_normalizado": "ativo",
+        "referencia_fonte": "2026-09",
+        "fonte": "CNES",
+        "area_ids": [],
+        "intersecta_suscetibilidade": false,
+        "distancia_2d_m": 8254.26,
+        "funcionamento_atual_confirmado": false,
+        "seguranca_confirmada": false,
+        "faixa_distancia": "Acima de 1000 m"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.140041,
+          -22.870541
+        ]
+      },
+      "properties": {
+        "cnes": "6032427",
+        "nome": "CENTRO DE SAUDE ROSALIA",
+        "tipo": "CNES_02",
+        "tipo_unidade_original": "02 - CENTRO DE SAUDE/UNIDADE BASICA",
+        "nova_classificacao_original": "001 - UNIDADE BASICA DE SAUDE",
+        "status_cnes_original": "ATIVO",
+        "status_cnes_normalizado": "ativo",
+        "referencia_fonte": "2026-09",
+        "fonte": "CNES",
+        "area_ids": [],
+        "intersecta_suscetibilidade": false,
+        "distancia_2d_m": 8480.97,
+        "funcionamento_atual_confirmado": false,
+        "seguranca_confirmada": false,
+        "faixa_distancia": "Acima de 1000 m"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.156571,
+          -22.840321
+        ]
+      },
+      "properties": {
+        "cnes": "7520433",
+        "nome": "CENTRO DE SAUDE SAN MARTIN",
+        "tipo": "CNES_02",
+        "tipo_unidade_original": "02 - CENTRO DE SAUDE/UNIDADE BASICA",
+        "nova_classificacao_original": "001 - UNIDADE BASICA DE SAUDE",
+        "status_cnes_original": "ATIVO",
+        "status_cnes_normalizado": "ativo",
+        "referencia_fonte": "2026-09",
+        "fonte": "CNES",
+        "area_ids": [],
+        "intersecta_suscetibilidade": false,
+        "distancia_2d_m": 8653.99,
+        "funcionamento_atual_confirmado": false,
+        "seguranca_confirmada": false,
+        "faixa_distancia": "Acima de 1000 m"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.148061,
+          -22.894941
+        ]
+      },
+      "properties": {
+        "cnes": "2023377",
+        "nome": "CENTRO DE SAUDE PARQUE SANTA BARBARA",
+        "tipo": "CNES_02",
+        "tipo_unidade_original": "02 - CENTRO DE SAUDE/UNIDADE BASICA",
+        "nova_classificacao_original": "001 - UNIDADE BASICA DE SAUDE",
+        "status_cnes_original": "ATIVO",
+        "status_cnes_normalizado": "ativo",
+        "referencia_fonte": "2026-09",
+        "fonte": "CNES",
+        "area_ids": [],
+        "intersecta_suscetibilidade": false,
+        "distancia_2d_m": 8817.59,
+        "funcionamento_atual_confirmado": false,
+        "seguranca_confirmada": false,
+        "faixa_distancia": "Acima de 1000 m"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.138181,
+          -22.935641
+        ]
+      },
+      "properties": {
+        "cnes": "6032478",
+        "nome": "CENTRO DE SAUDE SATELITE IRIS I",
+        "tipo": "CNES_02",
+        "tipo_unidade_original": "02 - CENTRO DE SAUDE/UNIDADE BASICA",
+        "nova_classificacao_original": "001 - UNIDADE BASICA DE SAUDE",
+        "status_cnes_original": "ATIVO",
+        "status_cnes_normalizado": "ativo",
+        "referencia_fonte": "2026-09",
+        "fonte": "CNES",
+        "area_ids": [],
+        "intersecta_suscetibilidade": false,
+        "distancia_2d_m": 8894.27,
+        "funcionamento_atual_confirmado": false,
+        "seguranca_confirmada": false,
+        "faixa_distancia": "Acima de 1000 m"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.105131,
+          -22.978241
+        ]
+      },
+      "properties": {
+        "cnes": "2037270",
+        "nome": "CENTRO DE SAUDE SANTOS DUMONT",
+        "tipo": "CNES_02",
+        "tipo_unidade_original": "02 - CENTRO DE SAUDE/UNIDADE BASICA",
+        "nova_classificacao_original": "001 - UNIDADE BASICA DE SAUDE",
+        "status_cnes_original": "ATIVO",
+        "status_cnes_normalizado": "ativo",
+        "referencia_fonte": "2026-09",
+        "fonte": "CNES",
+        "area_ids": [],
+        "intersecta_suscetibilidade": false,
+        "distancia_2d_m": 9468.41,
+        "funcionamento_atual_confirmado": false,
+        "seguranca_confirmada": false,
+        "faixa_distancia": "Acima de 1000 m"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.101961,
+          -22.986131
+        ]
+      },
+      "properties": {
+        "cnes": "9294481",
+        "nome": "CENTRO DE SAUDE SAN DIEGO",
+        "tipo": "CNES_02",
+        "tipo_unidade_original": "02 - CENTRO DE SAUDE/UNIDADE BASICA",
+        "nova_classificacao_original": "001 - UNIDADE BASICA DE SAUDE",
+        "status_cnes_original": "ATIVO",
+        "status_cnes_normalizado": "ativo",
+        "referencia_fonte": "2026-09",
+        "fonte": "CNES",
+        "area_ids": [],
+        "intersecta_suscetibilidade": false,
+        "distancia_2d_m": 9956.33,
+        "funcionamento_atual_confirmado": false,
+        "seguranca_confirmada": false,
+        "faixa_distancia": "Acima de 1000 m"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.150401,
+          -22.936411
+        ]
+      },
+      "properties": {
+        "cnes": "9725407",
+        "nome": "CENTRO DE SAUDE VICENTE PISANI NETO",
+        "tipo": "CNES_02",
+        "tipo_unidade_original": "02 - CENTRO DE SAUDE/UNIDADE BASICA",
+        "nova_classificacao_original": "001 - UNIDADE BASICA DE SAUDE",
+        "status_cnes_original": "ATIVO",
+        "status_cnes_normalizado": "ativo",
+        "referencia_fonte": "2026-09",
+        "fonte": "CNES",
+        "area_ids": [],
+        "intersecta_suscetibilidade": false,
+        "distancia_2d_m": 10048.66,
+        "funcionamento_atual_confirmado": false,
+        "seguranca_confirmada": false,
+        "faixa_distancia": "Acima de 1000 m"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.153401,
+          -22.863141
+        ]
+      },
+      "properties": {
+        "cnes": "2023091",
+        "nome": "CENTRO DE SAUDE VILA PADRE ANCHIETA",
+        "tipo": "CNES_02",
+        "tipo_unidade_original": "02 - CENTRO DE SAUDE/UNIDADE BASICA",
+        "nova_classificacao_original": "001 - UNIDADE BASICA DE SAUDE",
+        "status_cnes_original": "ATIVO",
+        "status_cnes_normalizado": "ativo",
+        "referencia_fonte": "2026-09",
+        "fonte": "CNES",
+        "area_ids": [],
+        "intersecta_suscetibilidade": false,
+        "distancia_2d_m": 10049.48,
+        "funcionamento_atual_confirmado": false,
+        "seguranca_confirmada": false,
+        "faixa_distancia": "Acima de 1000 m"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.126431,
+          -22.971601
+        ]
+      },
+      "properties": {
+        "cnes": "2037262",
+        "nome": "CENTRO DE SAUDE JARDIM AEROPORTO",
+        "tipo": "CNES_02",
+        "tipo_unidade_original": "02 - CENTRO DE SAUDE/UNIDADE BASICA",
+        "nova_classificacao_original": "001 - UNIDADE BASICA DE SAUDE",
+        "status_cnes_original": "ATIVO",
+        "status_cnes_normalizado": "ativo",
+        "referencia_fonte": "2026-09",
+        "fonte": "CNES",
+        "area_ids": [],
+        "intersecta_suscetibilidade": false,
+        "distancia_2d_m": 10540.98,
+        "funcionamento_atual_confirmado": false,
+        "seguranca_confirmada": false,
+        "faixa_distancia": "Acima de 1000 m"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.122061,
+          -22.978601
+        ]
+      },
+      "properties": {
+        "cnes": "2046318",
+        "nome": "CENTRO DE SAUDE DIC III",
+        "tipo": "CNES_02",
+        "tipo_unidade_original": "02 - CENTRO DE SAUDE/UNIDADE BASICA",
+        "nova_classificacao_original": "001 - UNIDADE BASICA DE SAUDE",
+        "status_cnes_original": "ATIVO",
+        "status_cnes_normalizado": "ativo",
+        "referencia_fonte": "2026-09",
+        "fonte": "CNES",
+        "area_ids": [],
+        "intersecta_suscetibilidade": false,
+        "distancia_2d_m": 10701.98,
+        "funcionamento_atual_confirmado": false,
+        "seguranca_confirmada": false,
+        "faixa_distancia": "Acima de 1000 m"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.162681,
+          -22.932381
+        ]
+      },
+      "properties": {
+        "cnes": "2023067",
+        "nome": "CENTRO DE SAUDE JARDIM ROSSIN",
+        "tipo": "CNES_02",
+        "tipo_unidade_original": "02 - CENTRO DE SAUDE/UNIDADE BASICA",
+        "nova_classificacao_original": "001 - UNIDADE BASICA DE SAUDE",
+        "status_cnes_original": "ATIVO",
+        "status_cnes_normalizado": "ativo",
+        "referencia_fonte": "2026-09",
+        "fonte": "CNES",
+        "area_ids": [],
+        "intersecta_suscetibilidade": false,
+        "distancia_2d_m": 11031.24,
+        "funcionamento_atual_confirmado": false,
+        "seguranca_confirmada": false,
+        "faixa_distancia": "Acima de 1000 m"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.119521,
+          -22.988881
+        ]
+      },
+      "properties": {
+        "cnes": "3956296",
+        "nome": "CENTRO DE SAUDE SANTO ANTONIO",
+        "tipo": "CNES_02",
+        "tipo_unidade_original": "02 - CENTRO DE SAUDE/UNIDADE BASICA",
+        "nova_classificacao_original": "001 - UNIDADE BASICA DE SAUDE",
+        "status_cnes_original": "ATIVO",
+        "status_cnes_normalizado": "ativo",
+        "referencia_fonte": "2026-09",
+        "fonte": "CNES",
+        "area_ids": [],
+        "intersecta_suscetibilidade": false,
+        "distancia_2d_m": 11327.83,
+        "funcionamento_atual_confirmado": false,
+        "seguranca_confirmada": false,
+        "faixa_distancia": "Acima de 1000 m"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.162401,
+          -22.940921
+        ]
+      },
+      "properties": {
+        "cnes": "2022850",
+        "nome": "CENTRO DE SAUDE JARDIM FLORENCE",
+        "tipo": "CNES_02",
+        "tipo_unidade_original": "02 - CENTRO DE SAUDE/UNIDADE BASICA",
+        "nova_classificacao_original": "001 - UNIDADE BASICA DE SAUDE",
+        "status_cnes_original": "ATIVO",
+        "status_cnes_normalizado": "ativo",
+        "referencia_fonte": "2026-09",
+        "fonte": "CNES",
+        "area_ids": [],
+        "intersecta_suscetibilidade": false,
+        "distancia_2d_m": 11374.91,
+        "funcionamento_atual_confirmado": false,
+        "seguranca_confirmada": false,
+        "faixa_distancia": "Acima de 1000 m"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.160541,
+          -22.947651
+        ]
+      },
+      "properties": {
+        "cnes": "4478576",
+        "nome": "CENTRO DE SAUDE SIRIUS COSMOS",
+        "tipo": "CNES_02",
+        "tipo_unidade_original": "02 - CENTRO DE SAUDE/UNIDADE BASICA",
+        "nova_classificacao_original": "001 - UNIDADE BASICA DE SAUDE",
+        "status_cnes_original": "ATIVO",
+        "status_cnes_normalizado": "ativo",
+        "referencia_fonte": "2026-09",
+        "fonte": "CNES",
+        "area_ids": [],
+        "intersecta_suscetibilidade": false,
+        "distancia_2d_m": 11545.34,
+        "funcionamento_atual_confirmado": false,
+        "seguranca_confirmada": false,
+        "faixa_distancia": "Acima de 1000 m"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.13182,
+          -22.980327
+        ]
+      },
+      "properties": {
+        "cnes": "9725393",
+        "nome": "CENTRO DE SAUDE DIC VI",
+        "tipo": "CNES_02",
+        "tipo_unidade_original": "02 - CENTRO DE SAUDE/UNIDADE BASICA",
+        "nova_classificacao_original": "001 - UNIDADE BASICA DE SAUDE",
+        "status_cnes_original": "ATIVO",
+        "status_cnes_normalizado": "ativo",
+        "referencia_fonte": "2026-09",
+        "fonte": "CNES",
+        "area_ids": [],
+        "intersecta_suscetibilidade": false,
+        "distancia_2d_m": 11579.75,
+        "funcionamento_atual_confirmado": false,
+        "seguranca_confirmada": false,
+        "faixa_distancia": "Acima de 1000 m"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.106801,
+          -23.002471
+        ]
+      },
+      "properties": {
+        "cnes": "6032397",
+        "nome": "CENTRO DE SAUDE NOVA AMERICA",
+        "tipo": "CNES_02",
+        "tipo_unidade_original": "02 - CENTRO DE SAUDE/UNIDADE BASICA",
+        "nova_classificacao_original": "001 - UNIDADE BASICA DE SAUDE",
+        "status_cnes_original": "ATIVO",
+        "status_cnes_normalizado": "ativo",
+        "referencia_fonte": "2026-09",
+        "fonte": "CNES",
+        "area_ids": [],
+        "intersecta_suscetibilidade": false,
+        "distancia_2d_m": 11732.78,
+        "funcionamento_atual_confirmado": false,
+        "seguranca_confirmada": false,
+        "faixa_distancia": "Acima de 1000 m"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.140321,
+          -22.976721
+        ]
+      },
+      "properties": {
+        "cnes": "2032643",
+        "nome": "CENTRO DE SAUDE DIC I",
+        "tipo": "CNES_02",
+        "tipo_unidade_original": "02 - CENTRO DE SAUDE/UNIDADE BASICA",
+        "nova_classificacao_original": "001 - UNIDADE BASICA DE SAUDE",
+        "status_cnes_original": "ATIVO",
+        "status_cnes_normalizado": "ativo",
+        "referencia_fonte": "2026-09",
+        "fonte": "CNES",
+        "area_ids": [],
+        "intersecta_suscetibilidade": false,
+        "distancia_2d_m": 11923.34,
+        "funcionamento_atual_confirmado": false,
+        "seguranca_confirmada": false,
+        "faixa_distancia": "Acima de 1000 m"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.149751,
+          -22.968861
+        ]
+      },
+      "properties": {
+        "cnes": "2039656",
+        "nome": "CENTRO DE SAUDE VISTA ALEGRE",
+        "tipo": "CNES_02",
+        "tipo_unidade_original": "02 - CENTRO DE SAUDE/UNIDADE BASICA",
+        "nova_classificacao_original": "001 - UNIDADE BASICA DE SAUDE",
+        "status_cnes_original": "ATIVO",
+        "status_cnes_normalizado": "ativo",
+        "referencia_fonte": "2026-09",
+        "fonte": "CNES",
+        "area_ids": [],
+        "intersecta_suscetibilidade": false,
+        "distancia_2d_m": 12000.55,
+        "funcionamento_atual_confirmado": false,
+        "seguranca_confirmada": false,
+        "faixa_distancia": "Acima de 1000 m"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.184031,
+          -22.932701
+        ]
+      },
+      "properties": {
+        "cnes": "6865321",
+        "nome": "CENTRO DE SAUDE SANTA ROSA",
+        "tipo": "CNES_02",
+        "tipo_unidade_original": "02 - CENTRO DE SAUDE/UNIDADE BASICA",
+        "nova_classificacao_original": "001 - UNIDADE BASICA DE SAUDE",
+        "status_cnes_original": "ATIVO",
+        "status_cnes_normalizado": "ativo",
+        "referencia_fonte": "2026-09",
+        "fonte": "CNES",
+        "area_ids": [],
+        "intersecta_suscetibilidade": false,
+        "distancia_2d_m": 13113.14,
+        "funcionamento_atual_confirmado": false,
+        "seguranca_confirmada": false,
+        "faixa_distancia": "Acima de 1000 m"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.149531,
+          -22.988261
+        ]
+      },
+      "properties": {
+        "cnes": "2034263",
+        "nome": "CENTRO DE SAUDE SAO CRISTOVAO",
+        "tipo": "CNES_02",
+        "tipo_unidade_original": "02 - CENTRO DE SAUDE/UNIDADE BASICA",
+        "nova_classificacao_original": "001 - UNIDADE BASICA DE SAUDE",
+        "status_cnes_original": "ATIVO",
+        "status_cnes_normalizado": "ativo",
+        "referencia_fonte": "2026-09",
+        "fonte": "CNES",
+        "area_ids": [],
+        "intersecta_suscetibilidade": false,
+        "distancia_2d_m": 13505.48,
+        "funcionamento_atual_confirmado": false,
+        "seguranca_confirmada": false,
+        "faixa_distancia": "Acima de 1000 m"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.179411,
+          -22.953281
+        ]
+      },
+      "properties": {
+        "cnes": "6032362",
+        "nome": "CENTRO DE SAUDE LISA",
+        "tipo": "CNES_02",
+        "tipo_unidade_original": "02 - CENTRO DE SAUDE/UNIDADE BASICA",
+        "nova_classificacao_original": "001 - UNIDADE BASICA DE SAUDE",
+        "status_cnes_original": "ATIVO",
+        "status_cnes_normalizado": "ativo",
+        "referencia_fonte": "2026-09",
+        "fonte": "CNES",
+        "area_ids": [],
+        "intersecta_suscetibilidade": false,
+        "distancia_2d_m": 13546.28,
+        "funcionamento_atual_confirmado": false,
+        "seguranca_confirmada": false,
+        "faixa_distancia": "Acima de 1000 m"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.187471,
+          -22.948321
+        ]
+      },
+      "properties": {
+        "cnes": "2023598",
+        "nome": "CENTRO DE SAUDE PARQUE VALENCA",
+        "tipo": "CNES_02",
+        "tipo_unidade_original": "02 - CENTRO DE SAUDE/UNIDADE BASICA",
+        "nova_classificacao_original": "001 - UNIDADE BASICA DE SAUDE",
+        "status_cnes_original": "ATIVO",
+        "status_cnes_normalizado": "ativo",
+        "referencia_fonte": "2026-09",
+        "fonte": "CNES",
+        "area_ids": [],
+        "intersecta_suscetibilidade": false,
+        "distancia_2d_m": 14055.09,
+        "funcionamento_atual_confirmado": false,
+        "seguranca_confirmada": false,
+        "faixa_distancia": "Acima de 1000 m"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.171351,
+          -22.977401
+        ]
+      },
+      "properties": {
+        "cnes": "2040719",
+        "nome": "CENTRO DE SAUDE UNIAO DOS BAIRROS",
+        "tipo": "CNES_02",
+        "tipo_unidade_original": "02 - CENTRO DE SAUDE/UNIDADE BASICA",
+        "nova_classificacao_original": "001 - UNIDADE BASICA DE SAUDE",
+        "status_cnes_original": "ATIVO",
+        "status_cnes_normalizado": "ativo",
+        "referencia_fonte": "2026-09",
+        "fonte": "CNES",
+        "area_ids": [],
+        "intersecta_suscetibilidade": false,
+        "distancia_2d_m": 14306.83,
+        "funcionamento_atual_confirmado": false,
+        "seguranca_confirmada": false,
+        "faixa_distancia": "Acima de 1000 m"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.114791,
+          -23.028221
+        ]
+      },
+      "properties": {
+        "cnes": "6032605",
+        "nome": "CENTRO DE SAUDE CAMPO BELO",
+        "tipo": "CNES_02",
+        "tipo_unidade_original": "02 - CENTRO DE SAUDE/UNIDADE BASICA",
+        "nova_classificacao_original": "001 - UNIDADE BASICA DE SAUDE",
+        "status_cnes_original": "ATIVO",
+        "status_cnes_normalizado": "ativo",
+        "referencia_fonte": "2026-09",
+        "fonte": "CNES",
+        "area_ids": [],
+        "intersecta_suscetibilidade": false,
+        "distancia_2d_m": 14585.41,
+        "funcionamento_atual_confirmado": false,
+        "seguranca_confirmada": false,
+        "faixa_distancia": "Acima de 1000 m"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.192251,
+          -22.958211
+        ]
+      },
+      "properties": {
+        "cnes": "3190188",
+        "nome": "CENTRO DE SAUDE PARQUE ITAJAI",
+        "tipo": "CNES_02",
+        "tipo_unidade_original": "02 - CENTRO DE SAUDE/UNIDADE BASICA",
+        "nova_classificacao_original": "001 - UNIDADE BASICA DE SAUDE",
+        "status_cnes_original": "ATIVO",
+        "status_cnes_normalizado": "ativo",
+        "referencia_fonte": "2026-09",
+        "fonte": "CNES",
+        "area_ids": [],
+        "intersecta_suscetibilidade": false,
+        "distancia_2d_m": 14967.53,
+        "funcionamento_atual_confirmado": false,
+        "seguranca_confirmada": false,
+        "faixa_distancia": "Acima de 1000 m"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.104681,
+          -23.039141
+        ]
+      },
+      "properties": {
+        "cnes": "2023458",
+        "nome": "CENTRO DE SAUDE SAO DOMINGOS",
+        "tipo": "CNES_02",
+        "tipo_unidade_original": "02 - CENTRO DE SAUDE/UNIDADE BASICA",
+        "nova_classificacao_original": "001 - UNIDADE BASICA DE SAUDE",
+        "status_cnes_original": "ATIVO",
+        "status_cnes_normalizado": "ativo",
+        "referencia_fonte": "2026-09",
+        "fonte": "CNES",
+        "area_ids": [],
+        "intersecta_suscetibilidade": false,
+        "distancia_2d_m": 15129.44,
+        "funcionamento_atual_confirmado": false,
+        "seguranca_confirmada": false,
+        "faixa_distancia": "Acima de 1000 m"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.196741,
+          -22.956151
+        ]
+      },
+      "properties": {
+        "cnes": "2023369",
+        "nome": "CENTRO DE SAUDE PARQUE FLORESTA",
+        "tipo": "CNES_02",
+        "tipo_unidade_original": "02 - CENTRO DE SAUDE/UNIDADE BASICA",
+        "nova_classificacao_original": "001 - UNIDADE BASICA DE SAUDE",
+        "status_cnes_original": "ATIVO",
+        "status_cnes_normalizado": "ativo",
+        "referencia_fonte": "2026-09",
+        "fonte": "CNES",
+        "area_ids": [],
+        "intersecta_suscetibilidade": false,
+        "distancia_2d_m": 15280.69,
+        "funcionamento_atual_confirmado": false,
+        "seguranca_confirmada": false,
+        "faixa_distancia": "Acima de 1000 m"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.129641,
+          -23.038301
+        ]
+      },
+      "properties": {
+        "cnes": "6032338",
+        "nome": "CENTRO DE SAUDE FERNANDA",
+        "tipo": "CNES_02",
+        "tipo_unidade_original": "02 - CENTRO DE SAUDE/UNIDADE BASICA",
+        "nova_classificacao_original": "001 - UNIDADE BASICA DE SAUDE",
+        "status_cnes_original": "ATIVO",
+        "status_cnes_normalizado": "ativo",
+        "referencia_fonte": "2026-09",
+        "fonte": "CNES",
+        "area_ids": [],
+        "intersecta_suscetibilidade": false,
+        "distancia_2d_m": 16338.66,
+        "funcionamento_atual_confirmado": false,
+        "seguranca_confirmada": false,
+        "faixa_distancia": "Acima de 1000 m"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.202131,
+          -22.968541
+        ]
+      },
+      "properties": {
+        "cnes": "0411191",
+        "nome": "CENTRO DE SAUDE JARDIM BASSOLI",
+        "tipo": "CNES_02",
+        "tipo_unidade_original": "02 - CENTRO DE SAUDE/UNIDADE BASICA",
+        "nova_classificacao_original": "001 - UNIDADE BASICA DE SAUDE",
+        "status_cnes_original": "ATIVO",
+        "status_cnes_normalizado": "ativo",
+        "referencia_fonte": "2026-09",
+        "fonte": "CNES",
+        "area_ids": [],
+        "intersecta_suscetibilidade": false,
+        "distancia_2d_m": 16398.47,
+        "funcionamento_atual_confirmado": false,
+        "seguranca_confirmada": false,
+        "faixa_distancia": "Acima de 1000 m"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.217371,
+          -22.960551
+        ]
+      },
+      "properties": {
+        "cnes": "6032141",
+        "nome": "CENTRO DE SAUDE CAMPINA GRANDE",
+        "tipo": "CNES_02",
+        "tipo_unidade_original": "02 - CENTRO DE SAUDE/UNIDADE BASICA",
+        "nova_classificacao_original": "001 - UNIDADE BASICA DE SAUDE",
+        "status_cnes_original": "ATIVO",
+        "status_cnes_normalizado": "ativo",
+        "referencia_fonte": "2026-09",
+        "fonte": "CNES",
+        "area_ids": [],
+        "intersecta_suscetibilidade": false,
+        "distancia_2d_m": 17408.1,
+        "funcionamento_atual_confirmado": false,
+        "seguranca_confirmada": false,
+        "faixa_distancia": "Acima de 1000 m"
+      }
+    }
+  ]
+}

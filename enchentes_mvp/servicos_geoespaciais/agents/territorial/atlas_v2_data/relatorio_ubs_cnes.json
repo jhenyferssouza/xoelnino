@@ -1,0 +1,141 @@
+{
+  "versao": "2.3",
+  "referencia_solicitada": "2026-09",
+  "status": "classificacao_cnes02_preliminar",
+  "external_public_alert_permitted": false,
+  "encoding": "utf-8-sig",
+  "registros_csv": 640122,
+  "registros_municipais": 5073,
+  "municipio_metodo": {
+    "codigo_ibge": 5073
+  },
+  "competencias_municipais": {
+    "202609": 5073
+  },
+  "tipos_unidade_municipais": {
+    "22 - CONSULTORIO ISOLADO": 3849,
+    "36 - CLINICA/CENTRO DE ESPECIALIDADE": 430,
+    "39 - UNIDADE DE APOIO DIAGNOSE E TERAPIA (SADT ISOLADO)": 267,
+    "43 - FARMACIA": 165,
+    "04 - POLICLINICA": 85,
+    "81 - CENTRAL DE REGULACAO DO ACESSO": 2,
+    "05 - HOSPITAL GERAL": 33,
+    "62 - HOSPITAL/DIA - ISOLADO": 14,
+    "02 - CENTRO DE SAUDE/UNIDADE BASICA": 69,
+    "77 - SERVICO DE ATENCAO DOMICILIAR ISOLADO(HOME CARE)": 14,
+    "68 - CENTRAL DE GESTAO EM SAUDE": 15,
+    "69 - CENTRO DE ATENCAO HEMOTERAPIA E OU HEMATOLOGICA": 15,
+    "42 - UNIDADE MOVEL DE NIVEL PRE-HOSPITALAR NA AREA DE URGENCIA": 30,
+    "01 - POSTO DE SAUDE": 6,
+    "85 - CENTRO DE IMUNIZACAO": 6,
+    "83 - POLO DE PREVENCAO DE DOENCAS E AGRAVOS E PROMOCAO DA SAUDE": 13,
+    "74 - POLO ACADEMIA DA SAUDE": 1,
+    "73 - PRONTO ATENDIMENTO": 8,
+    "75 - TELESSAUDE": 14,
+    "07 - HOSPITAL ESPECIALIZADO": 7,
+    "50 - UNIDADE DE VIGILANCIA EM SAUDE": 10,
+    "84 - CENTRAL DE ABASTECIMENTO": 2,
+    "70 - CENTRO DE ATENCAO PSICOSSOCIAL": 15,
+    "80 - LABORATORIO DE SAUDE PUBLICA": 1,
+    "76 - CENTRAL DE REGULACAO MEDICA DAS URGENCIAS": 1,
+    "60 - COOPERATIVA OU EMPRESA DE CESSAO DE TRABALHADORES NA SAUDE": 1
+  },
+  "novas_classificacoes_municipais": {
+    "016 - AMBULATORIO": 4136,
+    "018 - UNIDADE DE APOIO DIAGNOSTICO": 223,
+    "-": 216,
+    "009 - FARMACIA": 164,
+    "003 - CENTRAL DE REGULACAO": 3,
+    "006 - HOSPITAL": 40,
+    "001 - UNIDADE BASICA DE SAUDE": 69,
+    "017 - UNIDADE DE ATENCAO PSICOSSOCIAL": 17,
+    "002 - CENTRAL DE GESTAO EM SAUDE": 26,
+    "010 - UNIDADE DE ATENCAO HEMATOLOGICA E/OU HEMOTERAPICA": 16,
+    "008 - PRONTO ATENDIMENTO": 32,
+    "012 - UNIDADE DE ATENCAO DOMICILIAR": 15,
+    "026 - ESTABELECIMENTO HOSPITALAR EM TRS": 2,
+    "025 - CENTRO DE IMUNIZACAO": 22,
+    "015 - UNIDADE DE REABILITACAO": 43,
+    "013 - POLO DE PREVENCAO DE DOENCAS E AGRAVOS E PROMOCAO DA SAUDE": 17,
+    "019 - UNIDADE DE TERAPIAS ESPECIAIS": 13,
+    "011 - NUCLEO DE TELESSAUDE": 12,
+    "004 - CENTRAL DE ABASTECIMENTO": 2,
+    "021 - UNIDADE DE VIGILANCIA DE ZOONOSES": 1,
+    "020 - LABORATORIO DE PROTESE DENTARIA": 1,
+    "022 - LABORATORIO DE SAUDE PUBLICA": 1,
+    "023 - CENTRO DE REFERENCIA EM SAUDE DO TRABALHADOR": 1,
+    "000 - OUTROS": 1
+  },
+  "status_municipais": {
+    "ATIVO": 3800,
+    "04 - DESATIVADO - OUTROS": 991,
+    "10 - ENCERRAMENTO DAS ATIVIDADES": 184,
+    "11 - MUDANCA DE MUNICIPIO": 12,
+    "07 - CADASTRADO INDEVIDAMENTE": 19,
+    "01 - DESATIVADO TEMPORARIAMENTE PELA VIGILANCIA SANITARIA": 1,
+    "08 - AUTOMATICAMENTE POR NAO ATUALIZACAO SUPERIOR A 6 MESES": 43,
+    "06 - PELO GESTOR POR DESATUALIZACAO POR PERIODO SUPERIOR A 1 ANO": 22,
+    "03 - DESATIVADO TEMPORARIAMENTE POR REFORMA": 1
+  },
+  "ibge_municipio_candidatos": {
+    "350950": 5073,
+    "430380": 16,
+    "220210": 10
+  },
+  "uf_municipio_candidatos": {
+    "SP": 5073,
+    "RS": 16,
+    "PI": 10
+  },
+  "municipios_codigo_campinas": {
+    "CAMPINAS": 5073
+  },
+  "cabecalho": [
+    "COMPETENCIA",
+    "UF",
+    "IBGE",
+    "MUNICIPIO",
+    "CNES",
+    "NOME_FANTASIA",
+    "NOME_EMPRESARIAL",
+    "CNPJ",
+    "CNPJ_MANTENEDORA",
+    "GESTAO",
+    "TIPO_UNIDADE",
+    "NOVA_CLASSIFICACAO_ESTABELECIMENTOS",
+    "NATUREZA_JURIDICA",
+    "GRUPO_NAT_JUR",
+    "LOGRADOURO",
+    "NUMERO",
+    "COMPLEMENTO",
+    "CEP",
+    "TELEFONE",
+    "EMAIL",
+    "LATITUDE",
+    "LONGITUDE",
+    "STATUS"
+  ],
+  "registros_tipo02": 69,
+  "tipos02_reconhecidos": {
+    "02 - CENTRO DE SAUDE/UNIDADE BASICA": 69
+  },
+  "status_tipo02": {
+    "ATIVO": 69
+  },
+  "novas_classificacoes_tipo02": {
+    "001 - UNIDADE BASICA DE SAUDE": 69
+  },
+  "cnes_unicos_tipo02": 69,
+  "coordenadas_ausentes_ou_incompativeis": 0,
+  "pontos_processados": 69,
+  "pontos_intersectados": 0,
+  "status_tipo02_unicos": {
+    "ativo": 69
+  },
+  "status_pontos_intersectados": {},
+  "pendencias_coordenadas": [],
+  "referencia_fonte": "2026-09",
+  "fonte_sha256": "cfc6c051a5c1f48bbd8c9814894231c9440983817d5208a20ecf42183f33b56b",
+  "atlas_sha256": "0e20ae9bc185ba966307f4617feb5eb6d49a5b5e5868dd6d4dcb447fa925bca4",
+  "limites": "Tipo tradicional 02 somente; todos os status cadastrais preservados, inclusive inativos e desconhecidos. Validar novas classificacoes APS, atividade atual e coordenadas com Prefeitura/CNES. Janela de coordenadas ampla nao substitui limite municipal. Intersecao estatica 2D; nao indica inundacao, bloqueio ou seguranca."
+}

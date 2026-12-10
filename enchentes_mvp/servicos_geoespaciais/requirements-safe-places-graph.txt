@@ -1,0 +1,2 @@
+-r requirements-safe-places-collection.txt
+networkx==3.6.1
