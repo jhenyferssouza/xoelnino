@@ -1,0 +1,2 @@
+-r requirements-safe-places.txt
+osmium==4.3.2

@@ -1,0 +1,13 @@
+{
+  "station_id": "WOKWI-RIO-01",
+  "scenario_id": "serafim_proenca",
+  "environment": "simulation",
+  "status": "proposta_nao_calibrada_pendente_validacao_equipe",
+  "thresholds_cm": {
+    "Alta": 150,
+    "Media": 220,
+    "Baixa": 300
+  },
+  "probability_rule": "informativa_nao_aciona_selecao",
+  "atlas_sha256": "0e20ae9bc185ba966307f4617feb5eb6d49a5b5e5868dd6d4dcb447fa925bca4"
+}

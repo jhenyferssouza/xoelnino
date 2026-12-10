@@ -1,0 +1,30 @@
+{
+  "cenario": "serafim_proenca",
+  "tipo": "suscetibilidade_estatica_nao_previsao",
+  "setores_unicos_base": 2592,
+  "populacao_base": 1139047,
+  "poligonos": 171,
+  "area_susc_km2_uniao": 8.690990272577958,
+  "setores_intersectados": 137,
+  "pop_est_area_susc": 13931.190629604233,
+  "pop_est_por_classe": {
+    "Alta": 4339.118864352649,
+    "Baixa": 7815.290918691165,
+    "Media": 1776.780863665628
+  },
+  "pop_est_por_microbacia": {
+    "1736": 10233.011863078435,
+    "1774": 2131.014672557575,
+    "1783": 682.7777032457396,
+    "2731": 884.3864078276932
+  },
+  "poligonos_alt_cob_integral": 159,
+  "poligonos_alt_cob_parcial": 12,
+  "cobertura_agregada_pct": 99.97497468703976,
+  "alt_min": 576.8173828125,
+  "alt_max": 699.748291015625,
+  "metodo_pop": "populacao do setor unico multiplicada pela fracao de area intersectada; distribuicao uniforme hipotetica; nao e previsao de inundacao",
+  "tempo_chegada": null,
+  "cota_absoluta_prevista": null,
+  "referencia_vertical_confirmada": false
+}

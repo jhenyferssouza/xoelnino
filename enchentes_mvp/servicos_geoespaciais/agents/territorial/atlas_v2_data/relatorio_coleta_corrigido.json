@@ -1,0 +1,47 @@
+{
+  "atlas_sha256": "0e20ae9bc185ba966307f4617feb5eb6d49a5b5e5868dd6d4dcb447fa925bca4",
+  "atlas_poligonos": 171,
+  "gerado_utc": "2026-12-04T23:12:14.238520+00:00",
+  "metodo": "EPSG:31983; intersecao 2D; GeoJSON EPSG:4326",
+  "external_public_alert_permitted": false,
+  "fontes": {
+    "osm": {
+      "status": "ok",
+      "arquivo_original": "osm_ruas_9624e0f814ec.json",
+      "sha256": "1857546ee0b1826d5bdba84d2d7ae121ec8cfeb0d0d7b26ab7b7d5631b5e4ac0",
+      "timestamp_osm": "2026-12-04T22:56:09Z",
+      "trechos_osm": 905,
+      "nomes_distintos_normalizados": 265,
+      "geometrias_ignoradas": 0,
+      "licenca": "ODbL 1.0",
+      "atribuicao": "© OpenStreetMap contributors https://www.openstreetmap.org/copyright"
+    },
+    "cnefe": {
+      "status": "ok",
+      "arquivo_original": "3509502_CAMPINAS.zip",
+      "sha256": "e8e14c62dcc6cfc1c068d2f17c86c852646bb5eaca0b1a191c705f9ac352db7e",
+      "registros_csv": 574086,
+      "coordenadas_invalidas": 0,
+      "pontos_intersectados_antes_filtro": 5840,
+      "pontos_intersectados_excluidos_nivel_nao_original": 1058,
+      "pontos_sem_localidade_apos_filtro": 0,
+      "localidades_distintas_normalizadas": 62,
+      "areas_com_localidade": 73,
+      "registros_ensino_deduplicacao_exata": 18,
+      "registros_saude_deduplicacao_exata": 38,
+      "ubs_candidatas": 0,
+      "observacao": "Nao representa cadastro atual de escolas/UBS; bairros nao delimitados. Contagens de enderecos nao sao populacao.",
+      "areas_sem_localidade": 98,
+      "associacoes_area_localidade": 174
+    }
+  },
+  "status": "coleta_piloto_concluida",
+  "revisao_homologacao": {
+    "data": "2026-12-04",
+    "motivo": "Contagem anterior incluia todas as chaves do defaultdict, inclusive listas vazias.",
+    "valor_anterior_areas_com_localidade": 171,
+    "metodo": "Conferencia das propriedades n_localidades e CSV do ZIP de resultados; sem nova coleta.",
+    "status": "coleta_piloto_validada_com_ressalvas",
+    "bases_originais_reprocessadas": false
+  }
+}
