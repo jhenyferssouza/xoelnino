@@ -2,10 +2,17 @@
 """
 Defesa Civil — Centro de Operações e Alerta Hidrológico (COAH)
 Executar: streamlit run defesa_civil.py --server.port 8502
+(requer ui_moderno.py na mesma pasta)
 """
 from datetime import datetime
 import streamlit as st
 
+from ui_moderno import (
+    MODERN_CSS,
+    render_authorize_controls,
+    render_empty_state,
+    render_status_strip,
+)
 from simulacao import (
     ENCERRADO,
     FREQ_LIMIT,
@@ -717,6 +724,7 @@ def save_edited_draft(rid, scn, base_draft):
         f"Operador da Defesa Civil editou o texto da minuta ({scn}) do {river['name']} antes do envio.",
     )
     save_state(state)
+    st.toast("Texto da minuta salvo. Marque a revisão novamente.", icon="✏️")
 
 
 def reset_edited_draft(rid, scn, base_draft):
@@ -746,6 +754,7 @@ def reset_edited_draft(rid, scn, base_draft):
         f"Operador restaurou o texto padrão da minuta ({scn}) do {river['name']}.",
     )
     save_state(state)
+    st.toast("Texto original restaurado.", icon="↩️")
 
 
 # ═══ AÇÕES DE DESPACHO NA FILA DE SOCORRO ════════════════════════════════════
@@ -767,6 +776,7 @@ def dispatch_rescue_unit(rid, rescue_id):
                 "Despachado",
                 f"Chamado {rescue_id} ({item['local']}) atribuído a {selected_vtr} às {agora} ({river['name']}).",
             )
+            st.toast(f"{rescue_id}: viatura despachada", icon="🚒")
             break
     save_state(state)
 
@@ -788,6 +798,7 @@ def complete_rescue_call(rid, rescue_id):
                 "Concluído",
                 f"Resgate {rescue_id} ({item['local']}) concluído por {vtr_txt} às {agora} ({river['name']}).",
             )
+            st.toast(f"{rescue_id}: resgate concluído", icon="✅")
             break
     save_state(state)
 
@@ -809,6 +820,7 @@ def reopen_rescue_call(rid, rescue_id):
                 "Retido",
                 f"Chamado {rescue_id} ({item['local']}) reaberto na fila de prioridade ({river['name']}).",
             )
+            st.toast(f"{rescue_id}: chamado reaberto", icon="↩️")
             break
     save_state(state)
 
@@ -967,6 +979,7 @@ def do_hold(rid):
         f"Operador optou por manter a minuta ({rs['scn']}) do {river['name']} retida (não enviada ao cidadão).",
     )
     save_state(state)
+    st.toast("Minuta retida. Nada foi enviado à população.", icon="⏸️")
 
 
 def do_revoke(rid):
@@ -1169,41 +1182,10 @@ def render_review_page(river, state, a1, a2, a3, a4, a5):
         disabled=not can_auth,
     )
 
-    c_auth, c_sec = st.columns([1.4, 1], gap="medium")
-    with c_auth:
-        btn_label = (
-            "Autorizar e Emitir Encerramento + Guia de Saúde"
-            if scn == ENCERRADO
-            else f"Autorizar e Disparar Alerta ({scn}) ao Cidadão"
-        )
-        st.button(
-            btn_label,
-            key=f"btn_auth_{rid}",
-            type="primary",
-            use_container_width=True,
-            disabled=not (can_auth and st.session_state.get(f"rev_ok_{rid}", False)),
-            on_click=do_authorize,
-            args=(rid,),
-        )
-
-    with c_sec:
-        if rs["authorized"]:
-            st.button(
-                "Revogar alerta ativo",
-                key=f"btn_revoke_{rid}",
-                use_container_width=True,
-                on_click=do_revoke,
-                args=(rid,),
-            )
-        else:
-            st.button(
-                "Reter minuta (não enviar)",
-                key=f"btn_hold_{rid}",
-                use_container_width=True,
-                disabled=not can_auth or rs["held"],
-                on_click=do_hold,
-                args=(rid,),
-            )
+    # Autorização em duas etapas (confirmação + toast), vinda do ui_moderno
+    render_authorize_controls(
+        river, rs, scn, aud, can_auth, do_authorize, do_hold, do_revoke, ENCERRADO
+    )
 
     if rs["authorized"] and scn != "Normal":
         md(
@@ -1398,9 +1380,9 @@ def render_shelters_section(river, rs, scn, a4):
                         args=(rid, r["id"]),
                     )
     else:
-        md(
-            "<div class='card'><div class='dc-s'>Nenhum chamado ativo para este cenário. "
-            "Mude o rio para Alerta/Emergência na simulação ou envie um pedido pelo celular do cidadão.</div></div>"
+        render_empty_state(
+            "Nenhum chamado ativo neste cenário",
+            "Quando um cidadão pedir socorro pelo celular, ou o rio passar para Alerta ou Emergência, os chamados aparecem aqui.",
         )
 
     # 2. ABRIGOS SEGUROS E ROTA RECOMENDADA
@@ -1481,6 +1463,8 @@ def render_command(river, state):
         if active_section == "aprovar":
             render_review_page(river, state, a1, a2, a3, a4, a5)
         else:
+            # Faixa de status global: estado do rio e próxima ação, sempre visível
+            render_status_strip(river, rs, a2, SCN_COLOR[scn], state["sent_count"], FREQ_LIMIT)
             render_notification_banner(river, rs, a3)
             if active_section == "impacto":
                 render_impact_section(river, scn, a3)
@@ -1504,6 +1488,7 @@ def main():
     sync_session_widgets(state)
     md(CSS)
     md(OFFICIAL_CSS)
+    md(MODERN_CSS)
 
     render_top_navbar(state)
 

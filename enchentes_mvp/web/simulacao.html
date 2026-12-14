@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Xô El Niño • Simulador Hidrológico e IoT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #080D17; --surface: #101827; --surface-2: #162033;
+      --line: #223047; --text: #F1F5F9; --muted: #94A3B8; --accent: #38BDF8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'IBM Plex Sans', system-ui, sans-serif;
+      background: var(--bg); color: var(--text); padding: 28px 2rem;
+    }
+    .container { max-width: 1180px; margin: 0 auto; }
+    header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 14px; padding-bottom: 20px; border-bottom: 1px solid var(--line); margin-bottom: 24px;
+    }
+    header h1 { font-size: 22px; font-weight: 700; }
+    header p { font-size: 13.5px; color: var(--muted); margin-top: 3px; }
+    .nav-links { display: flex; gap: 10px; }
+    .nav-links a {
+      padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line);
+      background: var(--surface); color: var(--text); text-decoration: none; font-size: 13px; font-weight: 600;
+    }
+    .nav-links a:hover { border-color: var(--accent); }
+
+    .rivers-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 18px; }
+    .river-card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+      padding: 20px; border-top: 4px solid var(--c, #38BDF8);
+    }
+    .rc-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .rc-head h2 { font-size: 18px; }
+    .badge {
+      padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      background: rgba(255,255,255,.07); color: var(--c);
+    }
+    .metrics {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0;
+      background: var(--surface-2); padding: 12px; border-radius: 10px;
+    }
+    .metrics span { font-size: 11.5px; color: var(--muted); display: block; }
+    .metrics b { font: 600 18px 'IBM Plex Mono', monospace; }
+
+    .scn-buttons { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .scn-btn {
+      flex: 1 1 30%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line);
+      background: var(--surface-2); color: var(--text); font-family: inherit;
+      font-size: 12.5px; font-weight: 600; cursor: pointer;
+    }
+    .scn-btn:hover { border-color: var(--accent); }
+    .scn-btn.active { background: #2563EB; border-color: #60A5FA; color: #fff; }
+
+    .sensor-toggle {
+      width: 100%; margin-top: 14px; padding: 9px 12px; border-radius: 8px;
+      border: 1px solid var(--line); background: var(--surface-2); color: var(--text);
+      font-family: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer;
+    }
+    .sensor-toggle.fail {
+      background: rgba(234, 179, 8, 0.14); border-color: #EAB308; color: #FDE047;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Xô El Niño • Simulador Hidrológico e IoT</h1>
+        <p>Injete cenários de cheia e falhas de sensor para testar a resposta dos agentes em tempo real</p>
+      </div>
+      <div class="nav-links">
+        <a href="/defesa-civil" target="_blank">Abrir Defesa Civil ↗</a>
+        <a href="/usuario" target="_blank">Abrir Visão do Cidadão ↗</a>
+      </div>
+    </header>
+    <div class="rivers-grid" id="riversGrid"></div>
+  </div>
+
+  <script>
+    async function fetchState() {
+      try {
+        const res = await fetch("/api/state");
+        if (!res.ok) return;
+        const data = await res.json();
+        render(data);
+      } catch (err) {
+        console.error("Erro ao carregar simulação:", err);
+      }
+    }
+
+    function render(data) {
+      if (!data || !data.rivers) return;
+      const encerrado = data.encerrado_label || "Encerrado (Pós-Inundação)";
+      const scenarios = ["Normal", "Atenção", "Alerta", "Emergência", encerrado];
+
+      document.getElementById("riversGrid").innerHTML = data.rivers.map(r => {
+        const cotas = r.cotas || {};
+        const transbordo = cotas["Transbordamento"] ?? 0;
+
+        const btns = scenarios.map(s => {
+          const shortLbl = s === encerrado ? "Encerramento" : s;
+          return `<button class="scn-btn ${r.scn === s ? 'active' : ''}" onclick="setScenario('${r.id}', '${s}')">${shortLbl}</button>`;
+        }).join("");
+
+        const authTxt = r.scn === "Normal"
+          ? "Sem alerta"
+          : (r.authorized ? "Autorizado (Ativo no celular)" : "Bloqueado (Aguardando COAH)");
+
+        return `
+          <div class="river-card" style="--c:${r.scn_color}">
+            <div class="rc-head">
+              <h2>${r.name}</h2>
+              <span class="badge">${r.scn === encerrado ? 'Encerrado' : r.scn}</span>
+            </div>
+            <div style="font-size:12.5px;color:var(--muted)">Status operacional: <b style="color:var(--text)">${authTxt}</b></div>
+            <div class="metrics">
+              <div><span>Nível Atual</span><b>${r.a1.level.toFixed(2)} m</b></div>
+              <div><span>Risco Transbordo</span><b>${r.a2.prob}%</b></div>
+              <div><span>Transbordamento</span><b>${transbordo.toFixed(2)} m</b></div>
+              <div><span>Pop. Exposta</span><b>≈ ${(r.a3.pop_total || 0).toLocaleString("pt-BR")}</b></div>
+            </div>
+            <div style="font-size:12px;color:var(--muted);margin-bottom:4px">Simular cenário hidrológico:</div>
+            <div class="scn-buttons">${btns}</div>
+            <button class="sensor-toggle ${r.fail ? 'fail' : ''}" onclick="toggleSensorFail('${r.id}', ${!r.fail})">
+              ${r.fail ? '⚠️ Falha de sensor ativa (clique para normalizar)' : 'Simular falha de sensor telemétrico'}
+            </button>
+          </div>`;
+      }).join("");
+    }
+
+    async function setScenario(rid, scn) {
+      const res = await fetch(`/api/rivers/${rid}/scenario`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ scn }),
+      });
+      if (res.ok) render(await res.json());
+    }
+
+    async function toggleSensorFail(rid, fail) {
+      const res = await fetch(`/api/rivers/${rid}/sensor-fail`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ fail }),
+      });
+      if (res.ok) render(await res.json());
+    }
+
+    fetchState();
+    setInterval(fetchState, 3000);
+  </script>
+</body>
+</html>

@@ -45,6 +45,7 @@ STATE_LABEL = {
 SCN_COLOR = {
     "Normal": "#10B981",
     "Atenção": "#F59E0B",
+    "Atenção": "#F59E0B",
     "Alerta": "#F97316",
     "Emergência": "#EF4444",
     ENCERRADO: "#06B6D4",
@@ -227,7 +228,7 @@ def classify_scenario(river, level, rate, receding=False, wokwi_estado=None):
 
 def _atomic_write(state):
     tmp = STATE_FILE.with_suffix(".tmp")
-    tmp.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
+    tmp.write_text(json.dumps(state, ensure_ascii=False, indent=2, default=str), encoding="utf-8")
     os.replace(tmp, STATE_FILE)
 
 
@@ -363,9 +364,64 @@ def agent1(river, state=None):
     )
 
 
+def _amortecer_curva_transbordo(river, nivel_atual, a2):
+    """Amortece o crescimento vertical quando a lâmina supera a cota de transbordamento
+    (espraiamento na planície de inundação), formando um platô realista."""
+    c_tra = float(river["cotas"]["Transbordamento"])
+    mid_orig = list(a2.get("mid", []))
+    up_orig = list(a2.get("upper", []))
+    lo_orig = list(a2.get("lower", []))
+
+    if not mid_orig:
+        return a2
+
+    mid_adj, up_adj, lo_adj = [], [], []
+    prev_orig = float(nivel_atual)
+    prev_adj = float(nivel_atual)
+
+    for idx, m_val in enumerate(mid_orig):
+        m_val = float(m_val)
+        delta = m_val - prev_orig
+
+        if prev_adj >= c_tra and delta > 0:
+            # Já transbordou: 80% do volume espraia lateralmente, subida vertical cai para ~20% e desacelera com o tempo
+            fator_planicie = 0.22 / (1.0 + 0.25 * idx)
+            novo_m = prev_adj + delta * fator_planicie
+        elif prev_adj < c_tra and m_val > c_tra and delta > 0:
+            # Cruzou a cota de transbordamento nesta hora: sobe livre até a calha cheia, depois amortece
+            parte_calha = c_tra - prev_adj
+            parte_varzea = m_val - c_tra
+            fator_planicie = 0.22 / (1.0 + 0.25 * idx)
+            novo_m = c_tra + parte_varzea * fator_planicie
+        else:
+            novo_m = prev_adj + delta
+
+        # Preserva e alarga levemente a banda de incerteza quando está em planície de inundação
+        spread_up = max(0.06, (float(up_orig[idx]) - m_val) if idx < len(up_orig) else 0.12)
+        spread_lo = max(0.06, (m_val - float(lo_orig[idx])) if idx < len(lo_orig) else 0.12)
+        if novo_m > c_tra:
+            spread_up *= 1.25
+            spread_lo *= 1.15
+
+        mid_adj.append(round(novo_m, 2))
+        up_adj.append(round(novo_m + spread_up, 2))
+        lo_adj.append(round(max(0.05, novo_m - spread_lo), 2))
+
+        prev_orig = m_val
+        prev_adj = novo_m
+
+    out = dict(a2)
+    out["mid"] = mid_adj
+    out["upper"] = up_adj
+    out["lower"] = lo_adj
+    return out
+
+
 def agent2(river, state=None):
+    state = state or load_state()
     cache = _ensure_pipeline(river, state)
-    return cache["previsao"]
+    _, level, _, _, _ = _get_river_sim(river, state)
+    return _amortecer_curva_transbordo(river, level, cache["previsao"])
 
 
 def history(river, state=None):

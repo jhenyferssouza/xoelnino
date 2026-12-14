@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """
 Xô El Niño — Visão do Usuário (Cidadão Mobile)
-Executar: streamlit run usuario.py --server.port 8503
+Executar: streamlit run enchentes_mvp/usuario.py --server.port 8503
 """
 from datetime import datetime
 import streamlit as st
@@ -44,6 +44,218 @@ MESES = [
     "dezembro",
 ]
 
+PHONE_CSS = """
+<style>
+[class*="st-key-phone_"] {
+    max-width: 400px;
+    min-height: 760px;
+    margin: 22px auto 34px auto;
+    padding: 18px 18px 14px 18px;
+    border-radius: 46px;
+    border: 4px solid #1e293b;
+    background:
+        radial-gradient(circle at 50% 0%, rgba(14, 165, 233, 0.22), transparent 58%),
+        linear-gradient(180deg, #06101c 0%, #0b192c 52%, #07111e 100%);
+    box-shadow:
+        0 0 0 2px rgba(148, 163, 184, 0.16),
+        0 28px 65px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    position: relative;
+}
+
+.sb {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 600;
+    color: #e2e8f0;
+    padding: 2px 6px 12px 6px;
+    letter-spacing: 0.02em;
+}
+
+.island {
+    display: inline-block;
+    width: 104px;
+    height: 24px;
+    background: #020617;
+    border-radius: 999px;
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.08);
+}
+
+.bars {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 2px;
+    margin-left: 3px;
+}
+.bars b {
+    display: inline-block;
+    width: 2.5px;
+    background: #e2e8f0;
+    border-radius: 1px;
+}
+.bars b:nth-child(1) { height: 4px; }
+.bars b:nth-child(2) { height: 6px; }
+.bars b:nth-child(3) { height: 8px; }
+.bars b:nth-child(4) { height: 10px; }
+
+.batt {
+    display: inline-block;
+    width: 20px;
+    height: 10px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 3px;
+    padding: 1px;
+    vertical-align: middle;
+    margin-left: 3px;
+}
+.batt b {
+    display: block;
+    width: 82%;
+    height: 100%;
+    background: #22c55e;
+    border-radius: 1px;
+}
+
+.lock {
+    text-align: center;
+    padding: 14px 0 22px 0;
+}
+.ldate {
+    font-size: 14px;
+    font-weight: 500;
+    color: #cbd5e1;
+    margin-bottom: 2px;
+}
+.ltime {
+    font-size: 56px;
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: #f8fafc;
+}
+
+.lock-spacer {
+    height: 460px;
+}
+
+.notif {
+    background: rgba(15, 23, 42, 0.88);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(148, 163, 184, 0.24);
+    border-left: 4px solid var(--c, #f59e0b);
+    border-radius: 20px;
+    padding: 14px 15px;
+    margin-bottom: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    color: #f1f5f9;
+}
+.notif.crit {
+    border-color: rgba(239, 68, 68, 0.65);
+    background: rgba(69, 10, 10, 0.72);
+}
+.n-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #94a3b8;
+    margin-bottom: 6px;
+}
+.n-title {
+    font-size: 15.5px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 6px;
+    line-height: 1.3;
+}
+.n-why {
+    font-size: 13.5px;
+    color: #e2e8f0;
+    line-height: 1.45;
+    margin-bottom: 8px;
+}
+.n-dest {
+    font-size: 13px;
+    font-weight: 600;
+    color: #38bdf8;
+    background: rgba(56, 189, 248, 0.12);
+    padding: 6px 10px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+}
+.n-hint {
+    font-size: 12px;
+    color: #94a3b8;
+}
+
+.dcard {
+    background: rgba(15, 23, 42, 0.82);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    border-radius: 18px;
+    padding: 13px 14px;
+    margin-top: 10px;
+    font-size: 13.5px;
+    color: #e2e8f0;
+    line-height: 1.45;
+}
+.dh {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #f8fafc;
+    margin-bottom: 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+}
+.sh-item {
+    padding: 6px 0;
+}
+.sh-item + .sh-item {
+    border-top: 1px dashed rgba(148, 163, 184, 0.18);
+    margin-top: 6px;
+    padding-top: 8px;
+}
+
+.map-btn {
+    display: block;
+    text-align: center;
+    margin-top: 10px;
+    padding: 9px 12px;
+    border-radius: 12px;
+    background: #0284c7;
+    color: #ffffff !important;
+    font-weight: 600;
+    font-size: 13px;
+    text-decoration: none;
+}
+.map-btn:hover {
+    background: #0369a1;
+}
+
+.lbottom {
+    display: flex;
+    justify-content: center;
+    padding-top: 18px;
+}
+.homebar {
+    display: inline-block;
+    width: 124px;
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(248, 250, 252, 0.55);
+}
+
+@keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.4), 0 28px 65px rgba(0, 0, 0, 0.65); }
+    50% { box-shadow: 0 0 0 6px rgba(239, 68, 68, 0.75), 0 28px 65px rgba(239, 68, 68, 0.25); }
+}
+</style>
+"""
+
 
 def toggle_routes(rid):
     state = load_state()
@@ -66,6 +278,7 @@ def render_citizen(river, state):
     a4 = agent4(river, state)
     now = datetime.now()
     wk = f"{DIAS[now.weekday()]}, {now.day} de {MESES[now.month - 1]}"
+    hora_atual = now.strftime("%H:%M")
 
     if n and n["kind"] == "emergencia":
         md(f"<style>.st-key-phone_{rid}{{animation:pulse 1.6s infinite;}}</style>")
@@ -75,7 +288,7 @@ def render_citizen(river, state):
             "<div class='sb'><span>5G <i class='bars'><b></b><b></b><b></b><b></b></i></span><span class='island'></span>"
             "<span>82% <i class='batt'><b></b></i></span></div>"
         )
-        md(f"<div class='lock'><div class='ldate'>{wk}</div><div class='ltime'>14:35</div></div>")
+        md(f"<div class='lock'><div class='ldate'>{wk}</div><div class='ltime'>{hora_atual}</div></div>")
 
         if n is None:
             md("<div class='lock-spacer'></div>")
@@ -95,6 +308,7 @@ def render_citizen(river, state):
                     key=f"btn_routes_{rid}",
                     on_click=toggle_routes,
                     args=(rid,),
+                    use_container_width=True,
                 )
             with b2:
                 st.button(
@@ -102,6 +316,7 @@ def render_citizen(river, state):
                     key=f"btn_rescue_{rid}",
                     on_click=toggle_rescue,
                     args=(rid,),
+                    use_container_width=True,
                 )
 
             if rs["rescue_ok"]:
@@ -120,8 +335,9 @@ def render_citizen(river, state):
                     f"<div class='sh-item'><b>Principal:</b> {mn['nome']}<br><span style='opacity:.85'>{mn['end']} • {m(mn['margin'], 1)} m acima da cota prevista</span></div>"
                     f"<div class='sh-item'><b>Alternativo:</b> {al['nome']}<br><span style='opacity:.85'>{al['end']} • {m(al['margin'], 1)} m acima da cota prevista</span></div></div>"
                 )
+                rota_txt = " → ".join(a4["route"]) if isinstance(a4["route"], (list, tuple)) else str(a4["route"])
                 md(
-                    f"<div class='dcard'><div class='dh'>Rota segura recomendada</div><div style='margin-bottom:6px'>Trajeto: {' → '.join(a4['route'])}</div>"
+                    f"<div class='dcard'><div class='dh'>Rota segura recomendada</div><div style='margin-bottom:6px'>Trajeto: {rota_txt}</div>"
                     f"<div style='margin-bottom:6px'>Tempo estimado: {a4['t_walk']} min a pé • {a4['t_car']} min de carro</div>"
                     f"<div><b>Trechos alagáveis evitados:</b> {a4['avoid']}</div>"
                     f"<a class='map-btn' href='{maps_route_url(a4)}' target='_blank' rel='noopener noreferrer'>Abrir mapa da rota no Google Maps</a></div>"
@@ -179,6 +395,7 @@ def main():
     state = load_state()
     sync_session_widgets(state)
     md(CSS)
+    md(PHONE_CSS)
     render_topbar("Visão do Cidadão • Alertas oficiais exibidos após autorização da Defesa Civil", state)
 
     river_tabs = st.tabs([river_tab_label(r, state) for r in RIVERS])

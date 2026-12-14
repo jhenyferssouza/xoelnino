@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Xô El Niño • Visão do Cidadão</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #070D17;
+      --surface: #0F172A;
+      --line: rgba(148, 163, 184, 0.22);
+      --text: #F1F5F9;
+      --muted: #94A3B8;
+      --accent: #38BDF8;
+      --ok: #10B981;
+      --crit: #EF4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'IBM Plex Sans', system-ui, sans-serif;
+      background:
+        radial-gradient(900px 420px at 50% -80px, rgba(14, 165, 233, 0.14), transparent 65%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-bottom: 40px;
+    }
+
+    /* Barra superior institucional */
+    .topbar {
+      width: 100%;
+      background: #0B1220;
+      border-bottom: 1px solid var(--line);
+      padding: 14px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand h1 { font-size: 17px; font-weight: 700; letter-spacing: -0.02em; }
+    .brand p { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    .river-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tab-btn {
+      background: rgba(30, 41, 59, 0.55);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .tab-btn:hover { color: var(--text); border-color: var(--accent); }
+    .tab-btn.active {
+      background: rgba(56, 189, 248, 0.15);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    /* Moldura do Smartphone */
+    .phone-shell {
+      width: 392px;
+      max-width: 94vw;
+      min-height: 760px;
+      margin-top: 26px;
+      padding: 16px 18px 14px 18px;
+      border-radius: 48px;
+      border: 4px solid #1E293B;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(14, 165, 233, 0.24), transparent 55%),
+        linear-gradient(180deg, #06101C 0%, #0B192C 55%, #07111E 100%);
+      box-shadow:
+        0 0 0 2px rgba(148, 163, 184, 0.15),
+        0 30px 70px rgba(0, 0, 0, 0.7),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: box-shadow .3s;
+    }
+    .phone-shell.emergencia {
+      animation: pulseCrit 1.8s infinite;
+      border-color: rgba(239, 68, 68, 0.65);
+    }
+    @keyframes pulseCrit {
+      0%, 100% { box-shadow: 0 0 0 2px rgba(239,68,68,.4), 0 30px 70px rgba(0,0,0,.7); }
+      50% { box-shadow: 0 0 0 7px rgba(239,68,68,.75), 0 30px 70px rgba(239,68,68,.25); }
+    }
+
+    /* Barra de status & Dynamic Island */
+    .status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 6px 12px 6px;
+    }
+    .island {
+      width: 108px;
+      height: 25px;
+      background: #020617;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+    }
+    .batt {
+      display: inline-block; width: 20px; height: 10px;
+      border: 1.5px solid #E2E8F0; border-radius: 3px; padding: 1px; vertical-align: middle;
+    }
+    .batt i { display: block; width: 82%; height: 100%; background: #22C55E; border-radius: 1px; }
+
+    /* Tela de bloqueio */
+    .lock-clock { text-align: center; padding: 10px 0 20px 0; }
+    .lock-date { font-size: 13.5px; color: #CBD5E1; }
+    .lock-time { font-size: 56px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.05; margin-top: 2px; }
+
+    .idle-msg {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      padding: 28px 16px;
+      border: 1px dashed var(--line);
+      border-radius: 20px;
+      margin: auto 0;
+      line-height: 1.55;
+    }
+
+    /* Notificação Oficial */
+    .notif {
+      background: rgba(15, 23, 42, 0.9);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--c, #F59E0B);
+      border-radius: 20px;
+      padding: 15px;
+      box-shadow: 0 12px 28px rgba(0,0,0,.4);
+    }
+    .notif.crit {
+      background: rgba(69, 10, 10, 0.78);
+      border-color: rgba(239, 68, 68, 0.6);
+    }
+    .n-head {
+      display: flex; justify-content: space-between;
+      font-size: 11px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.05em; color: var(--muted); margin-bottom: 6px;
+    }
+    .n-title { font-size: 15.5px; font-weight: 700; color: #fff; margin-bottom: 6px; line-height: 1.3; }
+    .n-why { font-size: 13.5px; color: #E2E8F0; line-height: 1.45; margin-bottom: 10px; }
+    .n-dest {
+      font-size: 12.5px; font-weight: 600; color: #38BDF8;
+      background: rgba(56, 189, 248, 0.12);
+      padding: 7px 10px; border-radius: 10px; margin-bottom: 8px;
+    }
+    .n-hint { font-size: 12px; color: var(--muted); }
+
+    /* Botões de ação dentro do celular */
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .btn-mobile {
+      padding: 11px 10px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(30, 41, 59, 0.85);
+      color: #fff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform .1s, background .15s;
+    }
+    .btn-mobile:hover { background: rgba(51, 65, 85, 0.95); }
+    .btn-mobile:active { transform: scale(0.98); }
+    .btn-mobile.primary { background: #0284C7; border-color: #38BDF8; }
+    .btn-mobile.danger { background: rgba(220, 38, 38, 0.85); border-color: #F87171; }
+
+    /* Cartões internos (Rotas / Resgate) */
+    .drawer-card {
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 14px;
+      margin-top: 10px;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    .drawer-card h4 {
+      font-size: 13.5px;
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--line);
+      color: #fff;
+    }
+    .step-row { display: flex; gap: 8px; margin-top: 6px; align-items: flex-start; }
+    .step-num {
+      min-width: 20px; height: 20px; border-radius: 50%;
+      background: rgba(56,189,248,.18); color: #38BDF8;
+      font-size: 11.5px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .map-link {
+      display: block; text-align: center; margin-top: 10px; padding: 9px;
+      border-radius: 11px; background: #0284C7; color: #fff;
+      font-weight: 600; text-decoration: none;
+    }
+
+    /* Formulário de socorro */
+    .form-group { margin-bottom: 10px; }
+    .form-group label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+    .form-group select, .form-group input {
+      width: 100%; padding: 8px 10px; border-radius: 10px;
+      border: 1px solid var(--line); background: #09111E; color: #fff;
+      font-family: inherit; font-size: 13px;
+    }
+    .vul-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+    .vul-chip {
+      font-size: 11.5px; padding: 4px 8px; border-radius: 8px;
+      border: 1px solid var(--line); cursor: pointer; user-select: none;
+    }
+    .vul-chip.selected { background: rgba(234, 179, 8, 0.2); border-color: #EAB308; color: #FEF08A; }
+
+    .ok-banner {
+      margin-top: 10px; padding: 11px 13px; border-radius: 14px;
+      background: rgba(16, 185, 129, 0.15); border: 1px solid #10B981;
+      font-size: 12.5px; line-height: 1.45;
+    }
+
+    .homebar {
+      width: 126px; height: 4px; border-radius: 999px;
+      background: rgba(248, 250, 252, 0.55);
+      margin: 16px auto 2px auto;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>Xô El Niño • Visão do Cidadão</h1>
+      <p>Alertas oficiais exibidos somente após autorização da Defesa Civil</p>
+    </div>
+    <nav class="river-tabs" id="riverTabs"></nav>
+  </header>
+
+  <main class="phone-shell" id="phoneShell">
+    <div>
+      <div class="status-bar">
+        <span>5G ••••</span>
+        <span class="island"></span>
+        <span>82% <i class="batt"><i></i></i></span>
+      </div>
+      <div class="lock-clock">
+        <div class="lock-date" id="lockDate">—</div>
+        <div class="lock-time" id="lockTime">—</div>
+      </div>
+      <div id="phoneBody"></div>
+    </div>
+    <div class="homebar"></div>
+  </main>
+
+  <script>
+    const API = "";
+    let appState = null;
+    let activeRiverId = null;
+    let showRoutes = false;
+    let showRescue = false;
+    let selectedVul = new Set();
+
+    function updateClock() {
+      const now = new Date();
+      const dateStr = now.toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" });
+      const timeStr = now.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+      document.getElementById("lockDate").textContent = dateStr;
+      document.getElementById("lockTime").textContent = timeStr;
+    }
+
+    function playAlertBeep(isCrit) {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = isCrit ? "sawtooth" : "sine";
+        osc.frequency.value = isCrit ? 880 : 520;
+        gain.gain.value = 0.08;
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        setTimeout(() => { osc.stop(); ctx.close(); }, isCrit ? 450 : 250);
+      } catch (e) {}
+    }
+
+    async function fetchState() {
+      const res = await fetch(`${API}/api/state`);
+      appState = await res.json();
+      if (!activeRiverId && appState.rivers.length) {
+        activeRiverId = appState.rivers[0].id;
+      }
+      render();
+    }
+
+    function render() {
+      if (!appState) return;
+      const tabsEl = document.getElementById("riverTabs");
+      tabsEl.innerHTML = appState.rivers.map(r => {
+        const badge = r.scn === "Normal" ? "Normal" : (r.authorized ? `${r.scn} (Ativo)` : `${r.scn} (Bloqueado)`);
+        const cls = r.id === activeRiverId ? "tab-btn active" : "tab-btn";
+        return `<button class="${cls}" onclick="selectRiver('${r.id}')">${r.name} (${r.a1.level.toFixed(2)} m) • ${badge}</button>`;
+      }).join("");
+
+      const river = appState.rivers.find(r => r.id === activeRiverId) || appState.rivers[0];
+      const citizen = river.a5.citizen;
+      const shell = document.getElementById("phoneShell");
+      shell.className = citizen && citizen.kind === "emergencia" ? "phone-shell emergencia" : "phone-shell";
+
+      const body = document.getElementById("phoneBody");
+      if (!citizen) {
+        body.innerHTML = `
+          <div class="idle-msg">
+            Nenhum alerta oficial ativo para a bacia do <b>${river.name}</b>.<br><br>
+            Nível atual: <b>${river.a1.level.toFixed(2)} m</b> (${river.scn}).<br>
+            Você será notificado automaticamente caso a Defesa Civil autorize um aviso.
+          </div>`;
+        return;
+      }
+
+      const critCls = citizen.kind === "emergencia" ? " crit" : "";
+      const rescueOkHtml = river.rescue_ok ? `
+        <div class="ok-banner">
+          <b>Pedido ${river.rescue_ok[0]} enviado.</b> Você está na posição <b>${river.rescue_ok[1]}</b> da fila de prioridade da Defesa Civil (${river.name}).
+        </div>` : "";
+
+      let drawerHtml = "";
+      if (showRoutes) {
+        const steps = (citizen.steps || []).map((s, i) => `
+          <div class="step-row"><span class="step-num">${i + 1}</span><span>${s}</span></div>
+        `).join("");
+        const rotaTxt = Array.isArray(river.a4.route) ? river.a4.route.join(" → ") : river.a4.route;
+        drawerHtml += `
+          <div class="drawer-card">
+            <h4>O que fazer agora</h4>
+            ${steps}
+          </div>
+          <div class="drawer-card">
+            <h4>Abrigos e Rota Segura</h4>
+            <p><b>Principal:</b> ${river.a4.main.nome}<br><span style="color:var(--muted)">${river.a4.main.end}</span></p>
+            <p style="margin-top:8px"><b>Trajeto:</b> ${rotaTxt}<br>
+            <span style="color:var(--muted)">${river.a4.t_walk} min a pé • ${river.a4.t_car} min de carro</span></p>
+            <a class="map-link" href="${river.a4.maps_url}" target="_blank" rel="noopener">Abrir rota no Google Maps</a>
+          </div>`;
+      }
+
+      if (showRescue) {
+        const locaisOpts = river.areas_meta.map(a => `<option>${a.rua} — ${a.bairro}</option>`).join("")
+          + `<option>Outro local (informo na ligação)</option>`;
+        const urgOpts = appState.urg_options.map(u => `<option>${u}</option>`).join("");
+        const vulChips = appState.vul_options.map(v => {
+          const sel = selectedVul.has(v) ? " selected" : "";
+          return `<span class="vul-chip${sel}" onclick="toggleVul('${v}')">${v}</span>`;
+        }).join("");
+
+        drawerHtml += `
+          <div class="drawer-card">
+            <h4>Solicitar ajuda da Defesa Civil</h4>
+            <div class="form-group">
+              <label>Onde você está?</label>
+              <select id="rfLocal">${locaisOpts}</select>
+            </div>
+            <div class="form-group">
+              <label>Qual é a situação?</label>
+              <select id="rfUrg">${urgOpts}</select>
+            </div>
+            <div class="form-group">
+              <label>Quantas pessoas precisam de ajuda?</label>
+              <input type="number" id="rfQtd" min="1" max="20" value="1" />
+            </div>
+            <div class="form-group">
+              <label>Cuidado especial (toque para marcar)</label>
+              <div class="vul-list">${vulChips}</div>
+            </div>
+            <button class="btn-mobile danger" style="width:100%;margin-top:6px" onclick="submitRescue()">
+              Enviar pedido de socorro
+            </button>
+          </div>`;
+      }
+
+      body.innerHTML = `
+        <div class="notif${critCls}" style="--c:${citizen.color}">
+          <div class="n-head"><span>${citizen.header}</span><span>agora</span></div>
+          <div class="n-title">${citizen.title}</div>
+          <div class="n-why">${citizen.why}</div>
+          <div class="n-dest">Abrigo de referência: ${citizen.dest}</div>
+          <div class="n-hint">Toque abaixo para consultar rotas seguras ou solicitar resgate.</div>
+        </div>
+        <div class="action-grid">
+          <button class="btn-mobile primary" onclick="toggleRoutes(${citizen.kind === 'emergencia'})">
+            ${showRoutes ? "Fechar rotas" : "Rotas seguras"}
+          </button>
+          <button class="btn-mobile danger" onclick="toggleRescue()">
+            ${showRescue ? "Fechar ajuda" : "Pedir ajuda"}
+          </button>
+        </div>
+        ${rescueOkHtml}
+        ${drawerHtml}
+      `;
+    }
+
+    function selectRiver(id) {
+      activeRiverId = id;
+      showRoutes = false;
+      showRescue = false;
+      render();
+    }
+
+    function toggleRoutes(isCrit) {
+      showRoutes = !showRoutes;
+      if (showRoutes) {
+        showRescue = false;
+        playAlertBeep(isCrit);
+      }
+      render();
+    }
+
+    function toggleRescue() {
+      showRescue = !showRescue;
+      if (showRescue) showRoutes = false;
+      render();
+    }
+
+    function toggleVul(v) {
+      if (selectedVul.has(v)) selectedVul.delete(v);
+      else selectedVul.add(v);
+      render();
+    }
+
+    async function submitRescue() {
+      const payload = {
+        local: document.getElementById("rfLocal").value,
+        urgencia: document.getElementById("rfUrg").value,
+        pessoas: parseInt(document.getElementById("rfQtd").value || "1", 10),
+        vulnerabilidades: Array.from(selectedVul),
+      };
+      const res = await fetch(`${API}/api/rivers/${activeRiverId}/rescue`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json();
+      appState = data.state;
+      showRescue = false;
+      selectedVul.clear();
+      render();
+    }
+
+    updateClock();
+    setInterval(updateClock, 15000);
+    fetchState();
+    setInterval(fetchState, 2500);
+  </script>
+</body>
+</html>
