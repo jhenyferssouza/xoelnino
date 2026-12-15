@@ -112,6 +112,13 @@
       display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px;
       border-radius: 999px; background: var(--surface); border: 1px solid var(--line); color: var(--text); font-weight: 500;
     }
+    .sound-pill {
+      display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px;
+      border-radius: 999px; background: var(--surface); border: 1px solid var(--line);
+      color: var(--text); font-family: inherit; font-size: 12.5px; font-weight: 500; cursor: pointer;
+    }
+    .sound-pill:hover { background: var(--surface-hover); border-color: var(--accent-2); }
+    .sound-pill.muted { color: var(--muted); opacity: 0.78; }
     .nav-dot {
       display: inline-block; width: 7px; height: 7px; border-radius: 50%;
       background: var(--ok); animation: telemetryPulse 2.8s ease-in-out infinite;
@@ -224,7 +231,7 @@
       display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
 
-    input[type="text"], textarea, select {
+    input[type="text"], input[type="password"], textarea, select {
       background: var(--bar); border: 1px solid var(--line); border-radius: 8px;
       color: var(--text); padding: 10px 12px; font-family: inherit; font-size: 13.5px;
     }
@@ -239,8 +246,9 @@
 
     .toast {
       position: fixed; bottom: 24px; right: 24px; z-index: 9999;
-      background: #1E293B; border: 1px solid var(--accent-2); color: #fff;
-      padding: 12px 18px; border-radius: 10px; font-size: 13.5px; font-weight: 500;
+      background: #064E3B; border: 1px solid #10B981; color: #ECFDF5;
+      padding: 14px 20px; border-radius: 10px; font-size: 14px; font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0,0,0,.45);
       opacity: 0; pointer-events: none; transform: translateY(10px); transition: all .22s;
     }
     .toast.show { opacity: 1; transform: translateY(0); }
@@ -256,7 +264,6 @@
   </style>
   <style id="baseRulerCss"></style>
   <style>
-    /* Reserva 305px para a régua + rótulos de cota sem encostar nos 4 cards */
     .gauge {
       display: grid !important;
       grid-template-columns: 305px 1fr !important;
@@ -295,6 +302,29 @@
     }
     .sens.bad { border-left-color: var(--warn); }
   </style>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style id="tema-visual">
+:root{--bg:#06151A;--bar:#0A1D23;--surface:#0E252C;--surface-2:#14313A;--surface-hover:#1A3D47;
+--line:#234650;--line-soft:#19363F;--text:#EAF6F5;--muted:#9BB8BC;--accent:#0F766E;--accent-2:#4FD1C5;--phone-bg:#081A20}
+body{font-family:'IBM Plex Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;
+background:radial-gradient(1100px 480px at 50% -120px,#12414A 0%,transparent 70%),var(--bg);background-attachment:fixed}
+h1,h2,h4,.nav-title,.alert-title{font-family:'Archivo','IBM Plex Sans',sans-serif;letter-spacing:-.015em}
+button,a,input,select,textarea{transition:background-color .15s,border-color .15s}
+:focus-visible{outline:2px solid var(--accent-2);outline-offset:2px}
+.btn-primary{border-color:#2AA79B}.btn-primary:hover:not(:disabled){background:#115E59}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.top-navbar{background:color-mix(in srgb,var(--bar) 88%,transparent);backdrop-filter:blur(12px)}
+.nav-title{font-size:17px}
+.page-head h1{font-size:clamp(26px,3.4vw,36px)}
+.river-btn,.btn{border-radius:10px}
+.card{border-radius:18px;padding:26px}
+.water-horizon{margin:18px -26px -26px}
+.status-strip{border-radius:18px;padding:20px 22px;background:linear-gradient(90deg,color-mix(in srgb,var(--sev) 14%,var(--surface)),var(--surface) 60%)}
+.ss-m b{font-size:22px}
+.notif-banner{border-radius:14px}
+.tile,.kpi-box,.rescue-card{border-radius:14px}
+</style>
 </head>
 <body>
   <header class="top-navbar">
@@ -312,6 +342,10 @@
         <p id="secSub">Nível dos rios, taxa de variação e previsão para as próximas 6 horas.</p>
       </div>
       <div class="page-meta">
+        <button type="button" class="sound-pill" id="soundToggleBtn" onclick="toggleSound()">
+          <span id="soundDot" style="display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent-2)"></span>
+          <span id="soundLabel">Som: Ativo</span>
+        </button>
         <span class="live-pill">
           <span class="nav-dot"></span>
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -351,6 +385,94 @@
     let reviewChecked = false;
     let confirmOpen = false;
     let editOpen = false;
+    let draftPwd = "";
+    let lastRenderedVersion = null;
+    let isSubmittingAuth = false;
+    let toastTimer = null;
+
+    // Sistema de alerta sonoro via Web Audio API
+    let audioCtx = null;
+    let soundEnabled = true;
+    let prevRescueCount = null;
+    let prevPendingAlerts = null;
+
+    function unlockAudio() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+    }
+
+    document.addEventListener("click", unlockAudio, { once: true });
+
+    function playAlertBeep(type = "rescue") {
+      if (!soundEnabled) return;
+      unlockAudio();
+      if (!audioCtx) return;
+
+      const now = audioCtx.currentTime;
+      const freqs = type === "rescue" ? [880, 1175, 880] : [523, 659];
+
+      freqs.forEach((freq, idx) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type === "rescue" ? "triangle" : "sine";
+        osc.frequency.setValueAtTime(freq, now + idx * 0.16);
+
+        gain.gain.setValueAtTime(0.001, now + idx * 0.16);
+        gain.gain.exponentialRampToValueAtTime(0.24, now + idx * 0.16 + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.16 + 0.14);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc.start(now + idx * 0.16);
+        osc.stop(now + idx * 0.16 + 0.15);
+      });
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      const btn = document.getElementById("soundToggleBtn");
+      const dot = document.getElementById("soundDot");
+      const lbl = document.getElementById("soundLabel");
+      if (soundEnabled) {
+        btn.classList.remove("muted");
+        dot.style.background = "var(--accent-2)";
+        lbl.textContent = "Som: Ativo";
+        playAlertBeep("sensor");
+      } else {
+        btn.classList.add("muted");
+        dot.style.background = "var(--faint)";
+        lbl.textContent = "Som: Mudo";
+      }
+    }
+
+    function checkNotifications(nextState) {
+      if (!nextState || !Array.isArray(nextState.rivers)) return;
+
+      const totalRescues = nextState.rivers.reduce(
+        (acc, r) => acc + ((r.queue || []).length),
+        0
+      );
+      const pendingAlerts = nextState.rivers.filter(
+        (r) => r.scn !== "Normal" && !r.authorized
+      ).length;
+
+      if (prevRescueCount !== null && totalRescues > prevRescueCount) {
+        playAlertBeep("rescue");
+        showToast("Novo pedido de resgate recebido na fila de socorro!");
+      } else if (prevPendingAlerts !== null && pendingAlerts > prevPendingAlerts) {
+        playAlertBeep("sensor");
+        showToast("Novo alerta hidrológico aguardando autorização!");
+      }
+
+      prevRescueCount = totalRescues;
+      prevPendingAlerts = pendingAlerts;
+    }
 
     const SECTION_META = {
       monitoramento: ["Monitoramento hidrológico", "Nível dos rios, taxa de variação e previsão para as próximas 6 horas."],
@@ -364,7 +486,8 @@
       const el = document.getElementById("toast");
       el.textContent = msg;
       el.classList.add("show");
-      setTimeout(() => el.classList.remove("show"), 3200);
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 4500);
     }
 
     function num(v, fallback = 0) {
@@ -376,20 +499,40 @@
       return num(v, 0).toFixed(dec).replace(".", ",");
     }
 
-    async function fetchState() {
+    function isUserTyping() {
+      const el = document.activeElement;
+      if (!el) return false;
+      const tag = (el.tagName || "").toUpperCase();
+      return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
+    }
+
+    async function fetchState(forceRender = false) {
       try {
         const res = await fetch(`${API}/api/state`);
         if (!res.ok) return;
-        state = await res.json();
-        if (state.base_css) {
-          document.getElementById("baseRulerCss").textContent = state.base_css.replace(/<\/?style[^>]*>/gi, "");
-        }
-        if (!activeRiverId && state.rivers && state.rivers.length) {
-          activeRiverId = state.rivers[0].id;
-        }
+        const nextState = await res.json();
+
+        checkNotifications(nextState);
+
         const nowStr = new Date().toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
         document.getElementById("clockMeta").textContent = "Atualizado em " + nowStr;
         document.getElementById("footerClock").textContent = "Atualizado em " + nowStr.replace(", ", " • ");
+
+        if (nextState.base_css && !document.getElementById("baseRulerCss").textContent) {
+          document.getElementById("baseRulerCss").textContent = nextState.base_css.replace(/<\/?style[^>]*>/gi, "");
+        }
+        if (!activeRiverId && nextState.rivers && nextState.rivers.length) {
+          activeRiverId = nextState.rivers[0].id;
+        }
+
+        const versionChanged = nextState.version !== lastRenderedVersion;
+        state = nextState;
+
+        if (!forceRender && (!versionChanged || isUserTyping() || confirmOpen || editOpen)) {
+          return;
+        }
+
+        lastRenderedVersion = nextState.version;
         render();
       } catch (err) {
         console.error("Erro ao carregar estado:", err);
@@ -401,6 +544,7 @@
         confirmOpen = false;
         reviewChecked = false;
         editOpen = false;
+        draftPwd = "";
       }
       activeRiverId = rid;
       render();
@@ -408,6 +552,10 @@
 
     function navigateTo(sec) {
       activeSection = sec;
+      if (sec !== "aprovar") {
+        confirmOpen = false;
+        editOpen = false;
+      }
       render();
     }
 
@@ -478,6 +626,10 @@
       const root = document.getElementById("mainContent");
       if (activeSection === "aprovar") {
         root.innerHTML = renderReviewPage(river);
+        const pwdEl = document.getElementById("authPwdInput");
+        if (pwdEl && draftPwd) {
+          pwdEl.value = draftPwd;
+        }
         return;
       }
 
@@ -607,11 +759,21 @@
 
       const confirmHtml = confirmOpen && canAuth && reviewChecked ? `
         <div class="confirm-box">
-          <div style="font-weight:700;font-size:15px;color:#FEE2E2">Confirmar envio à população?</div>
-          <div style="font-size:13.5px;color:#FECACA;margin:6px 0 14px 0">O alerta de <b>${river.scn}</b> será transmitido a <b>≈ ${aud} pessoas</b> na bacia do ${river.name}. Esta ação fica registrada na auditoria SHA-256.</div>
+          <div style="font-weight:700;font-size:15px;color:#FEE2E2">Confirmar envio à população e Telegram?</div>
+          <div style="font-size:13.5px;color:#FECACA;margin:6px 0 12px 0">O alerta de <b>${river.scn}</b> será transmitido a <b>≈ ${aud} pessoas</b> na bacia do ${river.name} e enviado ao canal oficial do Telegram. Esta ação fica registrada na auditoria SHA-256.</div>
+          <div style="margin-bottom:12px">
+            <label style="display:block;font-size:12px;color:#FECACA;margin-bottom:4px">Senha operacional do plantão (SHA-256)</label>
+            <input type="password" id="authPwdInput" autocomplete="off"
+              oninput="draftPwd=this.value"
+              onkeydown="if(event.key==='Enter'){event.preventDefault();confirmAuthorize('${river.id}', '${river.name}', '${river.scn}');}"
+              placeholder="Digite a senha do plantão"
+              style="width:100%;max-width:320px;border-color:rgba(239,68,68,.55)" />
+          </div>
           <div style="display:flex;gap:10px">
-            <button class="btn btn-danger" onclick="confirmAuthorize('${river.id}', '${river.name}', '${river.scn}')">Sim, enviar agora</button>
-            <button class="btn" onclick="confirmOpen=false;render()">Voltar</button>
+            <button class="btn btn-danger" ${isSubmittingAuth ? 'disabled' : ''} onclick="confirmAuthorize('${river.id}', '${river.name}', '${river.scn}')">
+              ${isSubmittingAuth ? 'Assinando e enviando...' : 'Sim, assinar e enviar'}
+            </button>
+            <button class="btn" ${isSubmittingAuth ? 'disabled' : ''} onclick="confirmOpen=false;draftPwd='';render()">Voltar</button>
           </div>
         </div>` : `
         <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:12px">
@@ -756,26 +918,58 @@
     }
 
     async function confirmAuthorize(rid, rname, scn) {
-      const res = await fetch(`${API}/api/rivers/${rid}/authorize`, { method: "POST" });
-      state = await res.json();
-      confirmOpen = false;
-      reviewChecked = false;
-      showToast(`Alerta de ${scn} enviado — ${rname}`);
+      if (isSubmittingAuth) return;
+      const password = (document.getElementById("authPwdInput")?.value || draftPwd || "").trim();
+      if (!password) {
+        showToast("Digite a senha operacional para assinar o envio.");
+        return;
+      }
+      isSubmittingAuth = true;
       render();
+      try {
+        const res = await fetch(`${API}/api/rivers/${rid}/authorize`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ password }),
+        });
+        if (!res.ok) {
+          const err = await res.json().catch(() => ({}));
+          showToast(err.detail || "Senha incorreta. Assinatura rejeitada.");
+          isSubmittingAuth = false;
+          render();
+          return;
+        }
+        state = await res.json();
+        lastRenderedVersion = state.version;
+        prevPendingAlerts = state.rivers.filter(r => r.scn !== "Normal" && !r.authorized).length;
+        isSubmittingAuth = false;
+        confirmOpen = false;
+        reviewChecked = false;
+        editOpen = false;
+        draftPwd = "";
+        showToast("Alerta enviado com sucesso");
+        navigateTo("monitoramento");
+      } catch (e) {
+        isSubmittingAuth = false;
+        showToast("Erro de comunicação com o servidor.");
+        render();
+      }
     }
 
     async function holdAlert(rid) {
       const res = await fetch(`${API}/api/rivers/${rid}/hold`, { method: "POST" });
       state = await res.json();
+      lastRenderedVersion = state.version;
       showToast("Minuta retida. Nada foi enviado.");
-      render();
+      navigateTo("monitoramento");
     }
 
     async function revokeAlert(rid, rname) {
       const res = await fetch(`${API}/api/rivers/${rid}/revoke`, { method: "POST" });
       state = await res.json();
+      lastRenderedVersion = state.version;
       showToast(`Alerta suspenso — ${rname}`);
-      render();
+      navigateTo("monitoramento");
     }
 
     async function saveDraft(rid, scn) {
@@ -789,6 +983,7 @@
         body: JSON.stringify({ scn, draft }),
       });
       state = await res.json();
+      lastRenderedVersion = state.version;
       editOpen = false;
       reviewChecked = false;
       showToast("Minuta salva. Marque a revisão para autorizar.");
@@ -803,6 +998,7 @@
         body: JSON.stringify({ viatura }),
       });
       state = await res.json();
+      lastRenderedVersion = state.version;
       showToast(`${rescueId}: viatura despachada`);
       render();
     }
@@ -810,6 +1006,7 @@
     async function completeCall(rid, rescueId) {
       const res = await fetch(`${API}/api/rivers/${rid}/rescue/${rescueId}/complete`, { method: "POST" });
       state = await res.json();
+      lastRenderedVersion = state.version;
       showToast(`${rescueId}: resgate concluído`);
       render();
     }
@@ -817,12 +1014,13 @@
     async function reopenCall(rid, rescueId) {
       const res = await fetch(`${API}/api/rivers/${rid}/rescue/${rescueId}/reopen`, { method: "POST" });
       state = await res.json();
+      lastRenderedVersion = state.version;
       showToast(`${rescueId}: chamado reaberto`);
       render();
     }
 
-    fetchState();
-    setInterval(fetchState, 2500);
+    fetchState(true);
+    setInterval(() => fetchState(false), 2500);
   </script>
 </body>
 </html>

@@ -1,11 +1,11 @@
 {
-  "version": 1,
+  "version": 18,
   "rivers": {
     "quilombo": {
       "scn": "Alerta",
-      "sim_level": 3.62,
-      "sim_rate": 0.9,
-      "sim_fail": false,
+      "sim_level": 3.6,
+      "sim_rate": 2.5,
+      "sim_fail": true,
       "sim_receding": false,
       "wokwi_monitor": {
         "historico": [
@@ -19,21 +19,21 @@
           }
         ],
         "ultimo_estado_valido": "Alerta",
-        "passo_simulacao": 2
+        "passo_simulacao": 18
       },
       "wokwi_output": {},
       "pipeline_cache": {
-        "timestamp": "2026-12-13T16:39:36.067562+00:00",
-        "event_id": "ALR-0412",
+        "timestamp": "2026-12-14T23:44:08.230430+00:00",
+        "event_id": "ALR-0417",
         "river_id": "quilombo",
         "monitoramento": {
           "ponto_id": "Estação Ponte Norte",
-          "tempo_simulado_min": 5,
+          "tempo_simulado_min": 85,
           "estado_ponto": "Alerta",
-          "nivel_atual_cm": 362.0,
-          "taxa_subida_cm_min": 0.9,
-          "diagnostico_sensor": "OK",
-          "leitura_valida": true,
+          "nivel_atual_cm": null,
+          "taxa_subida_cm_min": null,
+          "diagnostico_sensor": "Falha_Leitura_Ausente",
+          "leitura_valida": false,
           "historico_recente": [
             {
               "tempo_min": 0,
@@ -46,100 +46,98 @@
           ]
         },
         "previsao": {
-          "nivel_atual_m": 3.62,
-          "nivel_previsto_m": 4.16,
-          "nivel_previsto": 4.16,
-          "nivel_pico_6h_m": 5.56,
-          "nivel_pico_6h": 5.56,
+          "nivel_atual_m": 3.6,
+          "nivel_previsto_m": 5.1,
+          "nivel_previsto": 5.1,
+          "nivel_pico_6h_m": 9.0,
+          "nivel_pico_6h": 9.0,
           "horizonte": [
             {
               "h": "+1h",
-              "nivel": 4.16
+              "nivel": 5.1
             },
             {
               "h": "+2h",
-              "nivel": 4.61
+              "nivel": 6.36
             },
             {
               "h": "+3h",
-              "nivel": 4.98
+              "nivel": 7.38
             },
             {
               "h": "+4h",
-              "nivel": 5.26
+              "nivel": 8.16
             },
             {
               "h": "+5h",
-              "nivel": 5.46
+              "nivel": 8.7
             },
             {
               "h": "+6h",
-              "nivel": 5.56
+              "nivel": 9.0
             }
           ],
           "forecast": [
-            4.16,
-            4.61,
-            4.98,
-            5.26,
-            5.46,
-            5.56
+            5.1,
+            6.36,
+            7.38,
+            8.16,
+            8.7,
+            9.0
           ],
           "mid": [
-            4.16,
-            4.61,
-            4.98,
-            5.26,
-            5.46,
-            5.56
+            5.1,
+            6.36,
+            7.38,
+            8.16,
+            8.7,
+            9.0
           ],
           "upper": [
-            4.25,
-            4.74,
-            5.15,
-            5.47,
-            5.71,
-            5.85
+            5.19,
+            6.49,
+            7.55,
+            8.37,
+            8.95,
+            9.29
           ],
           "lower": [
-            4.07,
-            4.48,
-            4.81,
-            5.05,
-            5.21,
-            5.27
+            5.01,
+            6.23,
+            7.21,
+            7.95,
+            8.45,
+            8.71
           ],
           "factors": [
-            "Cota telemétrica atual em 3.62 m (taxa de variação +0.9 cm/min)",
-            "Projeção de pico em 6h estimada em 5.56 m (cota de transbordo: 3.80 m)",
+            "Cota telemétrica atual em 3.60 m (taxa de variação +2.5 cm/min)",
+            "Projeção de pico em 6h estimada em 9.00 m (cota de transbordo: 3.80 m)",
             "Intervalo de confiança calibrado por série temporal histórica e amortecimento de vazão"
           ],
           "confianca": 0.88,
           "prob": 99,
-          "ttc": "~20 min"
+          "ttc": "~8 min"
         },
         "risco": {
           "nivel_risco": "Alerta",
           "prob": 99,
-          "ttc": "~20 min",
+          "ttc": "~8 min",
           "cota_atencao": 2.5,
           "cota_alerta": 3.5,
           "cota_transbordo": 3.8,
           "main": {
-            "nome": "A",
-            "end": "",
-            "alt": 10.0,
-            "margin": 6.2,
-            "cap": 120,
-            "occ": 18
+            "nome": "Ginásio Municipal Jardim Esperança",
+            "end": "Av. Esperança, 500 - Jardim Esperança, Campinas - SP",
+            "alt": 11.2,
+            "lat": -22.9184,
+            "lon": -47.0891
           },
           "alt": {
-            "nome": "B",
-            "end": "",
-            "alt": 10.0,
-            "margin": 6.2,
-            "cap": 120,
-            "occ": 18
+            "nome": "EMEF Prof. Carlos Drummond",
+            "end": "Rua Rio Branco, 120 - Vila Ponte Nova, Campinas - SP",
+            "alt": 9.0,
+            "lat": -22.9125,
+            "lon": -47.0824
           },
           "route": [
             "Rua das Paineiras",
@@ -151,112 +149,255 @@
             {
               "rua": "Rua das Paineiras",
               "bairro": "Jd. Margarida",
-              "eta": 20,
+              "pop": 340,
               "crit": [
                 "EMEF Prof. Alda Nogueira"
               ],
               "vuln": 0,
-              "pop": 340
+              "eta": 24
             },
             {
               "rua": "Av. Beira-Rio",
               "bairro": "Vila Ponte Nova",
-              "eta": 20,
+              "pop": 520,
               "crit": [],
               "vuln": 14,
-              "pop": 520
+              "eta": 31
             },
             {
               "rua": "Rua dos Ipês",
               "bairro": "Jd. Margarida",
-              "eta": 20,
+              "pop": 210,
               "crit": [
                 "UBS Jd. Margarida"
               ],
               "vuln": 0,
-              "pop": 210
+              "eta": 38
             },
             {
               "rua": "Travessa do Lavapés",
               "bairro": "Vila Ponte Nova",
-              "eta": 20,
+              "pop": 180,
               "crit": [],
               "vuln": 0,
-              "pop": 180
+              "eta": 45
             },
             {
               "rua": "Rua Tupinambás",
               "bairro": "Parque Várzea",
-              "eta": 20,
+              "pop": 410,
               "crit": [],
               "vuln": 9,
-              "pop": 410
+              "eta": null
             },
             {
               "rua": "Rua Capitão Mor",
               "bairro": "Parque Várzea",
-              "eta": 20,
+              "pop": 260,
               "crit": [],
               "vuln": 0,
-              "pop": 260
+              "eta": null
             },
             {
               "rua": "Av. Industrial",
               "bairro": "Distrito Sul",
-              "eta": 20,
+              "pop": 150,
               "crit": [],
               "vuln": 3,
-              "pop": 150
+              "eta": null
             }
           ],
           "t_walk": 8,
-          "t_car": 4
+          "t_car": 4,
+          "pop_total": 1250,
+          "vuln_total": 14
         },
         "geoespacial": {
-          "source": "fallback_local",
-          "territorial": {
-            "selected_area_ids": [],
-            "affected_localities": [
-              "Rua das Paineiras (Jd. Margarida)",
-              "Av. Beira-Rio (Vila Ponte Nova)",
-              "Rua dos Ipês (Jd. Margarida)",
-              "Travessa do Lavapés (Vila Ponte Nova)",
-              "Rua Tupinambás (Parque Várzea)",
-              "Rua Capitão Mor (Parque Várzea)",
-              "Av. Industrial (Distrito Sul)"
-            ],
-            "external_public_alert_permitted": false
-          },
-          "safe_places": {
-            "recommendation_status": "fallback_local_data",
-            "all_fallback_shelters": [
+          "source": "canonical_atlas_local",
+          "simulated_river_id": "quilombo",
+          "homologated_station_id": "PONTO_RIO_01",
+          "territorial": {},
+          "safe_places": {},
+          "resolved": {
+            "areas": [
               {
-                "name": "A",
-                "address": "",
-                "elevation_m_informative": 10.0,
-                "walking_time_minutes_estimate": 8,
-                "official_shelter_confirmed": false
+                "rua": "Rua das Paineiras",
+                "bairro": "Jd. Margarida",
+                "pop": 340,
+                "crit": [
+                  "EMEF Prof. Alda Nogueira"
+                ],
+                "vuln": 0,
+                "eta": 24
               },
               {
-                "name": "B",
-                "address": "",
-                "elevation_m_informative": 10.0,
-                "walking_time_minutes_estimate": 8,
-                "official_shelter_confirmed": false
+                "rua": "Av. Beira-Rio",
+                "bairro": "Vila Ponte Nova",
+                "pop": 520,
+                "crit": [],
+                "vuln": 14,
+                "eta": 31
+              },
+              {
+                "rua": "Rua dos Ipês",
+                "bairro": "Jd. Margarida",
+                "pop": 210,
+                "crit": [
+                  "UBS Jd. Margarida"
+                ],
+                "vuln": 0,
+                "eta": 38
+              },
+              {
+                "rua": "Travessa do Lavapés",
+                "bairro": "Vila Ponte Nova",
+                "pop": 180,
+                "crit": [],
+                "vuln": 0,
+                "eta": 45
+              },
+              {
+                "rua": "Rua Tupinambás",
+                "bairro": "Parque Várzea",
+                "pop": 410,
+                "crit": [],
+                "vuln": 9,
+                "eta": null
+              },
+              {
+                "rua": "Rua Capitão Mor",
+                "bairro": "Parque Várzea",
+                "pop": 260,
+                "crit": [],
+                "vuln": 0,
+                "eta": null
+              },
+              {
+                "rua": "Av. Industrial",
+                "bairro": "Distrito Sul",
+                "pop": 150,
+                "crit": [],
+                "vuln": 3,
+                "eta": null
               }
             ],
-            "external_public_alert_permitted": false
+            "pop_total": 1250,
+            "vuln_total": 14,
+            "critical": [
+              "EMEF Prof. Alda Nogueira",
+              "UBS Jd. Margarida"
+            ],
+            "main": {
+              "nome": "Ginásio Municipal Jardim Esperança",
+              "end": "Av. Esperança, 500 - Jardim Esperança, Campinas - SP",
+              "alt": 11.2,
+              "lat": -22.9184,
+              "lon": -47.0891
+            },
+            "alt": {
+              "nome": "EMEF Prof. Carlos Drummond",
+              "end": "Rua Rio Branco, 120 - Vila Ponte Nova, Campinas - SP",
+              "alt": 9.0,
+              "lat": -22.9125,
+              "lon": -47.0824
+            },
+            "route": [
+              "Rua das Paineiras",
+              "Rua Tupinambás (subida)",
+              "Av. Esperança"
+            ],
+            "avoid": "Av. Beira-Rio (trecho baixo), Rua dos Ipês e Travessa do Lavapés (alagáveis)",
+            "t_walk": 8,
+            "t_car": 4
           }
         },
         "comunicacao": {
           "status": "retained_for_human_review",
-          "event_id": "ALR-0412"
+          "event_id": "ALR-0417"
         },
         "external_public_alert_permitted": false
       },
       "audit": [
         {
-          "ts": "13:39:36",
+          "ts": "21:00:30",
+          "alert": "ALR-0417",
+          "stage": "Despachado",
+          "detail": "Chamado R-0422 atribuído a VTR-01 • Defesa Civil às 21:00 (Ribeirão Quilombo)."
+        },
+        {
+          "ts": "21:00:06",
+          "alert": "ALR-0417",
+          "stage": "Despachado",
+          "detail": "Chamado R-0422 atribuído a VTR-01 • Defesa Civil às 21:00 (Ribeirão Quilombo)."
+        },
+        {
+          "ts": "20:57:38",
+          "alert": "ALR-0417",
+          "stage": "Telegram Enviado",
+          "detail": "Alerta transmitido via Telegram Bot API (chat 2024790989 • msg_id #5)."
+        },
+        {
+          "ts": "20:57:11",
+          "alert": "ALR-0417",
+          "stage": "Enviado",
+          "detail": "Alerta (Alerta) disparado via Notificação Push Oficial aos moradores da bacia do Ribeirão Quilombo."
+        },
+        {
+          "ts": "20:57:11",
+          "alert": "ALR-0417",
+          "stage": "Autorizado",
+          "detail": "Operador da Defesa Civil autorizou o alerta (Alerta) do Ribeirão Quilombo (texto personalizado pelo operador)."
+        },
+        {
+          "ts": "20:54:15",
+          "alert": "ALR-0417",
+          "stage": "Gerado",
+          "detail": "Operador editou o texto da minuta (Alerta) do Ribeirão Quilombo."
+        },
+        {
+          "ts": "20:54:03",
+          "alert": "ALR-0417",
+          "stage": "Gerado",
+          "detail": "Operador editou o texto da minuta (Alerta) do Ribeirão Quilombo."
+        },
+        {
+          "ts": "20:53:57",
+          "alert": "ALR-0417",
+          "stage": "Gerado",
+          "detail": "Operador editou o texto da minuta (Alerta) do Ribeirão Quilombo."
+        },
+        {
+          "ts": "20:42:59",
+          "alert": "ALR-0417",
+          "stage": "Gerado",
+          "detail": "[Painel de Simulação] Minuta de alerta (Alerta) gerada para Ribeirão Quilombo. Nível 3,60 m (+1,8 cm/min) • prob. 99% • Wokwi: Falha_Leitura_Ausente. Disparo automático BLOQUEADO: aguardando revisão e assinatura humana da Defesa Civil."
+        },
+        {
+          "ts": "20:42:10",
+          "alert": "ALR-0416",
+          "stage": "Gerado",
+          "detail": "[Painel de Simulação] Minuta de alerta (Atenção) gerada para Ribeirão Quilombo. Nível 2,95 m (+1,8 cm/min) • prob. 99% • Wokwi: Falha_Leitura_Ausente. Disparo automático BLOQUEADO: aguardando revisão e assinatura humana da Defesa Civil."
+        },
+        {
+          "ts": "20:30:18",
+          "alert": "ALR-0415",
+          "stage": "Gerado",
+          "detail": "[Painel de Simulação] Minuta de alerta (Emergência) gerada para Ribeirão Quilombo. Nível 4,38 m (+1,8 cm/min) • prob. 99% • Wokwi: Falha_Leitura_Ausente. Disparo automático BLOQUEADO: aguardando revisão e assinatura humana da Defesa Civil."
+        },
+        {
+          "ts": "20:24:11",
+          "alert": "—",
+          "stage": "Monitorado",
+          "detail": "[Painel de Simulação] Ribeirão Quilombo em 2,35 m (Wokwi: Falha_Leitura_Ausente). Nenhuma minuta de alerta gerada."
+        },
+        {
+          "ts": "20:22:24",
+          "alert": "ALR-0414",
+          "stage": "Gerado",
+          "detail": "[Painel de Simulação] Minuta de alerta (Emergência) gerada para Ribeirão Quilombo. Nível 4,38 m (+1,8 cm/min) • prob. 99% • Wokwi: Falha_Leitura_Ausente. Disparo automático BLOQUEADO: aguardando revisão e assinatura humana da Defesa Civil."
+        },
+        {
+          "ts": "20:06:54",
           "alert": "ALR-0412",
           "stage": "Gerado",
           "detail": "[Inicialização] Minuta de alerta (Alerta) gerada para Ribeirão Quilombo. Nível 3,62 m (+0,9 cm/min) • prob. 99%. Disparo automático BLOQUEADO: aguardando revisão e assinatura humana da Defesa Civil."
@@ -313,22 +454,63 @@
           "viatura": null,
           "despachado_em": null,
           "concluido_em": null
+        },
+        {
+          "id": "R-0421",
+          "hora": "20:59",
+          "local": "retergrtg",
+          "pessoas": 3,
+          "urg": 4,
+          "vuln": [
+            "Acamado"
+          ],
+          "obs": "Estou isolado e a água está subindo",
+          "origem": "Notificação do cidadão",
+          "status": "Pendente",
+          "viatura": null,
+          "despachado_em": null,
+          "concluido_em": null
+        },
+        {
+          "id": "R-0422",
+          "hora": "20:59",
+          "local": "retergrtg",
+          "pessoas": 3,
+          "urg": 4,
+          "vuln": [
+            "Acamado"
+          ],
+          "obs": "Estou isolado e a água está subindo",
+          "origem": "Notificação do cidadão",
+          "status": "Viatura Despachada",
+          "viatura": "VTR-01 • Defesa Civil",
+          "despachado_em": "21:00",
+          "concluido_em": null
         }
       ],
-      "alert_id": "ALR-0412",
-      "authorized": false,
+      "alert_id": "ALR-0417",
+      "authorized": true,
       "held": false,
       "show_routes": false,
       "show_rescue": false,
       "show_dc_details": false,
-      "rescue_ok": null,
-      "custom_drafts": {}
+      "rescue_ok": [
+        "R-0422",
+        3
+      ],
+      "custom_drafts": {
+        "Alerta": {
+          "title": "Alerta: risco de transbordamento no Ribeirão Quilombo",
+          "why": "Nível do Ribeirão Quilombo em 3,60 m (subindo 2,5 cm/min), probabilidade de transbordo de 99% (~8 min)."
+        }
+      },
+      "fail": true
     },
     "atibaia": {
-      "scn": "Atenção",
-      "sim_level": 3.22,
-      "sim_rate": 0.5,
-      "sim_fail": false,
+      "scn": "Emergência",
+      "sim_level": 5.26,
+      "sim_rate": 2.2,
+      "sim_fail": true,
       "sim_receding": false,
       "wokwi_monitor": {
         "historico": [
@@ -342,21 +524,21 @@
           }
         ],
         "ultimo_estado_valido": "Atencao",
-        "passo_simulacao": 2
+        "passo_simulacao": 4
       },
       "wokwi_output": {},
       "pipeline_cache": {
-        "timestamp": "2026-12-13T16:39:40.127424+00:00",
-        "event_id": "ALR-0413",
+        "timestamp": "2026-12-14T23:46:29.332005+00:00",
+        "event_id": "ALR-0418",
         "river_id": "atibaia",
         "monitoramento": {
           "ponto_id": "Estação Sousas • Ponte Férrea",
-          "tempo_simulado_min": 5,
+          "tempo_simulado_min": 15,
           "estado_ponto": "Atencao",
-          "nivel_atual_cm": 322.0,
-          "taxa_subida_cm_min": 0.5,
-          "diagnostico_sensor": "OK",
-          "leitura_valida": true,
+          "nivel_atual_cm": null,
+          "taxa_subida_cm_min": null,
+          "diagnostico_sensor": "Falha_Leitura_Ausente",
+          "leitura_valida": false,
           "historico_recente": [
             {
               "tempo_min": 0,
@@ -369,100 +551,98 @@
           ]
         },
         "previsao": {
-          "nivel_atual_m": 3.22,
-          "nivel_previsto_m": 3.52,
-          "nivel_previsto": 3.52,
-          "nivel_pico_6h_m": 4.3,
-          "nivel_pico_6h": 4.3,
+          "nivel_atual_m": 5.26,
+          "nivel_previsto_m": 6.58,
+          "nivel_previsto": 6.58,
+          "nivel_pico_6h_m": 10.01,
+          "nivel_pico_6h": 10.01,
           "horizonte": [
             {
               "h": "+1h",
-              "nivel": 3.52
+              "nivel": 6.58
             },
             {
               "h": "+2h",
-              "nivel": 3.77
+              "nivel": 7.69
             },
             {
               "h": "+3h",
-              "nivel": 3.98
+              "nivel": 8.59
             },
             {
               "h": "+4h",
-              "nivel": 4.13
+              "nivel": 9.27
             },
             {
               "h": "+5h",
-              "nivel": 4.24
+              "nivel": 9.75
             },
             {
               "h": "+6h",
-              "nivel": 4.3
+              "nivel": 10.01
             }
           ],
           "forecast": [
-            3.52,
-            3.77,
-            3.98,
-            4.13,
-            4.24,
-            4.3
+            6.58,
+            7.69,
+            8.59,
+            9.27,
+            9.75,
+            10.01
           ],
           "mid": [
-            3.52,
-            3.77,
-            3.98,
-            4.13,
-            4.24,
-            4.3
+            6.58,
+            7.69,
+            8.59,
+            9.27,
+            9.75,
+            10.01
           ],
           "upper": [
-            3.61,
-            3.9,
-            4.15,
-            4.34,
-            4.49,
-            4.59
+            6.67,
+            7.82,
+            8.76,
+            9.48,
+            10.0,
+            10.3
           ],
           "lower": [
-            3.43,
-            3.64,
-            3.81,
-            3.92,
-            3.99,
-            4.01
+            6.49,
+            7.56,
+            8.42,
+            9.06,
+            9.5,
+            9.72
           ],
           "factors": [
-            "Cota telemétrica atual em 3.22 m (taxa de variação +0.5 cm/min)",
-            "Projeção de pico em 6h estimada em 4.30 m (cota de transbordo: 3.80 m)",
+            "Cota telemétrica atual em 5.26 m (taxa de variação +2.2 cm/min)",
+            "Projeção de pico em 6h estimada em 10.01 m (cota de transbordo: 3.80 m)",
             "Intervalo de confiança calibrado por série temporal histórica e amortecimento de vazão"
           ],
           "confianca": 0.88,
           "prob": 99,
-          "ttc": "~1h 56min"
+          "ttc": "Transbordando agora"
         },
         "risco": {
-          "nivel_risco": "Atenção",
+          "nivel_risco": "Emergência",
           "prob": 99,
-          "ttc": "~1h 56min",
+          "ttc": "Transbordando agora",
           "cota_atencao": 3.0,
           "cota_alerta": 4.2,
           "cota_transbordo": 3.8,
           "main": {
-            "nome": "A",
-            "end": "",
-            "alt": 10.0,
-            "margin": 6.2,
-            "cap": 120,
-            "occ": 18
+            "nome": "Ginásio Poliesportivo de Sousas",
+            "end": "Rua Monsenhor Dr. Emílio José Salim, 110 - Sousas, Campinas - SP",
+            "alt": 14.5,
+            "lat": -22.8829,
+            "lon": -46.9812
           },
           "alt": {
-            "nome": "B",
-            "end": "",
-            "alt": 10.0,
-            "margin": 6.2,
-            "cap": 120,
-            "occ": 18
+            "nome": "EE Prof. Normélio Pereira",
+            "end": "Av. Antônio Carlos Couto de Barros, 840 - Sousas, Campinas - SP",
+            "alt": 12.1,
+            "lat": -22.8856,
+            "lon": -46.9875
           },
           "route": [
             "Rua Maneco Rosa",
@@ -474,94 +654,151 @@
             {
               "rua": "Rua Maneco Rosa",
               "bairro": "Sousas",
-              "eta": 116,
+              "pop": 410,
               "crit": [
                 "Centro de Saúde Sousas"
               ],
               "vuln": 11,
-              "pop": 410
+              "eta": 24
             },
             {
               "rua": "Av. Isabelita Vieira",
               "bairro": "Joaquim Egídio",
-              "eta": 116,
+              "pop": 290,
               "crit": [],
               "vuln": 7,
-              "pop": 290
+              "eta": 31
             },
             {
               "rua": "Rua 13 de Maio",
               "bairro": "Sousas",
-              "eta": 116,
+              "pop": 360,
               "crit": [
                 "EE Thomaz Alves"
               ],
               "vuln": 0,
-              "pop": 360
+              "eta": 38
             },
             {
               "rua": "Estrada das Cabras (trecho baixo)",
               "bairro": "Joaquim Egídio",
-              "eta": 116,
+              "pop": 190,
               "crit": [],
               "vuln": 4,
-              "pop": 190
+              "eta": 45
             },
             {
               "rua": "Rua dos Expedicionários",
               "bairro": "Vila Santana",
-              "eta": 116,
+              "pop": 240,
               "crit": [],
               "vuln": 0,
-              "pop": 240
+              "eta": null
             }
           ],
           "t_walk": 10,
-          "t_car": 5
+          "t_car": 5,
+          "pop_total": 1250,
+          "vuln_total": 22
         },
         "geoespacial": {
-          "source": "fallback_local",
-          "territorial": {
-            "selected_area_ids": [],
-            "affected_localities": [
-              "Rua Maneco Rosa (Sousas)",
-              "Av. Isabelita Vieira (Joaquim Egídio)",
-              "Rua 13 de Maio (Sousas)",
-              "Estrada das Cabras (trecho baixo) (Joaquim Egídio)",
-              "Rua dos Expedicionários (Vila Santana)"
-            ],
-            "external_public_alert_permitted": false
-          },
-          "safe_places": {
-            "recommendation_status": "fallback_local_data",
-            "all_fallback_shelters": [
+          "source": "canonical_atlas_local",
+          "simulated_river_id": "atibaia",
+          "homologated_station_id": "PONTO_RIO_02",
+          "territorial": {},
+          "safe_places": {},
+          "resolved": {
+            "areas": [
               {
-                "name": "A",
-                "address": "",
-                "elevation_m_informative": 10.0,
-                "walking_time_minutes_estimate": 10,
-                "official_shelter_confirmed": false
+                "rua": "Rua Maneco Rosa",
+                "bairro": "Sousas",
+                "pop": 410,
+                "crit": [
+                  "Centro de Saúde Sousas"
+                ],
+                "vuln": 11,
+                "eta": 24
               },
               {
-                "name": "B",
-                "address": "",
-                "elevation_m_informative": 10.0,
-                "walking_time_minutes_estimate": 10,
-                "official_shelter_confirmed": false
+                "rua": "Av. Isabelita Vieira",
+                "bairro": "Joaquim Egídio",
+                "pop": 290,
+                "crit": [],
+                "vuln": 7,
+                "eta": 31
+              },
+              {
+                "rua": "Rua 13 de Maio",
+                "bairro": "Sousas",
+                "pop": 360,
+                "crit": [
+                  "EE Thomaz Alves"
+                ],
+                "vuln": 0,
+                "eta": 38
+              },
+              {
+                "rua": "Estrada das Cabras (trecho baixo)",
+                "bairro": "Joaquim Egídio",
+                "pop": 190,
+                "crit": [],
+                "vuln": 4,
+                "eta": 45
+              },
+              {
+                "rua": "Rua dos Expedicionários",
+                "bairro": "Vila Santana",
+                "pop": 240,
+                "crit": [],
+                "vuln": 0,
+                "eta": null
               }
             ],
-            "external_public_alert_permitted": false
+            "pop_total": 1250,
+            "vuln_total": 22,
+            "critical": [
+              "Centro de Saúde Sousas",
+              "EE Thomaz Alves"
+            ],
+            "main": {
+              "nome": "Ginásio Poliesportivo de Sousas",
+              "end": "Rua Monsenhor Dr. Emílio José Salim, 110 - Sousas, Campinas - SP",
+              "alt": 14.5,
+              "lat": -22.8829,
+              "lon": -46.9812
+            },
+            "alt": {
+              "nome": "EE Prof. Normélio Pereira",
+              "end": "Av. Antônio Carlos Couto de Barros, 840 - Sousas, Campinas - SP",
+              "alt": 12.1,
+              "lat": -22.8856,
+              "lon": -46.9875
+            },
+            "route": [
+              "Rua Maneco Rosa",
+              "Av. Antônio Carlos Couto de Barros (subida)",
+              "Rua Monsenhor Dr. Emílio José Salim"
+            ],
+            "avoid": "Margem da Ponte Férrea, Rua 13 de Maio (trecho baixo) e Estrada das Cabras",
+            "t_walk": 10,
+            "t_car": 5
           }
         },
         "comunicacao": {
           "status": "retained_for_human_review",
-          "event_id": "ALR-0413"
+          "event_id": "ALR-0418"
         },
         "external_public_alert_permitted": false
       },
       "audit": [
         {
-          "ts": "13:39:40",
+          "ts": "20:46:31",
+          "alert": "ALR-0418",
+          "stage": "Gerado",
+          "detail": "[Painel de Simulação] Minuta de alerta (Emergência) gerada para Rio Atibaia. Nível 5,26 m (+2,2 cm/min) • prob. 99% • Wokwi: Falha_Leitura_Ausente. Disparo automático BLOQUEADO: aguardando revisão e assinatura humana da Defesa Civil."
+        },
+        {
+          "ts": "20:07:02",
           "alert": "ALR-0413",
           "stage": "Gerado",
           "detail": "[Inicialização] Minuta de alerta (Atenção) gerada para Rio Atibaia. Nível 3,22 m (+0,5 cm/min) • prob. 99%. Disparo automático BLOQUEADO: aguardando revisão e assinatura humana da Defesa Civil."
@@ -620,14 +857,15 @@
           "concluido_em": null
         }
       ],
-      "alert_id": "ALR-0413",
+      "alert_id": "ALR-0418",
       "authorized": false,
       "held": false,
       "show_routes": false,
       "show_rescue": false,
       "show_dc_details": false,
       "rescue_ok": null,
-      "custom_drafts": {}
+      "custom_drafts": {},
+      "fail": true
     },
     "anhumas": {
       "scn": "Normal",
@@ -640,19 +878,23 @@
           {
             "tempo_min": 0,
             "nivel_cm": 113.99999999999999
+          },
+          {
+            "tempo_min": 5,
+            "nivel_cm": 113.99999999999999
           }
         ],
         "ultimo_estado_valido": "Normal",
-        "passo_simulacao": 1
+        "passo_simulacao": 2
       },
       "wokwi_output": {},
       "pipeline_cache": {
-        "timestamp": "2026-12-13T16:39:42.162007+00:00",
+        "timestamp": "2026-12-14T23:07:08.974914+00:00",
         "event_id": "EVT-ANHUMAS",
         "river_id": "anhumas",
         "monitoramento": {
           "ponto_id": "Estação Parque Prado • Av. Norte-Sul",
-          "tempo_simulado_min": 0,
+          "tempo_simulado_min": 5,
           "estado_ponto": "Normal",
           "nivel_atual_cm": 114.0,
           "taxa_subida_cm_min": 0.0,
@@ -661,6 +903,10 @@
           "historico_recente": [
             {
               "tempo_min": 0,
+              "nivel_cm": 113.99999999999999
+            },
+            {
+              "tempo_min": 5,
               "nivel_cm": 113.99999999999999
             }
           ]
@@ -746,20 +992,18 @@
           "cota_alerta": 2.8,
           "cota_transbordo": 3.8,
           "main": {
-            "nome": "A",
-            "end": "",
-            "alt": 10.0,
-            "margin": 6.2,
-            "cap": 120,
-            "occ": 18
+            "nome": "Ginásio do Taquaral (Portão 7)",
+            "end": "Av. Dr. Heitor Penteado, 1671 - Taquaral, Campinas - SP",
+            "alt": 9.8,
+            "lat": -22.8744,
+            "lon": -47.0493
           },
           "alt": {
-            "nome": "B",
-            "end": "",
-            "alt": 10.0,
-            "margin": 6.2,
-            "cap": 120,
-            "occ": 18
+            "nome": "Centro de Vivência Bosque",
+            "end": "Rua Coronel Quirino, 910 - Cambuí, Campinas - SP",
+            "alt": 8.4,
+            "lat": -22.8932,
+            "lon": -47.0538
           },
           "route": [
             "Av. Princesa d'Oeste",
@@ -771,83 +1015,131 @@
             {
               "rua": "Av. José de Souza Campos (Norte-Sul)",
               "bairro": "Cambuí / Taquaral",
-              "eta": null,
+              "pop": 620,
               "crit": [],
               "vuln": 12,
-              "pop": 620
+              "eta": null
             },
             {
               "rua": "Rua Dr. Sampaio Peixoto",
               "bairro": "Cambuí",
-              "eta": null,
+              "pop": 310,
               "crit": [
                 "Pronto Atendimento Centro"
               ],
               "vuln": 0,
-              "pop": 310
+              "eta": null
             },
             {
               "rua": "Av. Princesa d'Oeste (trecho baixo)",
               "bairro": "Jardim Proença",
-              "eta": null,
+              "pop": 480,
               "crit": [
                 "EMEF Padre Melico"
               ],
               "vuln": 15,
-              "pop": 480
+              "eta": null
             },
             {
               "rua": "Rua Vital Brasil",
               "bairro": "Taquaral",
-              "eta": null,
+              "pop": 270,
               "crit": [],
               "vuln": 6,
-              "pop": 270
+              "eta": null
             },
             {
               "rua": "Av. Orosimbo Maia",
               "bairro": "Vila Itapura",
-              "eta": null,
+              "pop": 390,
               "crit": [],
               "vuln": 0,
-              "pop": 390
+              "eta": null
             }
           ],
           "t_walk": 9,
-          "t_car": 4
+          "t_car": 4,
+          "pop_total": 0,
+          "vuln_total": 0
         },
         "geoespacial": {
-          "source": "fallback_local",
-          "territorial": {
-            "selected_area_ids": [],
-            "affected_localities": [
-              "Av. José de Souza Campos (Norte-Sul) (Cambuí / Taquaral)",
-              "Rua Dr. Sampaio Peixoto (Cambuí)",
-              "Av. Princesa d'Oeste (trecho baixo) (Jardim Proença)",
-              "Rua Vital Brasil (Taquaral)",
-              "Av. Orosimbo Maia (Vila Itapura)"
-            ],
-            "external_public_alert_permitted": false
-          },
-          "safe_places": {
-            "recommendation_status": "fallback_local_data",
-            "all_fallback_shelters": [
+          "source": "canonical_atlas_local",
+          "simulated_river_id": "anhumas",
+          "homologated_station_id": "PONTO_RIO_03",
+          "territorial": {},
+          "safe_places": {},
+          "resolved": {
+            "areas": [
               {
-                "name": "A",
-                "address": "",
-                "elevation_m_informative": 10.0,
-                "walking_time_minutes_estimate": 9,
-                "official_shelter_confirmed": false
+                "rua": "Av. José de Souza Campos (Norte-Sul)",
+                "bairro": "Cambuí / Taquaral",
+                "pop": 620,
+                "crit": [],
+                "vuln": 12,
+                "eta": null
               },
               {
-                "name": "B",
-                "address": "",
-                "elevation_m_informative": 10.0,
-                "walking_time_minutes_estimate": 9,
-                "official_shelter_confirmed": false
+                "rua": "Rua Dr. Sampaio Peixoto",
+                "bairro": "Cambuí",
+                "pop": 310,
+                "crit": [
+                  "Pronto Atendimento Centro"
+                ],
+                "vuln": 0,
+                "eta": null
+              },
+              {
+                "rua": "Av. Princesa d'Oeste (trecho baixo)",
+                "bairro": "Jardim Proença",
+                "pop": 480,
+                "crit": [
+                  "EMEF Padre Melico"
+                ],
+                "vuln": 15,
+                "eta": null
+              },
+              {
+                "rua": "Rua Vital Brasil",
+                "bairro": "Taquaral",
+                "pop": 270,
+                "crit": [],
+                "vuln": 6,
+                "eta": null
+              },
+              {
+                "rua": "Av. Orosimbo Maia",
+                "bairro": "Vila Itapura",
+                "pop": 390,
+                "crit": [],
+                "vuln": 0,
+                "eta": null
               }
             ],
-            "external_public_alert_permitted": false
+            "pop_total": 0,
+            "vuln_total": 0,
+            "critical": [],
+            "main": {
+              "nome": "Ginásio do Taquaral (Portão 7)",
+              "end": "Av. Dr. Heitor Penteado, 1671 - Taquaral, Campinas - SP",
+              "alt": 9.8,
+              "lat": -22.8744,
+              "lon": -47.0493
+            },
+            "alt": {
+              "nome": "Centro de Vivência Bosque",
+              "end": "Rua Coronel Quirino, 910 - Cambuí, Campinas - SP",
+              "alt": 8.4,
+              "lat": -22.8932,
+              "lon": -47.0538
+            },
+            "route": [
+              "Av. Princesa d'Oeste",
+              "Rua Coronel Quirino (subida)",
+              "Av. Dr. Heitor Penteado"
+            ],
+            "avoid": "Av. Norte-Sul (canal), Av. Orosimbo Maia e baixada da Princesa d'Oeste",
+            "t_walk": 9,
+            "t_car": 4
           }
         },
         "comunicacao": {
@@ -920,11 +1212,16 @@
       "custom_drafts": {}
     }
   },
-  "alert_seq": 413,
-  "rescue_seq": 421,
-  "sent_count": 0,
+  "alert_seq": 418,
+  "rescue_seq": 423,
+  "sent_count": 1,
   "comm_agent": {
-    "user_history": {},
+    "user_history": {
+      "citizen_quilombo_geral": {
+        "risk_level": "ALERTA",
+        "sent_at": "2026-12-14 23:57:15.393581+00:00"
+      }
+    },
     "audit_log": [],
     "pending_human_queue": {}
   }
