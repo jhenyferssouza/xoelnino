@@ -1,7 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Xô El Niño — Motor Multiagente e Tela de Simulação (Apresentação)
-Executar: streamlit run simulacao.py --server.port 8501
+Xô El Niño — Motor Multiagente e Regras Hidrológicas (Backend Python Puro)
 """
 import io
 import json
@@ -12,12 +11,12 @@ import struct
 import sys
 import wave
 from datetime import datetime
+from functools import lru_cache
 from pathlib import Path
 from urllib.parse import quote
 
 import pandas as pd
 import plotly.graph_objects as go
-import streamlit as st
 
 SRC_DIR = Path(__file__).resolve().parent / "src"
 if str(SRC_DIR) not in sys.path:
@@ -30,9 +29,10 @@ from agentes.comunicacao import (
     SafeLocation,
     UserPreference,
 )
+from agentes.geo_client import RIVER_REGISTRY, consultar_impacto_e_abrigos
 from orquestrador import OrquestradorHidrologico, carregar_comm_agent, salvar_comm_agent
 
-# ═══ 0. CONSTANTES E RIOS DA CIDADE ══════════════════════════════════════════
+# ═══ 0. CONSTANTES E RIOS DA CIDADE (FONTE ÚNICA COMPARTILHADA) ══════════════
 ENCERRADO = "Encerrado (Pós-Inundação)"
 SCENARIOS = ["Normal", "Atenção", "Alerta", "Emergência", ENCERRADO]
 STATE_LABEL = {
@@ -69,98 +69,12 @@ RESCUE_STATUS_ORDER = {
     "Resgate Concluído": 2,
 }
 
-RIVERS = [
-    dict(
-        id="quilombo",
-        name="Ribeirão Quilombo",
-        station="Estação Ponte Norte",
-        cotas={"Atenção": 2.50, "Alerta": 3.50, "Transbordamento": 4.50},
-        ruler_max=6.5,
-        level_scale=1.0,
-        default_scn="Alerta",
-        sensor_fail_name="Sensor Ponte Norte",
-        areas=[
-            dict(rua="Rua das Paineiras", bairro="Jd. Margarida", pop=340, crit=["EMEF Prof. Alda Nogueira"], vuln=0),
-            dict(rua="Av. Beira-Rio", bairro="Vila Ponte Nova", pop=520, crit=[], vuln=14),
-            dict(rua="Rua dos Ipês", bairro="Jd. Margarida", pop=210, crit=["UBS Jd. Margarida"], vuln=0),
-            dict(rua="Travessa do Lavapés", bairro="Vila Ponte Nova", pop=180, crit=[], vuln=0),
-            dict(rua="Rua Tupinambás", bairro="Parque Várzea", pop=410, crit=[], vuln=9),
-            dict(rua="Rua Capitão Mor", bairro="Parque Várzea", pop=260, crit=[], vuln=0),
-            dict(rua="Av. Industrial", bairro="Distrito Sul", pop=150, crit=[], vuln=3),
-        ],
-        shelters={
-            "A": dict(nome="Ginásio Municipal Jardim Esperança", end="Av. Esperança, 500", alt=11.2),
-            "B": dict(nome="EMEF Prof. Carlos Drummond", end="Rua Rio Branco, 120", alt=9.0),
-        },
-        route=["Rua das Paineiras", "Rua Tupinambás (subida)", "Av. Esperança"],
-        avoid="Av. Beira-Rio (trecho baixo), Rua dos Ipês e Travessa do Lavapés (alagáveis)",
-        t_walk=8,
-        t_car=4,
-    ),
-    dict(
-        id="atibaia",
-        name="Rio Atibaia",
-        station="Estação Sousas • Ponte Férrea",
-        cotas={"Atenção": 3.00, "Alerta": 4.20, "Transbordamento": 5.40},
-        ruler_max=7.5,
-        level_scale=1.20,
-        default_scn="Atenção",
-        sensor_fail_name="Sensor Ponte Férrea",
-        areas=[
-            dict(rua="Rua Maneco Rosa", bairro="Sousas", pop=410, crit=["Centro de Saúde Sousas"], vuln=11),
-            dict(rua="Av. Isabelita Vieira", bairro="Joaquim Egídio", pop=290, crit=[], vuln=7),
-            dict(rua="Rua 13 de Maio", bairro="Sousas", pop=360, crit=["EE Thomaz Alves"], vuln=0),
-            dict(rua="Estrada das Cabras (trecho baixo)", bairro="Joaquim Egídio", pop=190, crit=[], vuln=4),
-            dict(rua="Rua dos Expedicionários", bairro="Vila Santana", pop=240, crit=[], vuln=0),
-        ],
-        shelters={
-            "A": dict(nome="Ginásio Poliesportivo de Sousas", end="Rua Monsenhor Dr. Emílio José Salim, 110", alt=14.5),
-            "B": dict(nome="EE Prof. Normélio Pereira", end="Av. Antônio Carlos Couto de Barros, 840", alt=12.1),
-        },
-        route=["Rua Maneco Rosa", "Av. Antônio Carlos Couto de Barros (subida)", "Rua Monsenhor Dr. Emílio José Salim"],
-        avoid="Margem da Ponte Férrea, Rua 13 de Maio (trecho baixo) e Estrada das Cabras",
-        t_walk=10,
-        t_car=5,
-    ),
-    dict(
-        id="anhumas",
-        name="Ribeirão Anhumas",
-        station="Estação Parque Prado • Av. Norte-Sul",
-        cotas={"Atenção": 2.00, "Alerta": 2.80, "Transbordamento": 3.60},
-        ruler_max=5.5,
-        level_scale=0.80,
-        default_scn="Normal",
-        sensor_fail_name="Sensor Av. Norte-Sul",
-        areas=[
-            dict(rua="Av. José de Souza Campos (Norte-Sul)", bairro="Cambuí / Taquaral", pop=620, crit=[], vuln=12),
-            dict(rua="Rua Dr. Sampaio Peixoto", bairro="Cambuí", pop=310, crit=["Pronto Atendimento Centro"], vuln=0),
-            dict(rua="Av. Princesa d'Oeste (trecho baixo)", bairro="Jardim Proença", pop=480, crit=["EMEF Padre Melico"], vuln=15),
-            dict(rua="Rua Vital Brasil", bairro="Taquaral", pop=270, crit=[], vuln=6),
-            dict(rua="Av. Orosimbo Maia", bairro="Vila Itapura", pop=390, crit=[], vuln=0),
-        ],
-        shelters={
-            "A": dict(nome="Ginásio do Taquaral (Portão 7)", end="Av. Dr. Heitor Penteado, 1671", alt=9.8),
-            "B": dict(nome="Centro de Vivência Bosque", end="Rua Coronel Quirino, 910", alt=8.4),
-        },
-        route=["Av. Princesa d'Oeste", "Rua Coronel Quirino (subida)", "Av. Dr. Heitor Penteado"],
-        avoid="Av. Norte-Sul (canal), Av. Orosimbo Maia e baixada da Princesa d'Oeste",
-        t_walk=9,
-        t_car=4,
-    ),
-]
+RIVERS = [dict(RIVER_REGISTRY[rid]) for rid in ("quilombo", "atibaia", "anhumas")]
 RIVERS_BY_ID = {r["id"]: r for r in RIVERS}
 
 
 def m(v, d=2):
     return f"{v:.{d}f}".replace(".", ",")
-
-
-def H(html):
-    return "".join(line.strip() for line in html.strip().splitlines())
-
-
-def md(html):
-    st.markdown(H(html), unsafe_allow_html=True)
 
 
 # ═══ 1. SINCRONISMO COMPARTILHADO ENTRE OS ARQUIVOS ══════════════════════════
@@ -203,6 +117,23 @@ def run_pipeline_via_orquestrador(state, rid):
         comm_store=comm_store,
         event_id=event_id,
     )
+
+    geo_res = consultar_impacto_e_abrigos(
+        river_id=rid,
+        water_level_m=float(rs["sim_level"]),
+        scn=rs["scn"],
+    )
+    resolved_geo = geo_res.get("resolved", {})
+    risco_atual = dict(resultado.get("risco") or {})
+    for k, v in resolved_geo.items():
+        if k in ("main", "alt") and isinstance(v, dict) and v.get("nome") not in (None, "", "A", "B"):
+            risco_atual[k] = v
+        elif k in ("areas", "route") and isinstance(v, list) and len(v) > 0:
+            risco_atual[k] = v
+        elif k in ("pop_total", "vuln_total", "avoid", "t_walk", "t_car") and v is not None:
+            risco_atual[k] = v
+
+    resultado["risco"] = risco_atual
     rs["pipeline_cache"] = resultado
     return resultado
 
@@ -211,8 +142,6 @@ def classify_scenario(river, level, rate, receding=False, wokwi_estado=None):
     cotas = river["cotas"]
     if receding and rate <= 0 and level < cotas["Atenção"]:
         return ENCERRADO
-    if wokwi_estado and wokwi_estado in _ESTADO_WOKWI_TO_SCN:
-        return _ESTADO_WOKWI_TO_SCN[wokwi_estado]
     emg_limit = round(cotas["Transbordamento"] - 0.15, 2)
     if level >= emg_limit:
         return "Emergência"
@@ -227,7 +156,7 @@ def classify_scenario(river, level, rate, receding=False, wokwi_estado=None):
 
 def _atomic_write(state):
     tmp = STATE_FILE.with_suffix(".tmp")
-    tmp.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
+    tmp.write_text(json.dumps(state, ensure_ascii=False, indent=2, default=str), encoding="utf-8")
     os.replace(tmp, STATE_FILE)
 
 
@@ -269,7 +198,6 @@ def create_initial_state():
         )
         sync_simulation_to_river(state, rid, source="Inicialização", persist=False)
     _atomic_write(state)
-    st.session_state["_synced_ver"] = state["version"]
     return state
 
 
@@ -298,28 +226,6 @@ def load_state():
 def save_state(state):
     state["version"] = int(state.get("version", 0)) + 1
     _atomic_write(state)
-    st.session_state["_synced_ver"] = state["version"]
-
-
-def sync_session_widgets(state):
-    if st.session_state.get("_synced_ver") != state["version"]:
-        for r in RIVERS:
-            rid = r["id"]
-            rs = state["rivers"][rid]
-            st.session_state[f"sim_lvl_{rid}"] = float(rs["sim_level"])
-            st.session_state[f"sim_rate_{rid}"] = float(rs["sim_rate"])
-            st.session_state[f"sim_fail_{rid}"] = bool(rs["sim_fail"])
-            st.session_state[f"sim_rec_{rid}"] = bool(rs["sim_receding"])
-            st.session_state.setdefault(f"rev_ok_{rid}", False)
-        st.session_state["_synced_ver"] = state["version"]
-
-
-def reset_demo():
-    for k in list(st.session_state.keys()):
-        if k.startswith(("rev_ok_", "rf_", "sim_", "_synced_ver", "edit_msg_open_", "draft_", "vtr_sel_")):
-            st.session_state.pop(k, None)
-    state = create_initial_state()
-    sync_session_widgets(state)
 
 
 # ═══ 2. INTERFACES DOS AGENTES (CONSUMINDO O ORQUESTRADOR) ═══════════════════
@@ -333,7 +239,7 @@ def _ensure_pipeline(river, state=None):
     state = state or load_state()
     rs = state["rivers"][river["id"]]
     cache = rs.get("pipeline_cache")
-    if not cache or "previsao" not in cache:
+    if not cache or "previsao" not in cache or "risco" not in cache:
         cache = run_pipeline_via_orquestrador(state, river["id"])
     return cache
 
@@ -363,9 +269,58 @@ def agent1(river, state=None):
     )
 
 
+def _amortecer_curva_transbordo(river, nivel_atual, a2):
+    c_tra = float(river["cotas"]["Transbordamento"])
+    mid_orig = list(a2.get("mid", []))
+    up_orig = list(a2.get("upper", []))
+    lo_orig = list(a2.get("lower", []))
+
+    if not mid_orig:
+        return a2
+
+    mid_adj, up_adj, lo_adj = [], [], []
+    prev_orig = float(nivel_atual)
+    prev_adj = float(nivel_atual)
+
+    for idx, m_val in enumerate(mid_orig):
+        m_val = float(m_val)
+        delta = m_val - prev_orig
+
+        if prev_adj >= c_tra and delta > 0:
+            fator_planicie = 0.22 / (1.0 + 0.25 * idx)
+            novo_m = prev_adj + delta * fator_planicie
+        elif prev_adj < c_tra and m_val > c_tra and delta > 0:
+            parte_varzea = m_val - c_tra
+            fator_planicie = 0.22 / (1.0 + 0.25 * idx)
+            novo_m = c_tra + parte_varzea * fator_planicie
+        else:
+            novo_m = prev_adj + delta
+
+        spread_up = max(0.06, (float(up_orig[idx]) - m_val) if idx < len(up_orig) else 0.12)
+        spread_lo = max(0.06, (m_val - float(lo_orig[idx])) if idx < len(lo_orig) else 0.12)
+        if novo_m > c_tra:
+            spread_up *= 1.25
+            spread_lo *= 1.15
+
+        mid_adj.append(round(novo_m, 2))
+        up_adj.append(round(novo_m + spread_up, 2))
+        lo_adj.append(round(max(0.05, novo_m - spread_lo), 2))
+
+        prev_orig = m_val
+        prev_adj = novo_m
+
+    out = dict(a2)
+    out["mid"] = mid_adj
+    out["upper"] = up_adj
+    out["lower"] = lo_adj
+    return out
+
+
 def agent2(river, state=None):
+    state = state or load_state()
     cache = _ensure_pipeline(river, state)
-    return cache["previsao"]
+    _, level, _, _, _ = _get_river_sim(river, state)
+    return _amortecer_curva_transbordo(river, level, cache["previsao"])
 
 
 def history(river, state=None):
@@ -399,35 +354,66 @@ def history(river, state=None):
     return pd.DataFrame(rows)
 
 
+def _resolve_geo_for_river(river, state=None):
+    state = state or load_state()
+    scn, level, _, _, _ = _get_river_sim(river, state)
+    geo = consultar_impacto_e_abrigos(river["id"], float(level), scn=scn)
+    return geo["resolved"]
+
+
 def agent3(river, state=None):
+    state = state or load_state()
     cache = _ensure_pipeline(river, state)
-    risco = cache["risco"]
+    risco = cache.get("risco") or {}
+    resolved = _resolve_geo_for_river(river, state)
+
+    areas = risco.get("areas") or resolved["areas"]
+    pop_total = risco.get("pop_total") if risco.get("pop_total") is not None else resolved["pop_total"]
+    vuln_total = risco.get("vuln_total") if risco.get("vuln_total") is not None else resolved["vuln_total"]
+    critical = risco.get("critical") if risco.get("critical") is not None else resolved["critical"]
+
     return dict(
-        areas=risco.get("areas", []),
-        pop_total=risco.get("pop_total", 0),
-        critical=risco.get("critical", []),
-        vuln_total=risco.get("vuln_total", 0),
+        areas=areas,
+        pop_total=int(pop_total or 0),
+        critical=critical,
+        vuln_total=int(vuln_total or 0),
     )
 
 
 def agent4(river, state=None):
+    state = state or load_state()
     cache = _ensure_pipeline(river, state)
-    risco = cache["risco"]
+    risco = cache.get("risco") or {}
+    resolved = _resolve_geo_for_river(river, state)
+
+    raw_main = risco.get("main")
+    raw_alt = risco.get("alt")
+
+    main_sh = raw_main if (isinstance(raw_main, dict) and raw_main.get("nome") not in (None, "", "A", "B")) else resolved["main"]
+    alt_sh = raw_alt if (isinstance(raw_alt, dict) and raw_alt.get("nome") not in (None, "", "A", "B")) else resolved["alt"]
+
     return dict(
-        main=risco["main"],
-        alt=risco["alt"],
-        route=risco["route"],
-        avoid=risco["avoid"],
-        t_walk=risco["t_walk"],
-        t_car=risco["t_car"],
+        main=main_sh,
+        alt=alt_sh,
+        route=risco.get("route") or resolved["route"],
+        avoid=risco.get("avoid") or resolved["avoid"],
+        t_walk=risco.get("t_walk") or resolved["t_walk"],
+        t_car=risco.get("t_car") or resolved["t_car"],
     )
 
 
 def maps_route_url(a4, city="Campinas, SP"):
-    wp = "|".join(f"{p.split('(')[0].strip()}, {city}" for p in a4["route"][1:-1])
+    main_sh = a4.get("main") or {}
+    if main_sh.get("lat") is not None and main_sh.get("lon") is not None:
+        dest = f"{main_sh['lat']},{main_sh['lon']}"
+    else:
+        dest = quote(f"{main_sh.get('end', '')}, {city}")
+    origin = quote(f"{a4['route'][0]}, {city}") if a4.get("route") else ""
+    wp = "|".join(f"{p.split('(')[0].strip()}, {city}" for p in a4.get("route", [])[1:-1])
     return (
         "https://www.google.com/maps/dir/?api=1"
-        f"&origin={quote(a4['route'][0] + ', ' + city)}&destination={quote(a4['main']['end'] + ', ' + city)}"
+        + (f"&origin={origin}" if origin else "")
+        + f"&destination={dest}"
         + (f"&waypoints={quote(wp)}" if wp else "")
         + "&travelmode=walking"
     )
@@ -569,6 +555,7 @@ def build_consolidated_input(river, scn, state, profile="GERAL") -> Consolidated
 
 def agent5(river, scn, authorized, state=None, profile="GERAL"):
     state = state or load_state()
+    rs = state["rivers"][river["id"]]
     a4 = agent4(river, state)
     rname = river["name"]
     dest = f"{a4['main']['nome']} • {a4['t_walk']} min a pé ({a4['t_car']} min de carro)"
@@ -583,6 +570,10 @@ def agent5(river, scn, authorized, state=None, profile="GERAL"):
 
     comm = get_comm_agent(state)
     c_input = build_consolidated_input(river, scn, state, profile=profile)
+    custom = rs.get("custom_drafts", {}).get(scn)
+    if isinstance(custom, dict) and custom.get("why"):
+        c_input.alert_justification = custom["why"]
+
     preview_payload = comm._build_message_content(c_input, c_input.target_users[0])
     texto_gerado = str(preview_payload.get("text", ""))
 
@@ -609,11 +600,13 @@ def agent5(river, scn, authorized, state=None, profile="GERAL"):
         "encerrado": f"Alerta encerrado no {rname}: cuidados ao retornar",
     }
 
+    title_final = custom["title"] if (isinstance(custom, dict) and custom.get("title")) else titles[draft_kind]
+
     draft = dict(
         kind=draft_kind,
         header=f"DEFESA CIVIL • {rname.upper()} • {scn.upper()}",
         color=SCN_COLOR[scn],
-        title=titles[draft_kind],
+        title=title_final,
         why=c_input.alert_justification,
         steps=steps,
         dest=dest,
@@ -624,14 +617,13 @@ def agent5(river, scn, authorized, state=None, profile="GERAL"):
         icons=preview_payload.get("icons", []),
     )
 
-    # Trava absoluta: somente se authorized == True existe citizen alert ativo
     has_citizen_alert = scn != "Normal" and bool(authorized)
     needs_auth = scn != "Normal" and not bool(authorized)
     return dict(draft=draft, citizen=draft if has_citizen_alert else None, needs_auth=needs_auth)
 
 
 # ═══ 3. ÁUDIO OFFLINE ════════════════════════════════════════════════════════
-@st.cache_data(show_spinner=False)
+@lru_cache(maxsize=16)
 def make_wav(kind):
     sr = 22050
 
@@ -672,121 +664,21 @@ def make_wav(kind):
     return buf.getvalue()
 
 
-# ═══ 4. CSS COMPARTILHADO ════════════════════════════════════════════════════
-def _topo():
-    paths = "".join(
-        f"<path d='M-20 {60 + k * 44} C 90 {10 + k * 44}, 170 {120 + k * 44}, 290 {60 + k * 44} "
-        f"S 480 {10 + k * 44}, 620 {70 + k * 44}'/>"
-        for k in range(14)
-    )
-    svg = (
-        "<svg xmlns='http://www.w3.org/2000/svg' width='600' height='640' viewBox='0 0 600 640'>"
-        "<g fill='none' stroke='#2DD4BF' stroke-opacity='0.07' stroke-width='1.2'>" + paths + "</g></svg>"
-    )
-    return "data:image/svg+xml;utf8," + quote(svg)
-
-
+# ═══ 4. CSS DA RÉGUA HIDROMÉTRICA ════════════════════════════════════════════
 CSS = """
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap');
-:root{--card:#0C2F44;--bd:rgba(45,212,191,.28);--cy:#2DD4BF;--cy2:#22A7C9;--tx:#EAF7FA;--mut:#9CC4D4;}
-html{font-size:17px;}
-.stApp{background-image:url("__TOPO__"),radial-gradient(900px 420px at 80% -8%,rgba(45,212,191,.16),transparent 65%),linear-gradient(180deg,#04141F 0%,#08283A 70%,#0B3550 100%);background-attachment:fixed;font-family:'Figtree',system-ui,sans-serif;}
-header[data-testid="stHeader"],footer,#MainMenu,[data-testid="stToolbar"],[data-testid="stDecoration"]{display:none!important;}
-.block-container{padding:1.4rem 2.4rem 4rem!important;max-width:1320px!important;}
-:where(.stApp) :where(p,li,label,span,div){color:var(--tx);line-height:1.55;}
-.mono{font-family:'JetBrains Mono',monospace;}
-div[data-baseweb="select"]>div{background:#0C2F44!important;border:1px solid rgba(45,212,191,.4)!important;color:var(--tx)!important;min-height:50px;font-size:16px!important;border-radius:14px!important;}
-div[data-baseweb="select"] *{color:var(--tx)!important;}
-div[data-baseweb="popover"] ul,div[data-baseweb="popover"] li{background:#0C2F44!important;color:var(--tx)!important;}
-div[data-baseweb="popover"] li:hover{background:#12506F!important;}
-input,textarea{background:#0C2F44!important;color:var(--tx)!important;font-size:16px!important;}
-div[role="radiogroup"] label{background:rgba(12,47,68,.8);border:1px solid var(--bd);border-radius:999px;padding:9px 18px;font-size:15px;}
-.stButton>button,.stFormSubmitButton>button{width:100%;min-height:50px;background:linear-gradient(180deg,#0F3A52,#0A2A3D);color:var(--tx);border:1px solid rgba(45,212,191,.5);border-radius:14px;font-weight:700;font-size:16px;padding:.8rem 1rem;}
-.stButton>button:hover,.stFormSubmitButton>button:hover{border-color:var(--cy);color:#fff;box-shadow:0 0 0 3px rgba(45,212,191,.18);}
-.stButton>button[kind="primary"],.stFormSubmitButton>button[kind="primary"]{background:linear-gradient(180deg,#10B981,#047857);border-color:#6EE7B7;color:#fff;font-size:17px;}
-.stButton>button:disabled{opacity:.4;}
-.stCheckbox label p{font-size:16px;}
-button[data-baseweb="tab"]{padding:14px 22px;height:auto;}
-button[data-baseweb="tab"] p{color:var(--mut);font-weight:700;font-size:16.5px;}
-button[data-baseweb="tab"][aria-selected="true"] p{color:var(--cy);}
-div[data-baseweb="tab-highlight"]{background:var(--cy)!important;height:3px!important;}
-div[data-baseweb="tab-border"]{background:rgba(45,212,191,.18)!important;}
-div[data-baseweb="tab-list"]{gap:8px;overflow-x:auto;}
-audio{width:100%;height:46px;border-radius:30px;}
-.hx-brand{font:800 34px 'Bricolage Grotesque',sans-serif;letter-spacing:-.5px;}
-.hx-brand::after{content:"";display:block;height:14px;margin-top:8px;background:radial-gradient(circle at 10px 14px,transparent 9px,var(--cy) 10px,var(--cy) 11.5px,transparent 12.5px) repeat-x;background-size:20px 14px;opacity:.7;}
-.hx-sub{color:var(--mut);font-size:15px;margin:2px 0 14px;}
-.sim-hero{background:linear-gradient(135deg,#0F3A52,#08283A 75%);border:1px solid var(--bd);border-radius:22px;padding:22px 26px;margin-bottom:20px;}
-.sim-hero h3{margin:0 0 6px;font:800 24px 'Bricolage Grotesque',sans-serif;letter-spacing:-.3px;}
-.sim-card{background:var(--card);border:1px solid var(--bd);border-top:5px solid var(--c);border-radius:20px;padding:20px 22px;margin-bottom:12px;}
-.sim-lvl{font:800 34px 'Bricolage Grotesque',sans-serif;line-height:1.1;margin:10px 0 4px;}
-.sim-lvl small{font-size:15px;color:var(--mut);font-weight:600;}
-.sim-bar-wrap{position:relative;height:22px;background:rgba(4,20,31,.75);border:1px solid rgba(45,212,191,.28);border-radius:999px;margin:18px 0 8px;overflow:visible;}
-.sim-bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#22A7C9,var(--c));transition:width .25s ease;}
-.sim-mark{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--mc);z-index:2;}
-.sim-mark span{position:absolute;top:-18px;transform:translateX(-50%);font:700 10.5px 'JetBrains Mono',monospace;color:var(--mc);white-space:nowrap;}
-.sim-cotas{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;font:600 12.5px 'JetBrains Mono',monospace;color:var(--mut);margin-top:6px;}
-[class*="st-key-dc_"]{width:100%;max-width:100%;gap:1.25rem;}
-.dc-divider{border:0;border-top:1px solid rgba(45,212,191,.22);margin:14px 0 6px;}
-.dc-row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;}
-.dc-s{color:var(--mut);font-size:14.5px;margin-top:4px;}
-.badge{display:inline-block;border-radius:999px;padding:7px 18px;font-weight:800;font-size:14.5px;color:#fff;background:var(--c);white-space:nowrap;}
-.badge.pulse{animation:pulse 1.4s infinite;}
-.chip{display:inline-block;border-radius:10px;padding:4px 11px;font-size:13px;font-weight:700;margin:6px 6px 0 0;background:rgba(45,212,191,.14);border:1px solid rgba(45,212,191,.3);}
-.chip.red{background:rgba(239,68,68,.18);border-color:rgba(239,68,68,.55);color:#FECACA;}
-.chip.amb{background:rgba(245,158,11,.16);border-color:rgba(245,158,11,.5);color:#FDE68A;}
-.gauge{display:flex;flex-direction:column;gap:18px;background:rgba(12,47,68,.8);border:1px solid var(--bd);border-radius:22px;padding:24px;}
 .rw{position:relative;height:360px;width:100%;max-width:340px;}
 .rw .ruler{position:absolute;left:44px;top:0;bottom:0;width:86px;border:2px solid rgba(186,230,253,.55);border-radius:8px;background:rgba(2,10,22,.65);overflow:hidden;}
 .water{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(180deg,#2DD4BF 0%,#22A7C9 35%,#075985 100%);transition:height .8s;}
 .water::before{content:"";position:absolute;left:0;right:0;top:-10px;height:12px;background:radial-gradient(circle at 10px 12px,#2DD4BF 8px,transparent 9px) repeat-x;background-size:20px 12px;animation:wv 2.6s linear infinite;}
-.tk{position:absolute;left:0;width:38px;text-align:right;font:600 12.5px 'Figtree',sans-serif;color:var(--mut);transform:translateY(50%);}
+.tk{position:absolute;left:0;width:38px;text-align:right;font:600 12.5px 'IBM Plex Sans',sans-serif;color:#94A3B8;transform:translateY(50%);}
 .tl{position:absolute;left:44px;width:14px;height:1px;background:rgba(224,242,254,.85);z-index:2;}.tl.h{width:8px;opacity:.6;}
 .cl{position:absolute;left:40px;right:0;border-top:2px dashed var(--c);z-index:3;}
-.cl span{position:absolute;left:102px;top:-17px;font:700 12px 'Figtree',sans-serif;color:var(--c);white-space:nowrap;}
-.lvl{position:absolute;left:48px;width:78px;text-align:center;transform:translateY(50%);z-index:4;background:rgba(4,20,31,.92);border:1px solid var(--cy);border-radius:8px;font:700 15px 'JetBrains Mono',monospace;padding:2px 0;}
-.tiles{display:flex;flex-direction:column;gap:12px;}
-.tile{background:rgba(4,20,31,.55);border:1px solid rgba(45,212,191,.18);border-radius:16px;padding:16px 18px;}
-.tile .k{font-size:14px;color:var(--mut);}
-.tile .v{font:800 30px 'Bricolage Grotesque',sans-serif;line-height:1.2;}
-.tile .v small{font-size:14px;color:var(--mut);font-weight:600;}
-.pbar{height:8px;border-radius:5px;background:rgba(148,163,184,.25);margin-top:8px;overflow:hidden;}.pbar i{display:block;height:100%;background:var(--c);}
-.sens{border-radius:14px;padding:14px 18px;font-size:14.5px;line-height:1.45;border:1px solid;}
-.sens.ok{background:rgba(16,185,129,.12);border-color:rgba(16,185,129,.45);}.sens.bad{background:rgba(245,158,11,.14);border-color:rgba(245,158,11,.55);}
-.banner{border-radius:16px;padding:16px 20px;font-weight:700;font-size:15.5px;border:1px solid var(--c);background:rgba(4,20,31,.7);}
-.banner.pulse{animation:pulse 1.4s infinite;}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:24px 28px;margin-bottom:16px;}
-.card h4{margin:0 0 12px;font:800 20px 'Bricolage Grotesque',sans-serif;}
-.shelter-box{background:rgba(4,20,31,.45);border:1px solid rgba(45,212,191,.18);border-radius:16px;padding:18px;margin-bottom:12px;}.shelter-box:last-child{margin-bottom:0;}
-.fx{display:flex;gap:12px;align-items:flex-start;font-size:15px;padding:10px 0;border-bottom:1px solid rgba(45,212,191,.1);}.fx:last-child{border-bottom:0;}
-.fx-dot{flex:0 0 8px;height:8px;border-radius:50%;background:var(--cy);margin-top:8px;}
-.trow,.qrow{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid rgba(45,212,191,.12);}.trow:last-child,.qrow:last-child{border-bottom:0;}
-.eta{flex:0 0 96px;text-align:center;border-radius:12px;padding:9px 4px;background:rgba(4,20,31,.6);border:1px solid var(--c);}
-.eta b{display:block;font:800 18px 'Bricolage Grotesque',sans-serif;color:var(--c);}.eta small{font-size:11.5px;color:var(--mut);}
-.tmain b{font-size:16.5px;}.tmain span.s{display:block;font-size:14px;color:var(--mut);}
-.qn{flex:0 0 36px;height:36px;border-radius:50%;background:var(--c);display:flex;align-items:center;justify-content:center;font:800 16px 'JetBrains Mono',monospace;color:#fff;}
-.log{position:relative;padding-left:16px;border-left:2px solid rgba(45,212,191,.25);margin-left:6px;}
-.le{position:relative;padding:0 0 16px 8px;font-size:14px;}
-.le::before{content:"";position:absolute;left:-14px;top:4px;width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px rgba(4,20,31,.9);}
-.le .t{font:600 12px 'JetBrains Mono',monospace;color:var(--mut);}
-.map-btn{display:flex;align-items:center;justify-content:center;width:100%;margin-top:14px;padding:13px 16px;border-radius:14px;background:rgba(34,167,201,.22);border:1px solid rgba(45,212,191,.55);color:#E0F2FE!important;font-weight:700;font-size:15px;text-decoration:none!important;}
-.map-btn:hover{background:rgba(34,167,201,.38);border-color:var(--cy);}
-.msg-hero{position:relative;overflow:hidden;border-radius:24px;padding:30px 34px 32px;background:linear-gradient(180deg,rgba(15,58,82,.95),rgba(8,40,58,.95));border:1px solid var(--bd);border-top:6px solid var(--c);margin-bottom:18px;}
-.msg-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px;}
-.msg-kind{font-weight:700;font-size:14.5px;letter-spacing:.3px;color:var(--mut);}
-.msg-title{font:800 32px 'Bricolage Grotesque',sans-serif;line-height:1.18;letter-spacing:-.5px;margin-bottom:12px;}
-.msg-why{font-size:18.5px;line-height:1.55;max-width:85ch;margin-bottom:22px;color:#DDF1F5;}
-.msg-steps{display:flex;flex-direction:column;gap:10px;margin-bottom:22px;}
-.msg-step{display:flex;gap:14px;align-items:center;padding:14px 18px;border-radius:14px;background:rgba(4,20,31,.55);border:1px solid rgba(45,212,191,.2);}
-.msg-step .num{flex:0 0 32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;font:700 13px 'JetBrains Mono',monospace;background:rgba(45,212,191,.16);color:var(--cy);}
-.msg-step .tx{font-size:16.5px;font-weight:600;line-height:1.4;}
-.msg-meta{display:flex;gap:12px;flex-wrap:wrap;}
-.msg-meta span{font-size:14.5px;font-weight:600;padding:8px 14px;border-radius:12px;background:rgba(4,20,31,.6);border:1px solid rgba(45,212,191,.25);}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(239,68,68,.65)}70%{box-shadow:0 0 0 13px rgba(239,68,68,0)}100%{box-shadow:0 0 0 0 rgba(239,68,68,0)}}
+.cl span{position:absolute;left:102px;top:-17px;font:700 12px 'IBM Plex Sans',sans-serif;color:var(--c);white-space:nowrap;}
+.lvl{position:absolute;left:48px;width:78px;text-align:center;transform:translateY(50%);z-index:4;background:rgba(4,20,31,.92);border:1px solid #38BDF8;border-radius:8px;font:700 15px 'IBM Plex Mono',monospace;padding:2px 0;color:#EDF2FA;}
 @keyframes wv{from{background-position-x:0}to{background-position-x:20px}}
 </style>
-""".replace("__TOPO__", _topo())
+"""
 
 
 # ═══ 5. CALLBACKS E LOGS ═════════════════════════════════════════════════════
@@ -821,16 +713,15 @@ def sync_simulation_to_river(state, rid, source="Simulação", persist=True):
 
     if new_scn != old_scn:
         rs["scn"] = new_scn
-        # Garantia absoluta: mudança de cenário nunca sai autorizada
         rs["authorized"] = False
         rs["held"] = False
         rs["show_routes"] = False
         rs["show_rescue"] = False
         rs["rescue_ok"] = None
-        st.session_state[f"rev_ok_{rid}"] = False
 
         if new_scn == "Normal":
             rs["alert_id"] = None
+            run_pipeline_via_orquestrador(state, rid)
             log_river(
                 state,
                 rid,
@@ -853,56 +744,11 @@ def sync_simulation_to_river(state, rid, source="Simulação", persist=True):
                 f"[{source}] Minuta de alerta ({new_scn}) gerada para {river['name']}. {base}{extra}. "
                 "Disparo automático BLOQUEADO: aguardando revisão e assinatura humana da Defesa Civil.",
             )
+    else:
+        run_pipeline_via_orquestrador(state, rid)
 
     if persist:
         save_state(state)
-
-
-def apply_preset_to_sim(rid, scn, source="Simulação"):
-    state = load_state()
-    river = RIVERS_BY_ID[rid]
-    rs = state["rivers"][rid]
-    lvl, rate, fail, rec = preset_values(river, scn)
-    rs["sim_level"] = lvl
-    rs["sim_rate"] = rate
-    rs["sim_fail"] = fail
-    rs["sim_receding"] = rec
-    st.session_state[f"sim_lvl_{rid}"] = float(lvl)
-    st.session_state[f"sim_rate_{rid}"] = float(rate)
-    st.session_state[f"sim_fail_{rid}"] = bool(fail)
-    st.session_state[f"sim_rec_{rid}"] = bool(rec)
-    sync_simulation_to_river(state, rid, source=source, persist=True)
-
-
-def on_sim_control_change(rid):
-    state = load_state()
-    rs = state["rivers"][rid]
-    rs["sim_level"] = round(float(st.session_state[f"sim_lvl_{rid}"]), 2)
-    rs["sim_rate"] = round(float(st.session_state[f"sim_rate_{rid}"]), 1)
-    rs["sim_fail"] = bool(st.session_state[f"sim_fail_{rid}"])
-    rs["sim_receding"] = bool(st.session_state[f"sim_rec_{rid}"])
-    sync_simulation_to_river(state, rid, source="Painel de Simulação", persist=True)
-
-
-def river_tab_label(river, state):
-    rs = state["rivers"][river["id"]]
-    scn = rs["scn"]
-    lvl_txt = f"{m(rs['sim_level'])} m"
-    if scn == "Normal":
-        return f"{river['name']} ({lvl_txt}) • Normal"
-    if rs["authorized"]:
-        return f"{river['name']} ({lvl_txt}) • {STATE_LABEL[scn]} (Ativo)"
-    return f"{river['name']} ({lvl_txt}) • {STATE_LABEL[scn]} (Bloqueado)"
-
-
-def render_topbar(subtitle, state):
-    h1, h2, h3 = st.columns([2.2, 0.4, 0.4], gap="small")
-    with h1:
-        md(f"<div class='hx-brand'>Xô El Niño</div><div class='hx-sub'>{subtitle}</div>")
-    with h2:
-        st.button("Atualizar", key="btn_refresh")
-    with h3:
-        st.button("Reiniciar", key="btn_reset", on_click=reset_demo)
 
 
 # ═══ 6. COMPONENTES VISUAIS COMPARTILHADOS ═══════════════════════════════════
@@ -925,7 +771,7 @@ def ruler_html(river, level):
     )
 
 
-def build_chart(river, state, height=340):
+def build_chart(river, state, height=320):
     a1, a2, hist = agent1(river, state), agent2(river, state), history(river, state)
     cotas = river["cotas"]
     fx = list(range(7))
@@ -984,7 +830,7 @@ def build_chart(river, state, height=340):
         margin=dict(l=40, r=8, t=8, b=30),
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
-        font=dict(family="Figtree, sans-serif", color="#BFE3EE", size=13),
+        font=dict(family="IBM Plex Sans, sans-serif", color="#BFE3EE", size=13),
         hovermode="x unified",
         legend=dict(orientation="h", y=-0.2, x=0, font=dict(size=12)),
         xaxis=dict(
@@ -996,169 +842,3 @@ def build_chart(river, state, height=340):
         yaxis=dict(range=[0, ymax], title="m", gridcolor="rgba(45,212,191,.08)", zeroline=False),
     )
     return fig
-
-
-def show_plot(fig, key):
-    cfg = {"displayModeBar": False}
-    try:
-        st.plotly_chart(fig, use_container_width=True, config=cfg, key=key)
-    except TypeError:
-        st.plotly_chart(fig, width="stretch", config=cfg, key=key)
-
-
-def steps_html(steps):
-    if not steps:
-        return "<div class='stx'>Nenhuma ação necessária agora.</div>"
-    return "".join(
-        f"<div class='step'><div class='snum'>{idx}</div><div class='stx'>{tx}</div></div>"
-        for idx, tx in enumerate(steps, 1)
-    )
-
-
-def msg_hero_html(msg, status, status_color, audience):
-    steps = "".join(
-        f"<div class='msg-step'><div class='num'>{idx:02d}</div><div class='tx'>{tx}</div></div>"
-        for idx, tx in enumerate(msg["steps"], 1)
-    )
-    steps = f"<div class='msg-steps'>{steps}</div>" if steps else ""
-    return (
-        f"<div class='msg-hero' style='--c:{msg['color']}'><div class='msg-top'><span class='msg-kind'>{msg['header']}</span>"
-        f"<span class='badge' style='--c:{status_color}'>{status}</span></div>"
-        f"<div class='msg-title'>{msg['title']}</div><div class='msg-why'>{msg['why']}</div>{steps}"
-        f"<div class='msg-meta'><span>Abrigo: {msg['dest']}</span><span>Alcance estimado: ≈ {audience} pessoas</span>"
-        f"<span>Áudio offline disponível</span></div></div>"
-    )
-
-
-# ═══ 7. TELA DE SIMULAÇÃO ═══════════════════════════════════════════════════
-def sim_bar_html(river, level, col):
-    rmax = river["ruler_max"]
-    cotas = river["cotas"]
-    fill_pct = max(0.0, min(100.0, level / rmax * 100.0))
-    marks = ""
-    short = {"Atenção": "At.", "Alerta": "Al.", "Transbordamento": "Tr."}
-    for k, v in cotas.items():
-        pos = max(2.0, min(98.0, v / rmax * 100.0))
-        marks += (
-            f"<div class='sim-mark' style='left:{pos:.1f}%;--mc:{COTA_COLOR[k]}'>"
-            f"<span>{short[k]} {m(v, 1)}m</span></div>"
-        )
-    return (
-        f"<div class='sim-bar-wrap' style='--c:{col}'>"
-        f"<div class='sim-bar-fill' style='width:{fill_pct:.1f}%'></div>{marks}</div>"
-    )
-
-
-def render_simulation(state):
-    md(
-        "<div class='sim-hero'>"
-        "<h3>Simulação Hidrológica — Painel de Apresentação</h3>"
-        "<div class='dc-s'>Altere o nível dos rios e a velocidade de subida para acionar o pipeline multiagente. "
-        "<b>Disparos automáticos estão bloqueados por política operacional:</b> toda minuta fica retida aguardando autorização humana na Defesa Civil.</div>"
-        "</div>"
-    )
-
-    cols = st.columns(len(RIVERS), gap="large")
-    for col_box, river in zip(cols, RIVERS):
-        rid = river["id"]
-        rs = state["rivers"][rid]
-        scn = rs["scn"]
-        col = SCN_COLOR[scn]
-        a1 = agent1(river, state)
-        a2 = agent2(river, state)
-        cotas = river["cotas"]
-
-        if scn == "Normal":
-            auth_chip = "<span class='chip'>Sem alerta ativo</span>"
-        elif rs["authorized"]:
-            auth_chip = "<span class='chip' style='border-color:#10B981;color:#A7F3D0'>Autorizado pela Defesa Civil</span>"
-        else:
-            auth_chip = "<span class='chip amb'>Bloqueado • Aguardando Defesa Civil</span>"
-
-        rate = a1["rate"]
-        arrow = "▲" if rate > 0 else ("▼" if rate < 0 else "■")
-        rate_str = f"{'+' if rate > 0 else ('−' if rate < 0 else '')}{m(abs(rate), 1)} cm/min"
-        pulse = " pulse" if scn == "Emergência" else ""
-
-        with col_box:
-            md(
-                f"<div class='sim-card' style='--c:{col}'>"
-                f"<div class='dc-row'><div><b style='font-size:19px'>{river['name']}</b>"
-                f"<div class='dc-s'>{river['station']}</div></div>"
-                f"<span class='badge{pulse}' style='--c:{col}'>{STATE_LABEL[scn]}</span></div>"
-                f"<div class='sim-lvl'>{m(a1['level'])} <small>m • {arrow} {rate_str}</small></div>"
-                f"<div class='dc-s'>Prob. transbordo: <b>{a2['prob']}%</b> • {a2['ttc']}</div>"
-                f"{sim_bar_html(river, a1['level'], col)}"
-                f"<div class='sim-cotas'>"
-                f"<span style='color:#F59E0B'>Atenção: {m(cotas['Atenção'])} m</span>"
-                f"<span style='color:#F97316'>Alerta: {m(cotas['Alerta'])} m</span>"
-                f"<span style='color:#EF4444'>Transbordo: {m(cotas['Transbordamento'])} m</span>"
-                f"</div><div style='margin-top:8px'>{auth_chip}</div></div>"
-            )
-
-            st.slider(
-                f"Nível do {river['name']} (m)",
-                min_value=0.0,
-                max_value=float(river["ruler_max"]),
-                step=0.05,
-                format="%.2f m",
-                key=f"sim_lvl_{rid}",
-                on_change=on_sim_control_change,
-                args=(rid,),
-            )
-
-            st.slider(
-                f"Taxa de variação ({river['name']})",
-                min_value=-2.0,
-                max_value=3.0,
-                step=0.1,
-                format="%+.1f cm/min",
-                key=f"sim_rate_{rid}",
-                on_change=on_sim_control_change,
-                args=(rid,),
-            )
-
-            st.checkbox(
-                f"Falha no {river['sensor_fail_name']}",
-                key=f"sim_fail_{rid}",
-                on_change=on_sim_control_change,
-                args=(rid,),
-            )
-            st.checkbox(
-                "Modo pós-inundação (recuo abaixo da cota de atenção)",
-                key=f"sim_rec_{rid}",
-                on_change=on_sim_control_change,
-                args=(rid,),
-            )
-
-            st.caption("Presets para este rio:")
-            b_row1 = st.columns(3, gap="small")
-            with b_row1[0]:
-                st.button("Normal", key=f"pre_norm_{rid}", on_click=apply_preset_to_sim, args=(rid, "Normal"))
-            with b_row1[1]:
-                st.button("Atenção", key=f"pre_att_{rid}", on_click=apply_preset_to_sim, args=(rid, "Atenção"))
-            with b_row1[2]:
-                st.button("Alerta", key=f"pre_ale_{rid}", on_click=apply_preset_to_sim, args=(rid, "Alerta"))
-
-            b_row2 = st.columns(2, gap="small")
-            with b_row2[0]:
-                st.button("Emergência", key=f"pre_emg_{rid}", on_click=apply_preset_to_sim, args=(rid, "Emergência"))
-            with b_row2[1]:
-                st.button("Encerrado", key=f"pre_enc_{rid}", on_click=apply_preset_to_sim, args=(rid, ENCERRADO))
-
-
-def main():
-    st.set_page_config(
-        page_title="Xô El Niño • Simulação",
-        layout="wide",
-        initial_sidebar_state="collapsed",
-    )
-    state = load_state()
-    sync_session_widgets(state)
-    md(CSS)
-    render_topbar("Painel de Simulação Hidrológica • Disparos automáticos desativados (aprovação humana obrigatória)", state)
-    render_simulation(state)
-
-
-if __name__ == "__main__":
-    main()

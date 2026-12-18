@@ -124,12 +124,15 @@ def load_bundle(graph_dir,access_dir,catalog_path,simulation_path):
 from threading import Lock
 _bundle_lock=Lock()
 def bundle():
+    default_data = c.BASE / "data"
+    graph_dir = os.environ.get("SAFE_PLACES_GRAPH_DIR", str(default_data / "graph"))
+    access_dir = os.environ.get("SAFE_PLACES_ACCESS_DIR", str(default_data / "access"))
+    sim_path = os.environ.get("SAFE_PLACES_OPERATIONAL_SIMULATION", str(default_data / "operational_simulation.json"))
     try:
         with _bundle_lock:
-            return load_bundle(os.environ["SAFE_PLACES_GRAPH_DIR"],os.environ["SAFE_PLACES_ACCESS_DIR"],
-                               str(c.CATALOG),os.environ["SAFE_PLACES_OPERATIONAL_SIMULATION"])
-    except (OSError,ValueError,KeyError,TypeError,nx.NetworkXException) as e:
-        raise HTTPException(503,"Bases demonstrativas ausentes ou incompatíveis") from e
+            return load_bundle(graph_dir, access_dir, str(c.CATALOG), sim_path)
+    except (OSError, ValueError, KeyError, TypeError, nx.NetworkXException) as e:
+        raise HTTPException(503, f"Bases demonstrativas ausentes ou incompatíveis: {e}") from e
 
 def best_edge(g,u,v):
     return min(g[u][v].items(),key=lambda kv:(kv[1]["length_m"],str(kv[0])))[1]
