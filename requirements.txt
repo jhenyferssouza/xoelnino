@@ -1,4 +1,4 @@
-# --- Backend Geoespacial (FastAPI + Geo + Grafos) ---
+
 fastapi>=0.115.0
 uvicorn[standard]>=0.32.0
 pydantic>=2.9.0
@@ -6,16 +6,13 @@ pyproj>=3.7.0
 shapely>=2.0.6
 networkx>=3.4.0
 
-# --- Frontend e Visualização (Streamlit) ---
 streamlit>=1.40.0
 plotly>=5.24.0
 pandas>=2.2.3
 numpy>=2.1.0
 
-# --- Integração HTTP, Ambiente e Utilitários ---
 requests>=2.32.3
 python-dotenv>=1.0.1
 
-# --- Machine Learning / Previsão (opcional: descomente apenas se previsao.py usar) ---
 # scikit-learn>=1.6.0
 # joblib>=1.4.2
